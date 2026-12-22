@@ -21,7 +21,7 @@ describe('ignite sequence', () => {
       rose: mariaRitaLine.length - 1,
     });
     for (const t of travellers(igniteState(IMPACT_MS)).filter((x) => x.side === 'rose')) {
-      expect(t.chain.at(-1)).toBe(ID.benedita);
+      expect(t.chain[t.chain.length - 1]).toBe(ID.benedita);
       expect(t.at).toBeCloseTo(t.chain.length - 1, 9);
     }
   });

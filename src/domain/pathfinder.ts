@@ -75,7 +75,7 @@ function bfs(from: string, to: string, verifiedOnly: boolean): PathStep[] | null
     const current = queue[i]!;
     const options = neighbors(current)
       .filter((n) => !verifiedOnly || n.link.verification !== 'heritage_context')
-      .toSorted((a, b) => (a.id < b.id ? -1 : 1));
+      .sort((a, b) => (a.id < b.id ? -1 : 1));
     for (const via of options)
       if (!previous.has(via.id)) {
         previous.set(via.id, { from: current, via });
@@ -102,7 +102,7 @@ const INVERSE: Record<Relation, Relation> = {
   heritage: 'heritage',
 };
 function reverseSteps(steps: PathStep[]): PathStep[] {
-  const r = steps.toReversed();
+  const r = [...steps].reverse();
   return r.map((s, i) => {
     const after = r[i - 1];
     return after?.relation

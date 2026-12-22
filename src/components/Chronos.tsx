@@ -10,7 +10,7 @@ import { actions, useStore } from '../state/store';
 import { Odometer } from './Odometer';
 import { HouseMark, TierPill } from './ui';
 
-const byYear = people.toSorted((a, b) => placementYear(a.id) - placementYear(b.id));
+const byYear = [...people].sort((a, b) => placementYear(a.id) - placementYear(b.id));
 
 /** Drives the vertical cursor on the canvas: people born later fade out. */
 function Scrubber() {

@@ -135,7 +135,7 @@ export function placeLabels(
     b[0] >= MARGIN && b[1] >= MARGIN && b[2] <= view.width - MARGIN && b[3] <= view.height - MARGIN;
   const free = (b: Box) => inside(b) && !occupied.hits([b[0] - MARGIN, b[1] - MARGIN, b[2] + MARGIN, b[3] + MARGIN]);
 
-  const ranked = candidates.toSorted(
+  const ranked = [...candidates].sort(
     (a, b) => Number(b.pinned ?? false) - Number(a.pinned ?? false) || b.score - a.score || (a.id < b.id ? -1 : 1),
   );
   for (const c of ranked) {

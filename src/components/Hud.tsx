@@ -1,9 +1,9 @@
-import { LocateFixed, Minus, Plus } from 'lucide-react';
+import { LocateFixed, Maximize2, Minus, Plus } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { astrolabe } from '../layout/astrolabe';
 import { chronos } from '../layout/chronos';
 import { useEngine } from '../scene/context';
-import { useStore } from '../state/store';
+import { actions, useStore } from '../state/store';
 
 const W = 188;
 const H = 132;
@@ -83,15 +83,28 @@ export function Hud() {
   const engine = useEngine();
   const view = useStore((s) => s.view);
   const igniting = useStore((s) => s.igniting);
-  if (view === 'atlas' || view === 'tree') return null;
+  if (view === 'atlas') return null;
   return (
     <div className="hud" data-view={view} data-igniting={igniting || undefined}>
       <div className="hud__map panel">
         <Minimap />
         <div className="hud__zoom">
-          <button type="button" className="icon-button" aria-label="Aproximar" onClick={() => engine?.zoomBy(1.5)}><Plus size={16} aria-hidden="true" /></button>
-          <button type="button" className="icon-button" aria-label="Afastar" onClick={() => engine?.zoomBy(1 / 1.5)}><Minus size={16} aria-hidden="true" /></button>
-          <button type="button" className="icon-button" aria-label="Voltar ao núcleo familiar" onClick={() => engine?.recenter()}><LocateFixed size={16} aria-hidden="true" /></button>
+          <button type="button" className="icon-button" aria-label="Aproximar" title="Aproximar" onClick={() => engine?.zoomBy(1.5)}><Plus size={16} aria-hidden="true" /></button>
+          <button type="button" className="icon-button" aria-label="Afastar" title="Afastar" onClick={() => engine?.zoomBy(1 / 1.5)}><Minus size={16} aria-hidden="true" /></button>
+          <button
+            type="button"
+            className="icon-button"
+            aria-label="Ver toda a linhagem"
+            title="Ver toda a linhagem"
+            onClick={() => {
+              // A house or a selection would leave the rest too faint to see.
+              actions.clearFilter();
+              engine?.fitAll();
+            }}
+          >
+            <Maximize2 size={16} aria-hidden="true" />
+          </button>
+          <button type="button" className="icon-button" aria-label="Voltar ao núcleo familiar" title="Voltar ao núcleo familiar" onClick={() => engine?.recenter()}><LocateFixed size={16} aria-hidden="true" /></button>
         </div>
       </div>
       {view === 'astrolabe' && <Telemetry />}

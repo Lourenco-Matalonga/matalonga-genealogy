@@ -58,6 +58,10 @@ const FINALE: TitleCard = {
   subtitle: `Quatro ramos reais reunidos, ${born(ID.benedita) - born(ID.afonsoIII)} anos depois de D. Afonso III`,
 };
 
+/** The last card whose person the light has reached. */
+const cardAt = (gold: number): TitleCard =>
+  CARDS.reduce((shown, c) => (gold >= c.index - 1e-9 ? c : shown)).card;
+
 /** Everything the sequence shows is a pure function of elapsed time. */
 export function igniteState(ms: number): IgniteState {
   const trunk = easeInOut(clamp((ms - FLY_MS) / TRUNK_MS, 0, 1)) * SPLIT_INDEX;
@@ -72,7 +76,7 @@ export function igniteState(ms: number): IgniteState {
     year: Math.round(
       lerp(placementYear(lourencoLine[i]!), placementYear(lourencoLine[i + 1]!), gold - i),
     ),
-    card: ms >= IMPACT_MS ? FINALE : CARDS.findLast((c) => gold >= c.index - 1e-9)!.card,
+    card: ms >= IMPACT_MS ? FINALE : cardAt(gold),
     bloom,
   };
 }

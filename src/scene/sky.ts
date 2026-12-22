@@ -4,13 +4,9 @@ import { chronos } from '../layout/chronos';
 import { eraStartX, TIMELINE_WIDTH, yearToX } from '../layout/eraScale';
 import { clamp, seeded } from './geometry';
 import { houseColor, IVORY, MONO, rgba, SANS, SERIF, VOID } from './palette';
+import type { Camera } from './camera';
 import { makeCanvas } from './sprites';
 
-export interface Camera {
-  x: number;
-  y: number;
-  k: number;
-}
 export interface SkyFrame {
   width: number;
   height: number;

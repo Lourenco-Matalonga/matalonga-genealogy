@@ -3,8 +3,8 @@ import '@fontsource-variable/instrument-sans';
 import '@fontsource-variable/martian-mono';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import './index.css';
-import './tree.css';
 import { useStore } from './state/store';
 import { startUrlSync } from './state/url';
 
@@ -13,4 +13,8 @@ startUrlSync();
 
 const root = document.getElementById('root');
 if (!root) throw new Error('Missing #root');
-createRoot(root).render(<App />);
+createRoot(root).render(
+  <ErrorBoundary>
+    <App />
+  </ErrorBoundary>,
+);

@@ -57,9 +57,6 @@ export function shortName(id: string): string {
   return [...significant.slice(0, 2), ...significant.slice(-2)].join(' ');
 }
 
-/** Full name for headings: the common Portuguese name of a historical figure, or the recorded one. */
-export const fullName = (id: string): string => KNOWN_AS[id] ?? baseName(person(id).name);
-
 /** Set by hand where the first words alone would mislead. */
 const GIVEN: Record<string, string> = { g_32341: 'Cor. Álvaro', ctx_johannes_pollmann_georgi: 'Johannes e Hilde' };
 /** First names that open a compound ("José Maria"), and the second names recorded after them. */
@@ -88,7 +85,7 @@ export function initials(id: string): string {
     .split(/\s+/)
     .filter((w) => !PARTICLES.has(w) && w !== 'D.' && /^\p{Lu}/u.test(w));
   const first = words[0]?.[0] ?? '';
-  const last = words.length > 1 ? (words.at(-1)?.[0] ?? '') : '';
+  const last = words.length > 1 ? (words[words.length - 1]?.[0] ?? '') : '';
   return first + last;
 }
 

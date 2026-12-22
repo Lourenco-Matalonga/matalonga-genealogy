@@ -5,7 +5,6 @@ import { FIRST_YEAR, LAST_YEAR } from '../layout/eraScale';
 import { actions, useStore, VIEWS, type View } from '../state/store';
 
 const VIEW_LABEL: Record<View, string> = {
-  tree: 'Árvore',
   astrolabe: 'Astrolábio',
   chronos: 'Cronologia',
   atlas: 'Atlas',
@@ -43,23 +42,24 @@ export function TopBar() {
         </button>
         <button
           type="button"
-          className="toggle toggle--verified only-desktop"
+          className="toggle toggle--verified"
+          aria-label="Apenas verificados"
           aria-pressed={verifiedOnly}
           onClick={actions.toggleVerified}
           title="Apenas verificados: ocultar as duas entradas de contexto histórico (V)"
         >
           <ShieldCheck size={16} aria-hidden="true" />
-          <span>Verificados</span>
+          <span className="only-desktop">Verificados</span>
         </button>
         <button
           type="button"
-          className="toggle toggle--motion only-desktop"
+          className="toggle toggle--motion"
           aria-label={motion ? 'Movimento ligado. Mudar para calmo' : 'Modo calmo ligado. Retomar movimento'}
           title={motion ? 'Parar o movimento (M)' : 'Retomar o movimento (M)'}
           onClick={actions.toggleMotion}
         >
           {motion ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
-          <span>{motion ? 'Movimento' : 'Calmo'}</span>
+          <span className="only-desktop">{motion ? 'Movimento' : 'Calmo'}</span>
         </button>
         <button
           type="button"

@@ -83,7 +83,7 @@ function computeChronos() {
   for (const house of LANE_ORDER) {
     const members = people
       .filter((p) => p.house === house)
-      .toSorted((a, b) => placementYear(a.id) - placementYear(b.id) || (a.id < b.id ? -1 : 1));
+      .sort((a, b) => placementYear(a.id) - placementYear(b.id) || (a.id < b.id ? -1 : 1));
     const rowEnds: number[] = [];
     const rowOf = new Map<string, number>();
     for (const p of members) {

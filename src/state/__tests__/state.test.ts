@@ -32,8 +32,6 @@ describe('url state', () => {
         fc.option(fc.tuple(id, id)),
         fc.boolean(),
         (view, selected, path, royal) => {
-          // Paths and the royal line are drawn on the mesh, never over the Árvore (see url.test.ts).
-          fc.pre(view !== 'tree');
           const s: AppState = {
             ...initialState,
             view,
@@ -49,6 +47,40 @@ describe('url state', () => {
   it('ignores unknown or hidden values', () => {
     expect(parseUrl('?view=nope&p=__proto__&path=x..y&royal=yes')).toEqual({});
     expect(parseUrl(`?p=${CONTEXT}&verified=1`)).toEqual({ verifiedOnly: true });
+  });
+});
+
+describe('opening view', () => {
+  it('is the Astrolábio, and a bare state leaves the address clean', () => {
+    expect(VIEWS).toEqual(['astrolabe', 'chronos', 'atlas']);
+    expect(initialState.view).toBe('astrolabe');
+    expect(parseUrl('')).toEqual({});
+    expect(toUrl(initialState)).toBe('');
+  });
+  it('still opens links shared from the version with the Árvore', () => {
+    expect(parseUrl(`?view=tree&f=${ID.karin}&fio=carlos-magno`)).toEqual({});
+    expect(parseUrl(`?view=tree&p=${ID.karin}`)).toEqual({ selected: ID.karin });
+  });
+});
+
+describe('house and royal filters', () => {
+  it('replace each other and clear the selection, so the whole line is framed', () => {
+    actions.select(ID.joana);
+    actions.setSolo('sousa_lopes');
+    expect(state()).toMatchObject({ soloHouse: 'sousa_lopes', royal: false, selected: null });
+    actions.select(ID.joana);
+    actions.toggleRoyal();
+    expect(state()).toMatchObject({ soloHouse: null, royal: true, selected: null });
+    actions.setSolo('matalonga');
+    expect(state()).toMatchObject({ soloHouse: 'matalonga', royal: false });
+    actions.setSolo('matalonga');
+    expect(state()).toEqual(initialState);
+  });
+  it('«Tudo» clears them all', () => {
+    actions.toggleRoyal();
+    actions.select(ID.dinis);
+    actions.clearFilter();
+    expect(state()).toEqual(initialState);
   });
 });
 

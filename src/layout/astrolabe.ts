@@ -90,7 +90,7 @@ function layoutFan(fan: Fan, out: Placed): void {
       d >= fan.maxDepth
         ? []
         : parentsOf(id)
-            .toSorted((a, b) => sideRank(a) - sideRank(b))
+            .sort((a, b) => sideRank(a) - sideRank(b))
             .map((p) => build(p, d + 1)),
   });
   const root = hierarchy(build(fan.root, fan.depth), (d) => d.parents);

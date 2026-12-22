@@ -1,34 +1,30 @@
-import { BookOpen, ChartGantt, Ellipsis, GitFork, Orbit, type LucideIcon } from 'lucide-react';
-import { actions, useStore, type View } from '../state/store';
-
-const TABS: readonly { view: View; label: string; Icon: LucideIcon }[] = [
-  { view: 'tree', label: 'Árvore', Icon: GitFork },
-  { view: 'astrolabe', label: 'Astrolábio', Icon: Orbit },
-  { view: 'chronos', label: 'Cronologia', Icon: ChartGantt },
-  { view: 'atlas', label: 'Atlas', Icon: BookOpen },
-];
+import { BookOpen, ChartGantt, Orbit, Route, Sparkles } from 'lucide-react';
+import { actions, useStore } from '../state/store';
 
 /** Phone navigation. */
 export function Dock() {
   const view = useStore((s) => s.view);
-  const moreOpen = useStore((s) => s.moreOpen);
-  const busy = useStore((s) => s.moreOpen || s.pathOpen || s.igniting);
-  const go = (v: View) => () => {
-    actions.closePath();
+  const pathOpen = useStore((s) => s.pathOpen);
+  const igniting = useStore((s) => s.igniting);
+  const go = (v: 'astrolabe' | 'chronos' | 'atlas') => () => {
+    if (pathOpen) actions.closePath();
     actions.setView(v);
   };
+  const items = [
+    { label: 'Astrolábio', Icon: Orbit, on: view === 'astrolabe' && !pathOpen && !igniting, act: go('astrolabe') },
+    { label: 'Cronologia', Icon: ChartGantt, on: view === 'chronos' && !pathOpen, act: go('chronos') },
+    { label: 'Atlas', Icon: BookOpen, on: view === 'atlas', act: go('atlas') },
+    { label: 'Traçador', Icon: Route, on: pathOpen, act: () => (pathOpen ? actions.closePath() : actions.openPath()) },
+    { label: 'Acender', Icon: Sparkles, on: igniting, act: actions.ignite },
+  ];
   return (
     <nav className="dock" aria-label="Principal">
-      {TABS.map(({ view: v, label, Icon }) => (
-        <button key={v} type="button" aria-pressed={view === v && !busy} onClick={go(v)}>
+      {items.map(({ label, Icon, on, act }) => (
+        <button key={label} type="button" aria-pressed={on} onClick={act} data-ignite={label === 'Acender' || undefined}>
           <Icon size={20} strokeWidth={1.6} aria-hidden="true" />
           <span>{label}</span>
         </button>
       ))}
-      <button type="button" aria-pressed={busy} aria-expanded={moreOpen} onClick={() => actions.setMore(!moreOpen)}>
-        <Ellipsis size={20} strokeWidth={1.6} aria-hidden="true" />
-        <span>Mais</span>
-      </button>
     </nav>
   );
 }

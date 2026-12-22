@@ -39,3 +39,9 @@ anyone who has the address, so put it behind a login before hosting it.
 - `src/scene` Canvas 2D engine, outside React
 - `src/state` store and URL sync
 - `src/components` interface
+
+## Older phones
+
+The app has to open on old iPhones and in the browsers built into chat apps. TypeScript's `lib` is ES2020, so
+the typecheck rejects newer methods (`toSorted`, `at`…), the build lowers syntax for Safari 14 and Chrome 87, and
+`src/__tests__/compat.test.ts` rejects `roundRect` and CSS that those browsers would drop.

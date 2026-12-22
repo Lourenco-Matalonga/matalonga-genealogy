@@ -1,7 +1,8 @@
-import { ChevronUp, Crosshair, GitFork, Orbit, Route, X } from 'lucide-react';
-import { useRef, type PointerEvent } from 'react';
+import { ChevronUp, Crosshair, Route, X } from 'lucide-react';
+import { useRef, type CSSProperties, type PointerEvent } from 'react';
 import { ID, isPresumedLiving, person, related, siblingsOf, neighbors, recheckedLinks, auditDate } from '../domain/graph';
 import { count, longDate } from '../domain/format';
+import { quickSteps } from '../domain/family';
 import { ancestralShares, generationCode } from '../domain/generation';
 import { HOUSES } from '../domain/houses';
 import { baseName, knownAs, lifespan, shortName, specimenId } from '../domain/names';
@@ -10,7 +11,7 @@ import { royalStatus } from '../domain/royal';
 import type { Person } from '../domain/schema';
 import { useEngine } from '../scene/context';
 import { actions, useStore } from '../state/store';
-import { HouseMark, isPhone, Share, SourceLinks, TierPill } from './ui';
+import { HouseMark, Share, SourceLinks, TierPill } from './ui';
 
 function Relations({ title, list }: { title: string; list: Person[] }) {
   const verifiedOnly = useStore((s) => s.verifiedOnly);
@@ -34,10 +35,42 @@ function Relations({ title, list }: { title: string; list: Person[] }) {
   );
 }
 
+/** «⚭» drawn, because phone fonts set it too small to read. */
+const Rings = () => (
+  <svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor" strokeWidth="1.6">
+    <circle cx="6.5" cy="6" r="5" />
+    <circle cx="13.5" cy="6" r="5" />
+  </svg>
+);
+
+/** One tap to a relative, from the half-open sheet: the mesh stays in view and the camera follows. */
+function QuickSteps({ id }: { id: string }) {
+  const verifiedOnly = useStore((s) => s.verifiedOnly);
+  const steps = quickSteps(id, verifiedOnly);
+  if (!steps.length) return null;
+  return (
+    <ul className="steps only-mobile" aria-label="Familiares próximos" key={id}>
+      {steps.map((s) => (
+        <li key={s.id}>
+          <button
+            type="button"
+            style={{ '--house': HOUSES[person(s.id).house].color } as CSSProperties}
+            aria-label={`${s.relation}: ${shortName(s.id)}`}
+            onClick={() => actions.select(s.id)}
+          >
+            <span aria-hidden="true">{s.mark === '⚭' ? <Rings /> : s.mark}</span>
+            {(s.mark === '↑' || s.mark === '↔') && <span className="steps__relation">{s.relation}:</span>}
+            {s.name}
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function Dossier() {
   const id = useStore((s) => s.selected);
   const expanded = useStore((s) => s.dossierExpanded);
-  const inTree = useStore((s) => s.view === 'tree');
   const engine = useEngine();
   const drag = useRef<number | null>(null);
   if (!id) return null;
@@ -53,9 +86,7 @@ export function Dossier() {
   const title = baseName(p.name);
   const epithet = p.name.includes(',') ? p.name.slice(p.name.indexOf(',') + 1).trim() : null;
 
-  // Over the Árvore a half-open sheet would cover the stepper, so there it is open or closed.
-  const collapse = () => (inTree && isPhone() ? actions.select(null) : useStore.setState({ dossierExpanded: false }));
-  const toggle = () => (expanded ? collapse() : useStore.setState({ dossierExpanded: true }));
+  const toggle = () => useStore.setState({ dossierExpanded: !expanded });
   const onDown = (e: PointerEvent) => {
     drag.current = e.clientY;
     e.currentTarget.setPointerCapture(e.pointerId);
@@ -66,7 +97,7 @@ export function Dossier() {
     drag.current = null;
     if (dy < -24) useStore.setState({ dossierExpanded: true });
     else if (dy > 24) {
-      if (expanded) collapse();
+      if (expanded) useStore.setState({ dossierExpanded: false });
       else actions.select(null);
     } else if (!(e.target as Element).closest('[data-close]')) toggle();
   };
@@ -88,7 +119,9 @@ export function Dossier() {
           {epithet && <span>{epithet}</span>}
           {alias && alias !== title && <span>{alias}</span>}
           <span className="num">{lifespan(id)}</span>
+          {bond && <span className="dossier__bond only-mobile">{bond.term}</span>}
         </p>
+        <QuickSteps id={id} />
         <button type="button" className="icon-button dossier__close" onClick={() => actions.select(null)} aria-label="Fechar ficha">
           <X size={18} aria-hidden="true" />
         </button>
@@ -176,22 +209,18 @@ export function Dossier() {
           <Route size={16} aria-hidden="true" />
           {id === ID.lourenco ? 'Traçar um caminho' : 'Traçar até Lourenço'}
         </button>
-        {inTree ? (
-          <button type="button" className="button" onClick={() => actions.showInAstrolabe(id)}>
-            <Orbit size={16} aria-hidden="true" />
-            Ver no Astrolábio
-          </button>
-        ) : (
-          <>
-            <button type="button" className="button" onClick={() => actions.showInTree(id)}>
-              <GitFork size={16} aria-hidden="true" />
-              Ver na Árvore
-            </button>
-            <button type="button" className="icon-button only-desktop" aria-label="Centrar na malha" title="Centrar na malha" onClick={() => engine?.focusOn(id)}>
-              <Crosshair size={18} aria-hidden="true" />
-            </button>
-          </>
-        )}
+        <button
+          type="button"
+          className="icon-button"
+          aria-label="Centrar na malha"
+          title="Centrar na malha"
+          onClick={() => {
+            useStore.setState({ dossierExpanded: false });
+            engine?.focusOn(id);
+          }}
+        >
+          <Crosshair size={18} aria-hidden="true" />
+        </button>
       </footer>
     </aside>
   );

@@ -82,7 +82,7 @@ export function Atlas() {
     () =>
       people
         .filter((p) => p.house === id && (!verifiedOnly || isVerified(p.verification)))
-        .toSorted((a, b) => generationsBack(a.id) - generationsBack(b.id) || (a.birthYear ?? 0) - (b.birthYear ?? 0)),
+        .sort((a, b) => generationsBack(a.id) - generationsBack(b.id) || (a.birthYear ?? 0) - (b.birthYear ?? 0)),
     [id, verifiedOnly],
   );
   const memberIds = useMemo(() => new Set(members.map((p) => p.id)), [members]);

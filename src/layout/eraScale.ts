@@ -21,8 +21,8 @@ export function yearToX(year: number): number {
 
 /** Exact inverse of `yearToX`. */
 export function xToYear(x: number): number {
-  let i = starts.findLastIndex((s) => x >= s);
-  if (i < 0) i = 0;
+  let i = starts.length - 1;
+  while (i > 0 && x < starts[i]!) i--;
   const era = ERAS[i]!;
   return era.from + ((x - starts[i]!) / era.width) * (era.to - era.from);
 }

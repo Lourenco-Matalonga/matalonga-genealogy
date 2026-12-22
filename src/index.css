@@ -1,4 +1,7 @@
-@import 'tailwindcss';
+/*
+ * Written for phones back to iOS 14.5 and Chrome 87: no cascade layers, colour functions or `translate`
+ * property, and dynamic viewport units only through --vh. compat.test.ts keeps it that way.
+ */
 
 :root {
   color-scheme: dark;
@@ -17,69 +20,147 @@
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --safe-bottom-px: env(safe-area-inset-bottom, 0px);
   --dock: 64px;
+  /* Height of a half-open record on phones: PEEK in scene/camera.ts. */
+  --peek: 215px;
+  --vh: 1vh;
   --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
 }
 
-@layer base {
-  html,
-  body,
-  #root {
-    height: 100%;
-    overflow: hidden;
-    overscroll-behavior: none;
-  }
-  body {
-    background: var(--void);
-    color: var(--ivory);
-    font: 400 15px/1.5 var(--sans);
-    -webkit-font-smoothing: antialiased;
-    -webkit-text-size-adjust: 100%;
-  }
-  h1,
-  h2 {
-    font-family: var(--serif);
-    font-weight: 480;
-    line-height: 1.12;
-    letter-spacing: -0.012em;
-    text-wrap: balance;
-  }
-  h3 {
-    font: 560 17px/1.3 var(--serif);
-  }
-  h4 {
-    font: 600 13px/1.4 var(--sans);
-    color: var(--muted);
-  }
-  button {
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-    touch-action: manipulation;
-  }
-  :focus-visible {
-    outline: 2px solid var(--gold);
-    outline-offset: 2px;
-  }
-  .atlas:focus-visible,
-  .feed:focus-visible,
-  .dossier__body:focus-visible {
-    outline-offset: -2px;
-  }
-  ::selection {
-    background: rgba(255, 223, 140, 0.28);
-  }
-  kbd {
-    font: 400 11px/1 var(--mono);
-    color: var(--muted);
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    padding: 4px 5px;
-  }
-  * {
-    scrollbar-width: thin;
-    scrollbar-color: var(--line-strong) transparent;
+@supports (height: 1dvh) {
+  :root {
+    --vh: 1dvh;
   }
 }
 
+/* ── Reset ─────────────────────────────────────────── */
+*,
+::before,
+::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0 solid;
+}
+h1,
+h2,
+h3,
+h4 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+b,
+strong {
+  font-weight: bolder;
+}
+small {
+  font-size: 80%;
+}
+sup {
+  position: relative;
+  top: -0.5em;
+  font-size: 75%;
+  line-height: 0;
+  vertical-align: baseline;
+}
+table {
+  border-collapse: collapse;
+}
+ol,
+ul {
+  list-style: none;
+}
+svg,
+canvas {
+  display: block;
+  vertical-align: middle;
+}
+button,
+input {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  border-radius: 0;
+  background-color: transparent;
+}
+button {
+  -webkit-appearance: button;
+  appearance: button;
+}
+[hidden] {
+  display: none !important;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ── Base ──────────────────────────────────────────── */
+html,
+body,
+#root {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+body {
+  background: var(--void);
+  color: var(--ivory);
+  font: 400 15px/1.5 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+h1,
+h2 {
+  font-family: var(--serif);
+  font-weight: 480;
+  line-height: 1.12;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+h3 {
+  font: 560 17px/1.3 var(--serif);
+}
+h4 {
+  font: 600 13px/1.4 var(--sans);
+  color: var(--muted);
+}
+button {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.atlas:focus-visible,
+.feed:focus-visible,
+.dossier__body:focus-visible {
+  outline-offset: -2px;
+}
+::selection {
+  background: rgba(255, 223, 140, 0.28);
+}
+kbd {
+  font: 400 11px/1 var(--mono);
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 4px 5px;
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
 .num {
   font-family: var(--mono);
   font-variant-numeric: tabular-nums;
@@ -88,6 +169,9 @@
 }
 .serif {
   font-family: var(--serif);
+}
+.house-mark {
+  flex: none;
 }
 
 /* ── Stage ─────────────────────────────────────────── */
@@ -332,7 +416,7 @@
 }
 [data-path] .legend,
 [data-igniting] .legend,
-:is([data-view='chronos'], [data-view='tree'], [data-view='atlas']) .legend {
+[data-view='chronos'] .legend {
   opacity: 0;
   visibility: hidden;
 }
@@ -365,6 +449,7 @@
   padding: 5px;
 }
 .hud__zoom .icon-button {
+  height: 30px;
   border-color: transparent;
   background: none;
 }
@@ -467,9 +552,7 @@
   border-top: 1px solid var(--line);
 }
 .dossier__foot .button {
-  flex: 1 1 auto;
-  padding: 0 8px;
-  font-size: 13.5px;
+  flex: 1;
 }
 
 .tier,
@@ -812,9 +895,10 @@
   position: fixed;
   z-index: 51;
   top: 13vh;
-  left: 50%;
+  left: 0;
+  right: 0;
   width: min(600px, calc(100vw - 24px));
-  translate: -50% 0;
+  margin: 0 auto;
   background: var(--panel-solid);
   animation: rise 220ms var(--ease);
 }
@@ -1409,8 +1493,28 @@
 }
 
 .dock,
+.house-strip,
 .only-mobile {
   display: none;
+}
+
+/* ── Failure ───────────────────────────────────────── */
+.failure {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  text-align: center;
+}
+.failure h1 {
+  font-size: 30px;
+}
+.failure p {
+  max-width: 44ch;
 }
 
 /* ── Phones (portrait & coarse-pointer landscape) ───────────────────── */
@@ -1452,9 +1556,21 @@
     padding-bottom: 8px;
     background: #05070d;
   }
+  /* The count sits under the name, leaving the width to three 44px tools. */
   .topbar__brand {
-    min-width: 0;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0 10px;
     overflow: hidden;
+  }
+  .topbar__brand svg {
+    grid-row: 1 / 3;
+  }
+  .topbar__meta {
+    padding: 0;
+    border: 0;
+    font-size: 10px;
+    line-height: 1.4;
   }
   .topbar__name {
     /* Room for the tail of the «g», which the ellipsis clip would cut. */
@@ -1466,14 +1582,9 @@
   .topbar__tools {
     gap: 6px;
   }
-  .topbar .toggle,
-  .topbar .icon-button,
-  .topbar .search-trigger {
+  .topbar__tools :is(.toggle, .search-trigger) {
+    width: 44px !important;
     height: 44px;
-  }
-  .topbar .icon-button,
-  .topbar .search-trigger {
-    width: 44px;
     padding: 0;
   }
   .toggle[aria-pressed='true'],
@@ -1524,6 +1635,45 @@
     visibility: hidden;
   }
 
+  .house-strip {
+    position: absolute;
+    z-index: 11;
+    top: calc(60px + env(safe-area-inset-top, 0px));
+    left: 0;
+    right: 0;
+    display: flex;
+    gap: 7px;
+    padding: 2px 12px 6px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .house-strip::-webkit-scrollbar,
+  .steps::-webkit-scrollbar {
+    display: none;
+  }
+  .house-strip button {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 7px;
+    height: 44px;
+    padding: 0 13px;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: var(--panel-solid);
+    font: 520 14px/1 var(--sans);
+    white-space: nowrap;
+  }
+  .house-strip button:is([aria-pressed='true'], [aria-expanded='true']) {
+    border-color: var(--ivory);
+    background: #262b38;
+  }
+  .house-strip .num {
+    color: var(--muted);
+  }
+
   .legend {
     top: auto;
     left: 0;
@@ -1531,7 +1681,7 @@
     bottom: calc(var(--dock) + var(--safe-bottom));
     z-index: 22;
     width: auto;
-    max-height: 66dvh;
+    max-height: calc(66 * var(--vh));
     opacity: 1;
     padding: 6px 12px 14px;
     border-width: 1px 0 0;
@@ -1581,14 +1731,14 @@
   }
   .hud__zoom {
     border: 0;
-    padding: 0;
-  }
-  .hud__zoom .icon-button:not(:last-child) {
-    display: none;
+    padding: 6px;
   }
   .hud__zoom .icon-button {
     width: 44px;
     height: 44px;
+  }
+  .hud__zoom .icon-button:active {
+    background: rgba(236, 232, 223, 0.14);
   }
   :is([data-selected], [data-path]) .hud {
     display: none;
@@ -1610,9 +1760,9 @@
   }
   .dossier {
     bottom: 0;
-    height: 80dvh;
+    height: calc(80 * var(--vh));
     padding-bottom: calc(var(--dock) + var(--safe-bottom));
-    transform: translateY(calc(80dvh - var(--dock) - var(--safe-bottom) - 172px));
+    transform: translateY(calc(80 * var(--vh) - var(--dock) - var(--safe-bottom) - var(--peek)));
     transition: transform 380ms var(--ease);
     animation: sheet-in 380ms var(--ease) backwards;
   }
@@ -1642,10 +1792,13 @@
   }
   .dossier__head {
     flex: none;
-    padding: 26px 60px 10px 16px;
+    padding: 22px 60px 10px 16px;
   }
   .dossier:not([data-expanded]) .dossier__head {
-    height: 172px;
+    display: flex;
+    flex-direction: column;
+    height: var(--peek);
+    padding-bottom: 0;
     border-bottom: 0;
   }
   .dossier__code {
@@ -1658,9 +1811,52 @@
   .dossier:not([data-expanded]) .dossier__head h2 {
     font-size: 19px;
   }
+  /* One line: years and kinship first, then as much of a title as fits. */
+  .dossier__sub .num {
+    order: -2;
+  }
+  .dossier__bond {
+    order: -1;
+    color: var(--gold);
+  }
   .dossier:not([data-expanded]) .dossier__sub {
+    flex: none;
     overflow: hidden;
-    max-height: 22px;
+    height: 22px;
+  }
+  .dossier[data-expanded] .dossier__bond {
+    display: none;
+  }
+  .steps {
+    flex: none;
+    gap: 7px;
+    margin: 6px -60px 0 -16px;
+    padding: 0 16px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .steps li {
+    flex: none;
+  }
+  .steps button {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--house);
+    border-radius: 22px;
+    background: rgba(236, 232, 223, 0.05);
+    font: 520 14px/1 var(--sans);
+    white-space: nowrap;
+  }
+  .steps button:active {
+    background: rgba(236, 232, 223, 0.16);
+  }
+  .steps button > span {
+    color: var(--muted);
   }
   .dossier__sub {
     margin-top: 2px;
@@ -1676,7 +1872,7 @@
     align-items: center;
     gap: 6px;
     height: 44px;
-    margin-bottom: -10px;
+    margin-top: auto;
     color: var(--gold);
     font-weight: 520;
     font-size: 14px;
@@ -1703,7 +1899,7 @@
 
   .pathfinder {
     bottom: calc(var(--dock) + var(--safe-bottom));
-    max-height: 50dvh;
+    max-height: calc(50 * var(--vh));
     animation: sheet-in 380ms var(--ease);
   }
   [data-selected] .pathfinder {
@@ -1813,7 +2009,7 @@
     top: max(10px, env(safe-area-inset-top));
   }
   .palette [cmdk-list] {
-    max-height: 60dvh;
+    max-height: calc(60 * var(--vh));
   }
 
   .ignite__card {
@@ -2062,6 +2258,19 @@
   }
   .button {
     min-height: 44px;
+  }
+}
+
+/* A phone on its side has no height to spare: the record keeps to the right, the mesh to the left. */
+@media (max-height: 500px) and (pointer: coarse) {
+  .dossier {
+    left: auto;
+    width: 360px;
+    border-left-width: 1px;
+    border-radius: 12px 0 0;
+  }
+  [data-selected] .house-strip {
+    display: none;
   }
 }
 

@@ -224,7 +224,7 @@ describe('pathfinder', () => {
       fc.property(anyPerson, anyPerson, (a, b) => {
         const ab = findKinship(a, b)!;
         const ba = findKinship(b, a)!;
-        expect(ab.steps.map((s) => s.id)).toEqual(ba.steps.map((s) => s.id).toReversed());
+        expect(ab.steps.map((s) => s.id)).toEqual(ba.steps.map((s) => s.id).reverse());
         expect(ab.audit).toEqual(ba.audit);
         expect([ab.up, ab.down]).toEqual([ba.down, ba.up]);
         expect(ab.kind).toBe(ba.kind);
@@ -237,7 +237,7 @@ describe('pathfinder', () => {
       fc.property(anyPerson, anyPerson, (a, b) => {
         const { steps } = findKinship(a, b)!;
         expect(steps[0]!.id).toBe(a);
-        expect(steps.at(-1)!.id).toBe(b);
+        expect(steps[steps.length - 1]!.id).toBe(b);
         expect(new Set(steps.map((s) => s.id)).size).toBe(steps.length);
         steps.slice(1).forEach((s, i) => {
           expect([s.link!.source, s.link!.target].sort()).toEqual([steps[i]!.id, s.id].sort());
@@ -324,8 +324,8 @@ describe('royal highway', () => {
         const link = links.find((l) => l.type === 'parent_child' && l.source === chain[i] && l.target === id);
         expect(link && highwayLinks.has(link.id), `${chain[i]} → ${id}`).toBe(true);
       });
-    for (const chain of [lourencoLine, mariaRitaLine, ...mariaRitaArms]) expect(chain.at(-1)).toBe(ID.benedita);
-    for (const chain of lourencoFeeders) expect(lourencoLine).toContain(chain.at(-1));
+    for (const chain of [lourencoLine, mariaRitaLine, ...mariaRitaArms]) expect(chain[chain.length - 1]).toBe(ID.benedita);
+    for (const chain of lourencoFeeders) expect(lourencoLine).toContain(chain[chain.length - 1]);
   });
   it('is exactly Benedita’s recorded royal ancestry, and the lines cover it', () => {
     expect(highwayNodes.size).toBe(150);
