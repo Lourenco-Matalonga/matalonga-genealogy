@@ -1,11 +1,12 @@
 import { Orbit, Pause, Play, Route, Search, ShieldCheck, Sparkles } from 'lucide-react';
 import { verifiedPeopleCount } from '../domain/provenance';
 import { people } from '../domain/graph';
+import { FIRST_YEAR, LAST_YEAR } from '../layout/eraScale';
 import { actions, useStore, VIEWS, type View } from '../state/store';
 
 const VIEW_LABEL: Record<View, string> = {
-  astrolabe: 'Astrolabe',
-  chronos: 'Chronos',
+  astrolabe: 'Astrolábio',
+  chronos: 'Cronologia',
   atlas: 'Atlas',
 };
 
@@ -21,11 +22,11 @@ export function TopBar() {
         <Orbit size={20} strokeWidth={1.5} aria-hidden="true" />
         <span className="topbar__name">Matalonga</span>
         <span className="topbar__meta">
-          {shown} people, 747–2025
+          {shown} pessoas · {FIRST_YEAR}–{LAST_YEAR}
         </span>
       </div>
 
-      <nav className="segmented only-desktop" aria-label="Views">
+      <nav className="segmented only-desktop" aria-label="Vistas">
         {VIEWS.map((v) => (
           <button key={v} type="button" aria-pressed={view === v} onClick={() => actions.setView(v)}>
             {VIEW_LABEL[v]}
@@ -34,9 +35,9 @@ export function TopBar() {
       </nav>
 
       <div className="topbar__tools">
-        <button type="button" className="search-trigger" onClick={() => actions.setSearch(true)} aria-label="Search people">
+        <button type="button" className="search-trigger" onClick={() => actions.setSearch(true)} aria-label="Pesquisar pessoas">
           <Search size={16} aria-hidden="true" />
-          <span className="only-desktop">Search</span>
+          <span className="only-desktop">Pesquisar</span>
           <kbd className="only-desktop">⌘K</kbd>
         </button>
         <button
@@ -44,20 +45,20 @@ export function TopBar() {
           className="toggle toggle--verified"
           aria-pressed={verifiedOnly}
           onClick={actions.toggleVerified}
-          title="Hide the two heritage-context entries"
+          title="Ocultar as duas entradas de contexto histórico (V)"
         >
           <ShieldCheck size={16} aria-hidden="true" />
-          <span>Verified<span className="only-desktop">&nbsp;only</span></span>
+          <span><span className="only-desktop">Apenas verificados</span><span className="only-mobile">Verificados</span></span>
         </button>
         <button
           type="button"
-          className="icon-button"
-          aria-pressed={!motion}
-          aria-label={motion ? 'Pause motion' : 'Resume motion'}
-          title={motion ? 'Pause motion (M)' : 'Resume motion (M)'}
+          className="toggle toggle--motion"
+          aria-label={motion ? 'Movimento ligado. Mudar para calmo' : 'Modo calmo ligado. Retomar movimento'}
+          title={motion ? 'Parar o movimento (M)' : 'Retomar o movimento (M)'}
           onClick={actions.toggleMotion}
         >
           {motion ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
+          <span className="only-desktop">{motion ? 'Movimento' : 'Calmo'}</span>
         </button>
         <button
           type="button"
@@ -66,11 +67,11 @@ export function TopBar() {
           onClick={() => (pathOpen ? actions.closePath() : actions.openPath())}
         >
           <Route size={16} aria-hidden="true" />
-          Pathfinder
+          Traçador
         </button>
-        <button type="button" className="ignite-button only-desktop" onClick={actions.ignite}>
+        <button type="button" className="ignite-button only-desktop" onClick={actions.ignite} title="Acender a linhagem real (I)">
           <Sparkles size={16} aria-hidden="true" />
-          Ignite
+          Acender
         </button>
       </div>
     </header>

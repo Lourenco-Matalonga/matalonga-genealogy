@@ -1,7 +1,7 @@
 import * as fc from 'fast-check';
 import { describe, expect, it, vi } from 'vitest';
 import { ERAS } from '../../domain/eras';
-import { ID, people } from '../../domain/graph';
+import { ID, links, people } from '../../domain/graph';
 import { depthsFromLourenco, depthsFromMariaRita } from '../../domain/generation';
 import { astrolabe, depthAtRadius, ringRadius } from '../astrolabe';
 import { chronos, placementYear, type Point } from '../chronos';
@@ -57,6 +57,7 @@ describe('eraScale', () => {
 
 describe('astrolabe layout', () => {
   it('places everyone, with the family core where the design fixes it', () => {
+    expect(astrolabe.size).toBe(221);
     expect(astrolabe.size).toBe(people.length);
     const near = (id: string, x: number, y: number) => {
       expect(astrolabe.get(id)!.x).toBeCloseTo(x, 6);
@@ -98,6 +99,10 @@ describe('chronos layout', () => {
   it('keeps nodes apart', () => {
     const c = closest(chronos.positions);
     expect(c.d, c.pair).toBeGreaterThanOrEqual(56);
+  });
+  it('never places a parent level with or after their child', () => {
+    for (const l of links.filter((x) => x.type === 'parent_child'))
+      expect(placementYear(l.source), l.id).toBeLessThan(placementYear(l.target));
   });
   it('places recorded birth years exactly on the scale and everyone inside their lane', () => {
     for (const p of people) {

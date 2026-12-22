@@ -8,11 +8,11 @@ import { actions, useStore } from '../state/store';
 import { HouseMark } from './ui';
 
 const LINKS = [
-  ['descent', 'Parent to child'],
-  ['marriage', 'Marriage'],
-  ['sibling', 'Siblings'],
-  ['heritage', 'Heritage context'],
-  ['royal', 'Royal line'],
+  ['descent', 'Progenitor → filho'],
+  ['marriage', 'Casamento (dupla hélice)'],
+  ['sibling', 'Irmãos'],
+  ['heritage', 'Contexto histórico'],
+  ['royal', 'Via real'],
 ] as const;
 
 function LinkSample({ kind }: { kind: (typeof LINKS)[number][0] }) {
@@ -57,12 +57,12 @@ export function HouseLegend() {
         onClick={() => actions.setLegend(!open)}
       >
         <Layers size={16} aria-hidden="true" />
-        Houses
+        Casas
       </button>
-      <aside id="legend" className="legend panel" data-open={open || undefined} aria-label="Houses and symbols">
+      <aside id="legend" className="legend panel" data-open={open || undefined} aria-label="Casas e símbolos">
         <div className="legend__head only-mobile">
-          <h2>Houses and symbols</h2>
-          <button type="button" className="icon-button" aria-label="Close" onClick={() => actions.setLegend(false)}>
+          <h2>Casas e símbolos</h2>
+          <button type="button" className="icon-button" aria-label="Fechar" onClick={() => actions.setLegend(false)}>
             <X size={18} aria-hidden="true" />
           </button>
         </div>
@@ -71,7 +71,7 @@ export function HouseLegend() {
             <li key={h.id}>
               <button type="button" aria-pressed={solo === h.id} onClick={() => actions.setSolo(h.id)}>
                 <HouseMark house={h.id} />
-                <span>{h.short}</span>
+                <span>{h.name}</span>
                 <span className="num">{countOf(h.id, verifiedOnly)}</span>
               </button>
             </li>
@@ -79,13 +79,13 @@ export function HouseLegend() {
           <li>
             <button type="button" aria-pressed={royal} onClick={actions.toggleRoyal}>
               <Crown size={18} strokeWidth={1.6} color="#FFDF8C" aria-hidden="true" />
-              <span>Royal line</span>
+              <span>Linha real</span>
               <span className="num">{highwayNodes.size}</span>
             </button>
           </li>
         </ul>
         <details className="legend__key">
-          <summary>Links and verification</summary>
+          <summary>Ligações e verificação</summary>
           <ul>
             {LINKS.map(([kind, label]) => (
               <li key={kind}>
@@ -102,7 +102,7 @@ export function HouseLegend() {
               </div>
             ))}
           </dl>
-          <p>Three gold dots mark royal descent with a recorded chain. Nodes that breathe are people presumed living.</p>
+          <p>Três pontos dourados assinalam ascendência real com cadeia registada. Os nós que respiram são pessoas presumivelmente vivas.</p>
         </details>
       </aside>
     </>

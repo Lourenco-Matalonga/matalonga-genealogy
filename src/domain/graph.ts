@@ -17,13 +17,19 @@ export const ID = {
   benedita: 'g_4943085',
   joseMaria: 'p_jose_maria_matalonga',
   joana: 'p_joana_georgi_sousa_lopes',
+  luisFrancisco: 'g_32348',
   fernanda: 'g_32345',
+  manuelFrancisco: 'p_sousa_lopes_grandfather',
+  karin: 'p_karin_pollmann_georgi',
   charlemagne: 'g_33165',
   hughCapet: 'g_5',
   afonsoHenriques: 'g_1',
   afonsoIII: 'g_221',
   dinis: 'g_409',
-  martimChichorro: 'g_373',
+  albuquerque: 'g_689',
+  guilhermeI: 'g_24',
+  jaimeII: 'g_411',
+  sanchoIV: 'g_396',
   marceloCaetano: 'g_32342',
 } as const;
 
@@ -63,9 +69,16 @@ export const related = (id: string, relation: Relation): Person[] =>
     .filter((n) => n.relation === relation)
     .map((n) => person(n.id));
 
-/** Siblings from explicit sibling links and from shared recorded parents. */
+/** Siblings from explicit sibling links, followed from one to the next, and from shared recorded parents. */
 export function siblingsOf(id: string): Person[] {
-  const out = new Map(related(id, 'sibling').map((p) => [p.id, p]));
+  const out = new Map<string, Person>();
+  const queue = [id];
+  for (const current of queue)
+    for (const p of related(current, 'sibling'))
+      if (p.id !== id && !out.has(p.id)) {
+        out.set(p.id, p);
+        queue.push(p.id);
+      }
   for (const parent of related(id, 'parent'))
     for (const child of related(parent.id, 'child')) if (child.id !== id) out.set(child.id, child);
   return [...out.values()];

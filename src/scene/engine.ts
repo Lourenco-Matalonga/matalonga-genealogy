@@ -26,7 +26,7 @@ import {
   transformCurve,
   type Curve,
 } from './geometry';
-import { igniteState, IGNITE_MS, type IgniteState } from './ignite';
+import { igniteState, IGNITE_MS, isLit, travellers, type IgniteState } from './ignite';
 import { GOLD, GOLD_CORE, houseColor, IVORY, MONO, PEARL, rgba, ROSE, SANS, SERIF, VOID } from './palette';
 import { SkyRenderer, type Camera } from './sky';
 import { BODY, BODY_SPRITE_SIZE, bodySprite, drawGlow } from './sprites';
@@ -168,7 +168,7 @@ export class SceneEngine {
         radius: nodeRadius(p),
         color: houseColor(p.house),
         label: shortName(p.id),
-        caption: p.birthYear === null ? 'year not recorded' : lifespan(p.id),
+        caption: lifespan(p.id),
         living: isPresumedLiving(p),
         crowned: p.id !== ID.benedita && royalStatus(p.id) === 'recorded',
         alpha: 0,
@@ -247,7 +247,7 @@ export class SceneEngine {
       top: 76,
       right: s.selected ? 416 : 28,
       bottom: s.view === 'chronos' ? 116 : 36,
-      left: s.pathOpen ? 412 : s.view === 'astrolabe' && !s.igniting && this.width >= 1100 ? 264 : 28,
+      left: s.pathOpen ? 412 : s.view === 'astrolabe' && !s.igniting && this.width >= 1100 ? 316 : 28,
     };
   }
 
@@ -276,7 +276,7 @@ export class SceneEngine {
       const i = this.insets();
       // Fill the height; open on the recent centuries, where most people are.
       const h = this.height - i.top - i.bottom - 60;
-      const k = clamp(h / (chronos.height + 150), this.mobile ? 0.34 : 0.3, 0.9);
+      const k = clamp(h / (chronos.height + 150), this.mobile ? 0.34 : 0.26, 0.9);
       return { k, x: this.width - i.right - (TIMELINE_WIDTH + 70) * k, y: i.top + 60 + 120 * k };
     }
     if (this.mobile)
@@ -455,14 +455,8 @@ export class SceneEngine {
     return a;
   }
 
-  /** Has the comet already passed this person? */
   private lit(id: string): boolean {
-    const g = this.ignite;
-    if (!g) return false;
-    const i = lourencoLine.indexOf(id);
-    if (i >= 0 && i <= g.gold + 0.05) return true;
-    const j = mariaRitaLine.indexOf(id);
-    return g.rose !== null && j >= 0 && j <= g.rose + 0.05;
+    return this.ignite !== null && isLit(this.ignite, id);
   }
 
   // ── Ignite ────────────────────────────────────────────────────────────
@@ -618,7 +612,7 @@ export class SceneEngine {
     const two = (n: number) => String(n).padStart(2, '0');
     const t: Telemetry = {
       ra: `${two(hours)}h${two(minutes)}m`,
-      dec: `${dec < 0 ? '−' : '+'}${Math.abs(dec).toFixed(1).padStart(4, '0')}°`,
+      dec: `${dec < 0 ? '−' : '+'}${Math.abs(dec).toFixed(1).padStart(4, '0').replace('.', ',')}°`,
       depth: `G${two(Math.round(depth))}`,
       zoom: this.camera.k,
     };
@@ -1053,10 +1047,12 @@ export class SceneEngine {
     const g = this.ignite;
     if (g) {
       if (g.bloom > 0 || g.gold <= 0) return [];
-      const gold: Comet = { chain: lourencoLine, at: g.gold, color: GOLD, core: GOLD_CORE };
-      return g.rose === null
-        ? [gold]
-        : [gold, { chain: mariaRitaLine, at: g.rose, color: ROSE, core: GOLD_CORE }];
+      return travellers(g).map(({ chain, at, side }) => ({
+        chain,
+        at,
+        color: side === 'gold' ? GOLD : ROSE,
+        core: GOLD_CORE,
+      }));
     }
     const chain = this.kinship?.steps.map((p) => p.id);
     if (!chain || chain.length < 2 || !this.state.motion) return [];
@@ -1166,7 +1162,7 @@ export class SceneEngine {
     if (s.view === 'chronos') boxes.push([0, 0, w, 158], [0, h - 112, w, h]);
     else {
       boxes.push([0, h - 44, s.pathOpen ? 730 : 620, h]);
-      if (!s.pathOpen) boxes.push([0, 76, 256, 380], [0, h - 164, 270, h]);
+      if (!s.pathOpen) boxes.push([0, 76, 310, 380], [0, h - 164, 270, h]);
     }
     return boxes;
   }
@@ -1252,7 +1248,7 @@ export class SceneEngine {
     for (const lane of chronos.lanes) {
       const top = lane.top * this.camera.k + this.camera.y;
       const h = lane.height * this.camera.k;
-      const name = HOUSES[lane.house].short;
+      const name = HOUSES[lane.house].name;
       const ceiling = this.insets().top + 82;
       const y = clamp(top + 15, ceiling, top + h - 12);
       if (y > this.height - this.insets().bottom || y < ceiling) continue;

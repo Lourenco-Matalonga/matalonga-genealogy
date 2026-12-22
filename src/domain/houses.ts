@@ -22,31 +22,32 @@ export const HOUSES: Record<HouseId, House> = {
     short: 'Matalonga',
     color: '#27D7F5',
     shape: 'hexagon',
-    seat: 'Terrassa, Catalonia',
+    seat: 'Terrassa, Catalunha',
     summary:
-      'Catalan textile people who carried spinning and dyeing into Portugal. In 1959 they co-founded the Fiandeira de Avelar, and in Famalicão a dye works they named Tinturaria Egara, after the Roman name of Terrassa.',
+      'Industriais têxteis catalães que trouxeram a fiação e a tinturaria para Portugal. Em 1959 cofundaram a FIAR — Fiandeira de Avelar e, em Famalicão, a Tinturaria Egara, batizada com o nome romano de Terrassa. Como contexto histórico, a Casa Matalonga remonta a Can Matalonga, em Collbató, e deu dois alcaldes a Terrassa: Pelegrí Matalonga i Payeras (1901) e Pere Matalonga i Feliu (1952–1953). Falta ainda o documento que prove a filiação entre essa casa e o ramo português.',
     trail: [
+      { place: 'Can Matalonga, Collbató', context: true },
       { place: 'Terrassa (Egara)' },
       { place: 'Avelar' },
       { place: 'Famalicão' },
       { place: 'Lisboa' },
     ],
     etymology:
-      'Catalan place-name surname, probably from mata (thicket) and llonga (long): the long thicket. Planas is likewise topographic, from flat ground.',
+      'Apelido toponímico catalão, provavelmente de mata (mato, bosque denso) e llonga (longa): a mata longa. Planas é também toponímico, de terreno plano.',
     heraldry:
-      'No coat of arms is recorded for this line in the database, so none is shown. The hexagon is only a map symbol.',
+      'A base de dados não regista brasão para esta linha, pelo que não se mostra nenhum. O hexágono é apenas um símbolo do mapa.',
   },
   silva_sanches: {
     id: 'silva_sanches',
-    name: 'Silva Sanches & Alves Caetano',
+    name: 'Silva Sanches e Alves Caetano',
     short: 'Silva Sanches',
     color: '#F0A03C',
     shape: 'sun',
     seat: 'Arganil, Beira',
     summary:
-      'The long arm of the mesh. From Charlemagne through Hugh Capet and the first kings of Portugal, then by D. Afonso Sanches, son of D. Dinis, down to Colonel Álvaro da Silva Sanches, mayor of Arganil. His wife Arminda was the elder sister of Marcelo Caetano.',
+      'O braço longo da malha. De Carlos Magno, por Hugo Capeto e pelos primeiros reis de Portugal, segue por D. Afonso Sanches, filho de D. Dinis, até ao Coronel Álvaro Duarte da Silva Sanches, presidente da Câmara de Arganil. Pelos condes de Prades junta-se-lhe a Coroa de Aragão, com Jaime II, e por Urraca de Castela a de Inglaterra, com Guilherme I, o Conquistador. Arminda, mulher do Coronel, era a irmã mais velha de Marcelo Caetano.',
     trail: [
-      { place: 'Aachen' },
+      { place: 'Aquisgrão' },
       { place: 'Paris' },
       { place: 'Dijon' },
       { place: 'Guimarães' },
@@ -56,9 +57,9 @@ export const HOUSES: Record<HouseId, House> = {
       { place: 'Lisboa' },
     ],
     etymology:
-      'Silva is Latin for woodland. Sanches is a patronymic, son of Sancho. Caetano comes from the Latin Caietanus, a person from Gaeta.',
+      'Silva é o latim para bosque ou mato. Sanches é patronímico: filho de Sancho. Caetano vem do latim Caietanus, natural de Gaeta.',
     heraldry:
-      'Medieval ancestors on this line were royal, but arms belong to a person or a line, not to a surname. The database records no grant to the modern family, so none is shown.',
+      'Os antepassados medievais desta linha eram reis, mas as armas pertencem a uma pessoa ou a uma linhagem, não a um apelido. A base de dados não regista concessão à família moderna, pelo que não se mostra nenhuma.',
   },
   sousa_lopes: {
     id: 'sousa_lopes',
@@ -68,12 +69,12 @@ export const HOUSES: Record<HouseId, House> = {
     shape: 'circle',
     seat: 'Louro, Vila Nova de Famalicão',
     summary:
-      'Minho industrialists and winegrowers. Manuel de Sousa Lopes acquired Quinta do Cruzeiro and Quinta da Senra. In 1971 the family incorporated the Sociedade Agrícola da Casa do Cruzeiro, and in 1977 added Casa da Torre.',
-    trail: [{ place: 'Louro' }, { place: 'Famalicão' }, { place: 'Porto' }],
+      'Industriais e viticultores do Minho. Em 1927, Manuel de Sousa Lopes fundou no Louro a empresa que deu origem à SEPOL, referência nacional em botões e acessórios têxteis, e adquiriu a Quinta do Cruzeiro e a Quinta da Senra. Com Elvira Melo Nogueira teve nove filhos, que em 1971 constituíram com a mãe a Sociedade Agrícola da Casa do Cruzeiro. Em 1977, Manuel Artur comprou a Casa da Torre, hoje Adega Casa da Torre.',
+    trail: [{ place: 'Louro' }, { place: 'Famalicão' }, { place: 'Porto (Massarelos)' }],
     etymology:
-      'Nogueira is the walnut tree. Sousa comes from the river Sousa in the north. Lopes is a patronymic, son of Lopo, from the Latin lupus, wolf.',
+      'Nogueira é a árvore da noz. Sousa vem do rio Sousa, no Norte. Lopes é patronímico: filho de Lopo, do latim lupus, lobo.',
     heraldry:
-      'No coat of arms is recorded for this line in the database. Nothing links it to the medieval House of Sousa, and the map does not imply that it does.',
+      'A base de dados não regista brasão para esta linha. Nada a liga à Casa medieval de Sousa, e o mapa não o sugere.',
   },
   pollmann_georgi: {
     id: 'pollmann_georgi',
@@ -81,33 +82,39 @@ export const HOUSES: Record<HouseId, House> = {
     short: 'Pollmann Georgi',
     color: '#A9A4FF',
     shape: 'diamond',
-    seat: 'Germany, then northern Portugal',
+    seat: 'Alemanha e Norte de Portugal',
     summary:
-      'The German line. Karin Pollmann Georgi de Sousa Lopes is named among the 1971 founding shareholders of the Casa do Cruzeiro. Earlier Cascais lodging records mention a Pollmann Georgi family, and are kept here as context only.',
+      'A linha germano-portuguesa, com três irmãos registados: Karin, Klaus e Werner. Karin casou com Manuel Francisco Nogueira de Sousa Lopes e consta da escritura da Sociedade Agrícola da Casa do Cruzeiro, em 1971. Boletins de alojamento de Cascais, de meados do século XX, referem uma família Pollmann Georgi e ficam aqui apenas como contexto.',
     trail: [
-      { place: 'Germany', context: true },
+      { place: 'Alemanha' },
       { place: 'Cascais / Estoril', context: true },
       { place: 'Famalicão' },
       { place: 'Porto' },
     ],
     etymology:
-      'Pollmann is probably a Low German topographic name for someone living by a pool. Georgi is the Latin genitive of Georgius: of George.',
-    heraldry: 'No coat of arms is recorded for this line in the database, so none is shown.',
+      'Pollmann é provavelmente um nome toponímico do baixo-alemão, para quem vivia junto a uma lagoa. Georgi é o genitivo latino de Georgius: de Jorge.',
+    heraldry: 'A base de dados não regista brasão para esta linha, pelo que não se mostra nenhum.',
   },
   abreu_coutinho: {
     id: 'abreu_coutinho',
-    name: 'Abreu Coutinho & Telles de Faria',
+    name: 'Abreu Coutinho e Cerveira Bastos',
     short: 'Abreu Coutinho',
     color: '#FF5C9E',
     shape: 'shield',
-    seat: 'Minho and Douro',
+    seat: 'Minho e Douro',
     summary:
-      'Maria Rita’s house. It leaves the royal trunk at D. Afonso III through his son D. Martim Afonso Chichorro, passes through Sousa Chichorro, Silva and Abreu de Lima, and reaches Abreu Coutinho in the eighteenth century.',
-    trail: [{ place: 'Coimbra' }, { place: 'Mortágua' }, { place: 'Minho' }, { place: 'Douro' }],
+      'A casa de Maria Rita. Três dos seus quatro avós têm ascendência real registada: João de Abreu Coutinho, pelos senhores de Mafra e Ericeira, pelos Sousa Chichorro e pelos Albuquerque; Maria Judite Lobo Bandeira, por Sancho IV de Castela; e Isabel Cerveira Pinto, de novo pelos senhores de Mafra. Só Gustavo Correia Bastos não tem, nesta base de dados, uma linha até um monarca.',
+    trail: [
+      { place: 'Coimbra' },
+      { place: 'Mafra e Ericeira' },
+      { place: 'Mortágua' },
+      { place: 'Minho' },
+      { place: 'Douro' },
+    ],
     etymology:
-      'Abreu and Faria are northern Portuguese place names. Coutinho is a diminutive of couto, an enclosed and privileged estate. Telles is a patronymic, son of Telo.',
+      'Abreu e Cerveira são topónimos do Norte de Portugal. Coutinho é diminutivo de couto, terra fechada e privilegiada. Bastos vem provavelmente das Terras de Basto.',
     heraldry:
-      'Portuguese armorials do record arms for medieval lineages bearing several of these names. The database ties no specific grant to a person here, so none is reproduced.',
+      'Os armoriais portugueses registam armas para linhagens medievais com vários destes nomes. A base de dados não liga nenhuma concessão concreta a uma pessoa aqui presente, pelo que não se reproduz nenhuma.',
   },
 };
 export const HOUSE_LIST = Object.values(HOUSES);

@@ -1,11 +1,15 @@
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Crown } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { count, longDate } from '../domain/format';
+import { generationsBack } from '../domain/generation';
 import { auditDate, links, people, recheckedLinks } from '../domain/graph';
 import { HOUSE_LIST, HOUSES } from '../domain/houses';
+import type { HouseId } from '../domain/schema';
 import { lifespan, baseName } from '../domain/names';
 import { hasDirectRecord, isVerified, sourceLedger, tierCounts } from '../domain/provenance';
 import { fold } from '../domain/search';
 import { actions, useStore } from '../state/store';
+import { RoyalAudit } from './RoyalAudit';
 import { HouseMark, TierMeter, TierPill } from './ui';
 
 const LEDGER_PREVIEW = 8;
@@ -25,7 +29,7 @@ function Ledger({ domain, entries }: { domain: string; entries: ReturnType<typeo
               <span>
                 {e.people.length === 1 ? baseName(e.people[0]!.name) : e.label}
                 <small>
-                  {e.kind === 'portal' ? 'Homepage, no direct record' : e.people.length === 1 ? e.label : `${e.people.length} people`}
+                  {e.kind === 'portal' ? 'Página geral, sem registo direto' : e.people.length === 1 ? e.label : `${e.people.length} pessoas`}
                 </small>
               </span>
               <ArrowUpRight size={15} aria-hidden="true" />
@@ -35,7 +39,7 @@ function Ledger({ domain, entries }: { domain: string; entries: ReturnType<typeo
       </ul>
       {entries.length > LEDGER_PREVIEW && (
         <button type="button" className="button button--quiet" onClick={() => setAll(!all)}>
-          {all ? 'Show fewer' : `Show all ${entries.length}`}
+          {all ? 'Mostrar menos' : `Mostrar todas (${entries.length})`}
         </button>
       )}
     </section>
@@ -48,17 +52,37 @@ export function Atlas() {
   const verifiedOnly = useStore((s) => s.verifiedOnly);
   const [query, setQuery] = useState('');
   const scroller = useRef<HTMLDivElement>(null);
+  const page = useRef<HTMLElement>(null);
+  const toHouse = useRef(false);
+  const [atAudit, setAtAudit] = useState(true);
+  const markSection = () => {
+    const top = page.current?.getBoundingClientRect().top;
+    if (top !== undefined) setAtAudit(top > window.innerHeight / 2);
+  };
   const house = HOUSES[id];
   useEffect(() => {
     setQuery('');
-    scroller.current?.scrollTo({ top: 0 });
   }, [id]);
+  useEffect(() => {
+    setAtAudit(true);
+  }, [view]);
+  // Choosing a house brings its page up; the comparison stays above it.
+  const showPage = () => page.current?.scrollIntoView({ block: 'start' });
+  useEffect(() => {
+    if (toHouse.current) showPage();
+    toHouse.current = false;
+  }, [id]);
+  const choose = (next: HouseId) => {
+    if (next === id) return showPage();
+    toHouse.current = true;
+    useStore.setState({ atlasHouse: next });
+  };
 
   const members = useMemo(
     () =>
       people
         .filter((p) => p.house === id && (!verifiedOnly || isVerified(p.verification)))
-        .toSorted((a, b) => b.generation - a.generation || (a.birthYear ?? 0) - (b.birthYear ?? 0)),
+        .toSorted((a, b) => generationsBack(a.id) - generationsBack(b.id) || (a.birthYear ?? 0) - (b.birthYear ?? 0)),
     [id, verifiedOnly],
   );
   const memberIds = useMemo(() => new Set(members.map((p) => p.id)), [members]);
@@ -71,16 +95,22 @@ export function Atlas() {
   if (view !== 'atlas') return null;
 
   return (
-    <div className="atlas" ref={scroller} tabIndex={-1}>
-      <nav className="atlas__rail" aria-label="Houses">
+    <div className="atlas" ref={scroller} tabIndex={-1} onScroll={markSection}>
+      <nav className="atlas__rail" aria-label="Secções do Atlas">
+        <button type="button" aria-current={atAudit || undefined} onClick={() => scroller.current?.scrollTo({ top: 0 })}>
+          <Crown size={18} strokeWidth={1.6} color="#FFDF8C" aria-hidden="true" />
+          Auditoria real
+        </button>
         {HOUSE_LIST.map((h) => (
-          <button key={h.id} type="button" aria-pressed={h.id === id} onClick={() => useStore.setState({ atlasHouse: h.id })}>
+          <button key={h.id} type="button" aria-current={(!atAudit && h.id === id) || undefined} onClick={() => choose(h.id)}>
             <HouseMark house={h.id} />
-            {h.short}
+            {h.name}
           </button>
         ))}
       </nav>
-      <article className="atlas__page" key={id} style={{ '--house': house.color } as React.CSSProperties}>
+      <div className="atlas__content">
+      <RoyalAudit />
+      <article className="atlas__page" ref={page} key={id} style={{ '--house': house.color } as React.CSSProperties}>
         <header className="atlas__hero">
           <HouseMark house={id} size={58} />
           <div>
@@ -90,61 +120,61 @@ export function Atlas() {
         </header>
         <p className="atlas__summary">{house.summary}</p>
         <dl className="facts facts--wide">
-          <div><dt>People</dt><dd className="num">{members.length}</dd></div>
-          <div><dt>Birth years</dt><dd className="num">{years.length ? `${Math.min(...years)}–${Math.max(...years)}` : 'not recorded'}</dd></div>
-          <div><dt>Links</dt><dd className="num">{houseLinks.length}</dd></div>
+          <div><dt>Pessoas</dt><dd className="num">{members.length}</dd></div>
+          <div><dt>Anos de nascimento</dt><dd className="num">{years.length ? `${Math.min(...years)}–${Math.max(...years)}` : 'não registados'}</dd></div>
+          <div><dt>Ligações</dt><dd className="num">{houseLinks.length}</dd></div>
           {rechecked > 0 && (
             <div>
-              <dt>Parentage re-read</dt>
+              <dt>Filiações auditadas</dt>
               <dd className="num">{rechecked}</dd>
-              <dd className="facts__note">on Geneall, {auditDate}</dd>
+              <dd className="facts__note">no Geneall, a {longDate(auditDate)}</dd>
             </div>
           )}
         </dl>
 
         <section>
-          <h3>Migration trail</h3>
+          <h3>Percurso migratório</h3>
           <ol className="trail">
             {house.trail
               .filter((t) => !verifiedOnly || !t.context)
               .map((t, i) => (
                 <li key={t.place} data-context={t.context || undefined}>
                   {i > 0 && <ArrowRight size={15} aria-hidden="true" />}
-                  <span>{t.place}{t.context && <small>context</small>}</span>
+                  <span>{t.place}{t.context && <small>contexto</small>}</span>
                 </li>
               ))}
           </ol>
         </section>
 
         <section>
-          <h3>Verification</h3>
+          <h3>Verificação</h3>
           <TierMeter counts={tierCounts(members)} />
           {withoutRecord > 0 && (
             <p className="hint">
-              {withoutRecord} of {members.length} cite an institution whose record has no public link. Those entries open its homepage.
+              {withoutRecord} de {count(members.length, 'pessoa', 'pessoas')} {withoutRecord === 1 ? 'cita' : 'citam'} uma instituição cujo registo não tem ligação pública. Essas entradas abrem a página geral da instituição.
             </p>
           )}
         </section>
 
         <div className="atlas__columns">
           <section>
-            <h3>The name</h3>
+            <h3>O nome</h3>
             <p>{house.etymology}</p>
           </section>
           <section>
-            <h3>Heraldry</h3>
+            <h3>Heráldica</h3>
             <p>{house.heraldry}</p>
           </section>
         </div>
 
         <section>
           <div className="atlas__tablehead">
-            <h3>Members</h3>
-            <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Filter members" aria-label="Filter members" />
+            <h3>Membros</h3>
+            <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Filtrar membros" aria-label="Filtrar membros" />
           </div>
           <table className="members">
             <thead>
-              <tr><th scope="col">Name</th><th scope="col">Years</th><th scope="col">Gen</th><th scope="col">Verification</th></tr>
+              <tr><th scope="col">Nome</th><th scope="col">Anos</th><th scope="col">Geração</th><th scope="col">Verificação</th></tr>
             </thead>
             <tbody>
               {rows.map((p) => (
@@ -154,17 +184,17 @@ export function Atlas() {
                     <small>{p.role}</small>
                   </td>
                   <td className="num">{lifespan(p.id)}</td>
-                  <td className="num">{Math.abs(p.generation)}</td>
+                  <td className="num">{Math.abs(generationsBack(p.id))}</td>
                   <td><TierPill tier={p.verification} /></td>
                 </tr>
               ))}
             </tbody>
           </table>
-          {rows.length === 0 && <p className="hint">No member matches “{query}”.</p>}
+          {rows.length === 0 && <p className="hint">Nenhum membro corresponde a «{query}».</p>}
         </section>
 
         <section>
-          <h3>External sources</h3>
+          <h3>Fontes externas</h3>
           <div className="ledgers">
             {sourceLedger(members).map(([domain, entries]) => (
               <Ledger key={domain} domain={domain} entries={entries} />
@@ -172,6 +202,7 @@ export function Atlas() {
           </div>
         </section>
       </article>
+      </div>
     </div>
   );
 }

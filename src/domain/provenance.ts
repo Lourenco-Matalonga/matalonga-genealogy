@@ -3,28 +3,28 @@ import type { Person, Tier } from './schema';
 
 export const TIER_INFO: Record<Tier, { label: string; short: string; rim: string; detail: string }> = {
   primary_verified: {
-    label: 'Primary verified',
-    short: 'Primary',
-    rim: 'Solid rim',
-    detail: 'Portuguese civil filiation: parents as stated on the civil record.',
+    label: 'Verificação primária',
+    short: 'Primária',
+    rim: 'Contorno contínuo',
+    detail: 'Filiação civil portuguesa: pais conforme constam do registo civil ou do registo familiar direto.',
   },
   geneall_verified: {
-    label: 'Geneall verified',
+    label: 'Verificado no Geneall',
     short: 'Geneall',
-    rim: 'Double hairline rim',
-    detail: 'Matched to an individual geneall.net person record.',
+    rim: 'Contorno duplo fino',
+    detail: 'Corresponde a uma ficha individual em geneall.net.',
   },
   archival_verified: {
-    label: 'Archival verified',
-    short: 'Archival',
-    rim: 'Bracketed rim',
-    detail: 'Named in an official gazette, chamber of commerce or institutional record.',
+    label: 'Verificado em arquivo',
+    short: 'Arquivo',
+    rim: 'Contorno em cantos',
+    detail: 'Consta de um jornal oficial, de uma associação comercial ou de um registo institucional.',
   },
   heritage_context: {
-    label: 'Heritage context',
-    short: 'Context',
-    rim: 'Dashed rim',
-    detail: 'Historical origin context only. This is not proven direct parentage.',
+    label: 'Contexto histórico',
+    short: 'Contexto',
+    rim: 'Contorno tracejado',
+    detail: 'Apenas contexto de origem histórica. Não é filiação direta comprovada.',
   },
 };
 

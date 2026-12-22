@@ -1,4 +1,5 @@
 import type { Ref } from 'react';
+import { people } from '../domain/graph';
 
 /** The living mesh. All drawing and gestures belong to SceneEngine. */
 export function GraphCanvas({ ref }: { ref: Ref<HTMLCanvasElement> }) {
@@ -7,7 +8,7 @@ export function GraphCanvas({ ref }: { ref: Ref<HTMLCanvasElement> }) {
       ref={ref}
       className="scene-canvas scene-canvas--live"
       role="img"
-      aria-label="Family mesh of 131 people. Use search or the Atlas to browse the same people as text."
+      aria-label={`Malha familiar de ${people.length} pessoas. Use a pesquisa ou o Atlas para percorrer as mesmas pessoas em texto.`}
     />
   );
 }

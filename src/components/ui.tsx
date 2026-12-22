@@ -37,7 +37,7 @@ export function HouseMark({ house, size = 18 }: { house: House['id']; size?: num
 export function Share({ value }: { value: string }) {
   const [base, exponent] = value.split('^');
   return exponent ? (
-    <span aria-label={`2 to the power of ${exponent}`}>
+    <span aria-label={`2 elevado a ${exponent.replace('-', 'menos ')}`}>
       {base}
       <sup>{exponent.replace('-', '−')}</sup>
     </span>
@@ -67,7 +67,7 @@ export function SourceLinks({ person }: { person: Person }) {
               <ArrowUpRight size={13} aria-hidden="true" />
             </span>
             {sourceKind(s.url) === 'portal' && (
-              <span className="sources__note">Institution homepage. The record itself has no public link.</span>
+              <span className="sources__note">Página geral da instituição. O registo em si não tem ligação pública.</span>
             )}
           </a>
         </li>

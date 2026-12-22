@@ -8,9 +8,9 @@ export interface Point {
 }
 
 const GENERATION_YEARS = 30;
-const COLUMN_GAP = 104;
-const ROW_GAP = 64;
-const LANE_PADDING = 46;
+const COLUMN_GAP = 84;
+const ROW_GAP = 58;
+const LANE_PADDING = 42;
 const LANE_ORDER: readonly HouseId[] = [
   'abreu_coutinho',
   'silva_sanches',
@@ -24,6 +24,25 @@ function computePlacementYears(): Map<string, number> {
   const years = new Map<string, number>();
   for (const p of people) if (p.birthYear !== null) years.set(p.id, p.birthYear);
   const mean = (v: number[]) => v.reduce((a, b) => a + b, 0) / v.length;
+
+  // Between a dated ancestor and a dated descendant, generations are spaced evenly.
+  const nearestDated = (id: string, relation: 'parent' | 'child') => {
+    let ring = [id];
+    for (let steps = 1; ring.length > 0; steps++) {
+      ring = ring.flatMap((q) => related(q, relation).map((r) => r.id));
+      const dated = ring.flatMap((q) => person(q).birthYear ?? []);
+      if (dated.length) return { steps, year: mean(dated) };
+    }
+    return null;
+  };
+  for (const p of people) {
+    if (p.birthYear !== null) continue;
+    const above = nearestDated(p.id, 'parent');
+    const below = nearestDated(p.id, 'child');
+    if (above && below)
+      years.set(p.id, Math.round(above.year + ((below.year - above.year) * above.steps) / (above.steps + below.steps)));
+  }
+
   for (let pass = 0; pass < people.length && years.size < people.length; pass++) {
     const found = new Map<string, number>();
     for (const p of people) {

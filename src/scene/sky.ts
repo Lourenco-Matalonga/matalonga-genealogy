@@ -170,9 +170,9 @@ export class SkyRenderer {
       ctx.arc(x, y, r, 0, Math.PI * 2);
       ctx.stroke();
       if (major || d === 1) this.ticks(f, r, d === 1 ? 15 : 5, alpha, d === 5 || d === 20);
-      if (r > 50) {
-        // These bearings stay clear of every branch and both arms.
-        const at = polar(r, d > 18 ? 20 : 244);
+      if (r > 50 && d > 1) {
+        // These bearings run between the branches and clear of every arm.
+        const at = polar(r, d > 18 ? 20 : 267);
         ctx.globalAlpha = alpha * 0.45;
         ctx.fillStyle = IVORY;
         ctx.fillText(`G${d}`, x + at.x, y + at.y);

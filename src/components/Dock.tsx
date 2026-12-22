@@ -11,16 +11,16 @@ export function Dock() {
     actions.setView(v);
   };
   const items = [
-    { label: 'Astrolabe', Icon: Orbit, on: view === 'astrolabe' && !pathOpen && !igniting, act: go('astrolabe') },
-    { label: 'Chronos', Icon: ChartGantt, on: view === 'chronos' && !pathOpen, act: go('chronos') },
+    { label: 'Astrolábio', Icon: Orbit, on: view === 'astrolabe' && !pathOpen && !igniting, act: go('astrolabe') },
+    { label: 'Cronologia', Icon: ChartGantt, on: view === 'chronos' && !pathOpen, act: go('chronos') },
     { label: 'Atlas', Icon: BookOpen, on: view === 'atlas', act: go('atlas') },
-    { label: 'Pathfinder', Icon: Route, on: pathOpen, act: () => (pathOpen ? actions.closePath() : actions.openPath()) },
-    { label: 'Ignite', Icon: Sparkles, on: igniting, act: actions.ignite },
+    { label: 'Traçador', Icon: Route, on: pathOpen, act: () => (pathOpen ? actions.closePath() : actions.openPath()) },
+    { label: 'Acender', Icon: Sparkles, on: igniting, act: actions.ignite },
   ];
   return (
-    <nav className="dock" aria-label="Main">
+    <nav className="dock" aria-label="Principal">
       {items.map(({ label, Icon, on, act }) => (
-        <button key={label} type="button" aria-pressed={on} onClick={act} data-ignite={label === 'Ignite' || undefined}>
+        <button key={label} type="button" aria-pressed={on} onClick={act} data-ignite={label === 'Acender' || undefined}>
           <Icon size={20} strokeWidth={1.6} aria-hidden="true" />
           <span>{label}</span>
         </button>

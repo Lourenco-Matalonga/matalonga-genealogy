@@ -1,4 +1,4 @@
-import { ID, neighbors } from './graph';
+import { ID, neighbors, person } from './graph';
 
 const memo = new Map<string, ReadonlyMap<string, number>>();
 
@@ -25,9 +25,16 @@ export function ancestorDepths(id: string): ReadonlyMap<string, number> {
 export const depthsFromLourenco = ancestorDepths(ID.lourenco);
 export const depthsFromMariaRita = ancestorDepths(ID.mariaRita);
 
-/** 1 → "50%", 3 → "12.5%", 25 → "2^-25". Beyond ten generations a percentage stops being readable. */
+/**
+ * Generations from Lourenço's or Maria Rita's own, whichever pedigree the person belongs to
+ * (Lourenço first). The stored value follows the longer line for three shared ancestors.
+ */
+export const generationsBack = (id: string): number =>
+  depthsFromLourenco.get(id) ?? depthsFromMariaRita.get(id) ?? -person(id).generation;
+
+/** 1 → "50%", 3 → "12,5%", 25 → "2^-25". Beyond ten generations a percentage stops being readable. */
 export function formatShare(generations: number): string {
-  if (generations <= 10) return `${Number((100 / 2 ** generations).toPrecision(4))}%`;
+  if (generations <= 10) return `${String(Number((100 / 2 ** generations).toPrecision(4))).replace('.', ',')}%`;
   return `2^-${generations}`;
 }
 

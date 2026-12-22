@@ -21,7 +21,7 @@ export function IgniteOverlay() {
   }, [igniting, engine]);
   if (!igniting) return null;
   return (
-    <div className="ignite" role="region" aria-label="Royal bloodline sequence">
+    <div className="ignite" role="region" aria-label="Sequência da linhagem real">
       <div className="ignite__card" aria-live="polite">
         <Odometer year={747} live />
         {card && (
@@ -33,7 +33,7 @@ export function IgniteOverlay() {
       </div>
       <button type="button" className="button ignite__stop" onClick={actions.endIgnite}>
         <X size={16} aria-hidden="true" />
-        Stop <kbd className="only-desktop">Esc</kbd>
+        Parar <kbd className="only-desktop">Esc</kbd>
       </button>
       <span className="ignite__bar" aria-hidden="true"><span ref={bar} /></span>
     </div>

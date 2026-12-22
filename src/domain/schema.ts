@@ -55,12 +55,37 @@ const linkSchema = z.object({
 });
 export type Link = z.infer<typeof linkSchema>;
 
+const generations = z.number().int().nonnegative().optional();
+
 export const datasetSchema = z.object({
   meta: z.object({
     earliestYear: z.number(),
     latestYear: z.number(),
     totalPeople: z.number(),
     totalLinks: z.number(),
+    subject: z.string().optional(),
+    timeSpanYears: z.number().optional(),
+    // Headline findings. Tests recompute every one of them from the links.
+    convergenceAncestorId: z.string().optional(),
+    closestConvergenceId: z.string().optional(),
+    anchorId: z.string().optional(),
+    spouseId: z.string().optional(),
+    daughterId: z.string().optional(),
+    charlemagneId: z.string().optional(),
+    afonsoHenriquesId: z.string().optional(),
+    williamConquerorId: z.string().optional(),
+    jaimeIIId: z.string().optional(),
+    lourencoToAfonsoIIIGens: generations,
+    mariaRitaToAfonsoIIIGens: generations,
+    lourencoToDinisGens: generations,
+    mariaRitaToDinisGens: generations,
+    lourencoToAlbuquerqueGens: generations,
+    mariaRitaToAlbuquerqueGens: generations,
+    lourencoToAfonsoHenriquesGens: generations,
+    lourencoToCharlemagneGens: generations,
+    lourencoRoyalGrandparents: generations,
+    mariaRitaRoyalGrandparents: generations,
+    cousinRelationship: z.string().optional(),
   }),
   people: z.array(personSchema),
   links: z.array(linkSchema),

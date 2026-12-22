@@ -267,7 +267,7 @@
   z-index: 12;
   top: 84px;
   left: 22px;
-  width: 226px;
+  width: 282px;
   max-height: calc(100% - 330px);
   overflow-y: auto;
   padding: 8px;
@@ -734,10 +734,10 @@
 }
 .presets button {
   display: flex;
-  justify-content: space-between;
-  gap: 10px;
+  flex-direction: column;
+  gap: 1px;
   width: 100%;
-  padding: 8px 4px;
+  padding: 7px 4px;
   border-bottom: 1px solid var(--line);
   text-align: left;
   font-size: 14px;
@@ -745,7 +745,6 @@
 .presets button span {
   color: var(--muted);
   font-size: 13px;
-  white-space: nowrap;
 }
 .presets button:is(:hover, [aria-pressed='true']) {
   color: var(--gold);
@@ -1063,18 +1062,159 @@
   border-radius: 3px;
   text-align: left;
   font-weight: 500;
+  line-height: 1.25;
   color: var(--muted);
 }
 .atlas__rail button:hover {
   color: var(--ivory);
 }
-.atlas__rail button[aria-pressed='true'] {
+.atlas__rail button[aria-current='true'] {
   color: var(--ivory);
   background: rgba(236, 232, 223, 0.1);
+}
+.atlas__content {
+  min-width: 0;
+}
+.atlas__page {
+  scroll-margin-top: 96px;
 }
 .atlas__page > section,
 .atlas__columns {
   margin-top: 44px;
+}
+
+/* Lourenço vs. Maria Rita */
+.audit-card {
+  margin-bottom: 72px;
+  padding-bottom: 56px;
+  border-bottom: 1px solid var(--line-strong);
+}
+.audit-card h1 {
+  font-size: clamp(27px, 3.6vw, 40px);
+}
+.audit-card h2 {
+  margin: 34px 0 12px;
+  font-size: 20px;
+}
+.audit-card__verdict {
+  margin: 18px 0 26px;
+  max-width: 60ch;
+  font: 420 19px/1.55 var(--serif);
+}
+.audit-card__verdict strong {
+  font-weight: 620;
+}
+.audit-card table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+.audit-card :is(th, td) {
+  padding: 13px 18px 13px 0;
+  text-align: left;
+  vertical-align: top;
+  font-weight: 500;
+}
+.audit-card tbody tr {
+  border-top: 1px solid var(--line);
+}
+.audit-card thead th {
+  padding-bottom: 8px;
+  font: 560 18px/1.2 var(--serif);
+}
+.audit-card thead [data-side='lourenco'] {
+  color: #27d7f5;
+}
+.audit-card thead [data-side='maria-rita'] {
+  color: #ff7db4;
+}
+.audit-card small {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.audit-card td b {
+  font: 480 27px/1.15 var(--serif);
+}
+.audit-card td[data-lead] b,
+.audit-card td.num[data-lead] {
+  color: var(--gold);
+}
+.audit-card__grandparents {
+  display: grid;
+  gap: 5px;
+  margin-top: 10px;
+  font-size: 13.5px;
+  line-height: 1.35;
+}
+.audit-card__grandparents li {
+  display: flex;
+  gap: 8px;
+  color: var(--muted);
+}
+.audit-card__grandparents svg {
+  flex: none;
+  margin-top: 1px;
+  opacity: 0.35;
+}
+.audit-card__grandparents li[data-royal] {
+  color: var(--ivory);
+}
+.audit-card__grandparents li[data-royal] svg {
+  color: var(--gold);
+  opacity: 1;
+}
+.audit-card__monarchs :is(th, td) {
+  padding-block: 7px;
+}
+.audit-card__monarchs th[colspan] {
+  padding-top: 20px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.audit-card__monarchs td.num {
+  font-size: 15px;
+}
+.audit-card__monarchs small {
+  display: inline;
+}
+.audit-card__monarchs button {
+  text-align: left;
+}
+.audit-card__monarchs button:hover {
+  color: var(--gold);
+}
+.audit-card__none {
+  font: 400 13px/1.4 var(--sans);
+  letter-spacing: 0;
+  color: var(--muted);
+}
+.audit-card__convergences {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px 26px;
+  margin-bottom: 26px;
+}
+.audit-card__convergences li {
+  padding-top: 11px;
+  border-top: 2px solid var(--gold);
+  font-size: 14.5px;
+  line-height: 1.4;
+}
+.audit-card__convergences :is(b, span) {
+  display: block;
+}
+.audit-card__convergences b {
+  margin-bottom: 4px;
+  font: 520 18px/1.25 var(--serif);
+}
+.audit-card__convergences small {
+  margin-top: 4px;
+}
+.audit-card > .hint {
+  margin-top: 16px;
 }
 .atlas__page > section > h3,
 .atlas__columns h3 {
@@ -1618,6 +1758,8 @@
     scrollbar-width: none;
   }
   .presets button {
+    flex-direction: row;
+    gap: 8px;
     align-items: center;
     min-height: 44px;
     padding: 0 12px;
@@ -1848,6 +1990,25 @@
     border: 1px solid var(--line);
     white-space: nowrap;
   }
+  .atlas__page {
+    scroll-margin-top: 130px;
+  }
+  .audit-card {
+    margin-bottom: 44px;
+    padding-bottom: 36px;
+  }
+  .audit-card__verdict {
+    font-size: 17px;
+  }
+  .audit-card :is(th, td) {
+    padding-right: 10px;
+  }
+  .audit-card__monarchs button {
+    min-height: 34px;
+  }
+  .audit-card__convergences {
+    grid-template-columns: 1fr;
+  }
   .atlas__hero {
     gap: 14px;
   }
@@ -1894,15 +2055,26 @@
     flex-basis: 100%;
   }
   .members td:nth-child(3)::before {
-    content: 'Gen ';
+    content: 'Ger. ';
   }
   .button {
     min-height: 44px;
   }
 }
 
+@media (min-width: 768px) and (max-width: 1360px) {
+  .topbar__meta {
+    display: none;
+  }
+  .topbar .toggle--motion {
+    width: 38px;
+    padding: 0;
+  }
+  .topbar .toggle--motion span {
+    display: none;
+  }
+}
 @media (min-width: 768px) and (max-width: 1120px) {
-  .topbar__meta,
   .topbar .search-trigger span,
   .topbar .search-trigger kbd {
     display: none;

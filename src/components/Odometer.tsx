@@ -21,7 +21,7 @@ export function Odometer({ year, live = false }: { year: number; live?: boolean 
     return () => void engine.year.delete(show);
   }, [year, live, engine]);
   return (
-    <span className="odometer" ref={root} role="img" aria-label={live ? 'Year' : `Year ${year}`}>
+    <span className="odometer" ref={root} role="img" aria-label={live ? 'Ano' : `Ano ${year}`}>
       {[0, 1, 2, 3].map((i) => (
         <span key={i} className="odometer__digit" aria-hidden="true">
           <span data-reel>

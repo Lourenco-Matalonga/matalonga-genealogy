@@ -1,6 +1,7 @@
 import { ancestorDepths, formatShare } from './generation';
 import { neighbors, person, type Neighbor, type Relation } from './graph';
 import { inLawTerm, relativeTerm } from './kinship';
+import { sexOf } from './names';
 import type { Link, Tier } from './schema';
 
 interface PathStep {
@@ -23,7 +24,7 @@ export interface Kinship {
   to: string;
   steps: PathStep[];
   kind: 'self' | 'blood' | 'relation';
-  /** "B is A's …" */
+  /** "B é … de A" */
   term: string;
   commonAncestors: string[];
   up: number;
@@ -111,10 +112,10 @@ function reverseSteps(steps: PathStep[]): PathStep[] {
 }
 
 const TIER_SHORT: Record<Tier, string> = {
-  primary_verified: 'Primary',
+  primary_verified: 'primária',
   geneall_verified: 'Geneall',
-  archival_verified: 'Archival',
-  heritage_context: 'Heritage context',
+  archival_verified: 'arquivo',
+  heritage_context: 'contexto histórico',
 };
 
 function auditChain(chain: readonly Link[]): ChainAudit {
@@ -133,11 +134,11 @@ function auditChain(chain: readonly Link[]): ChainAudit {
     .join(' + ');
   const summary =
     chain.length === 0
-      ? 'No links to audit'
+      ? 'Sem ligações a auditar'
       : [
-          `${verified}/${chain.length} links verified`,
+          `${verified}/${chain.length} ligações verificadas`,
           ...(breakdown ? [breakdown] : []),
-          `${gaps} unverified gap${gaps === 1 ? '' : 's'}`,
+          `${gaps} ${gaps === 1 ? 'lacuna' : 'lacunas'} por verificar`,
         ].join(' · ');
   return { total: chain.length, verified, gaps, byTier, summary };
 }
@@ -166,7 +167,7 @@ function compute(a: string, b: string, verifiedOnly: boolean): Kinship | null {
       to: b,
       steps,
       kind: a === b ? 'self' : 'blood',
-      term: relativeTerm(up, down, nearest.length),
+      term: relativeTerm(up, down, nearest.length, sexOf(b)),
       commonAncestors: nearest,
       up,
       down,
@@ -187,7 +188,7 @@ function fromRelations(a: string, b: string, steps: PathStep[]): Kinship {
     to: b,
     steps,
     kind: 'relation',
-    term: inLawTerm(relations),
+    term: inLawTerm(relations, sexOf(b)),
     commonAncestors: [],
     up: relations.filter((r) => r === 'parent').length,
     down: relations.filter((r) => r === 'child').length,
@@ -216,11 +217,11 @@ export function findKinship(a: string, b: string, verifiedOnly = false): Kinship
     steps,
     up: k.down,
     down: k.up,
-    term: relativeTerm(k.down, k.up, k.commonAncestors.length),
+    term: relativeTerm(k.down, k.up, k.commonAncestors.length, sexOf(b)),
   };
 }
 
-/** Shortest path over every relation, e.g. "spouse" where the blood path runs 45 hops. */
+/** Shortest path over every relation, e.g. "cônjuge" where the blood path runs 40 hops. */
 export function closestBond(a: string, b: string, verifiedOnly = false): Kinship | null {
   const steps = bfs(a, b, verifiedOnly);
   return steps && fromRelations(a, b, steps);

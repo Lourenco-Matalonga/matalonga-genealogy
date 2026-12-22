@@ -5,7 +5,7 @@ import { HOUSES } from '../domain/houses';
 import { lifespan, shortName } from '../domain/names';
 import { isVerified } from '../domain/provenance';
 import { placementYear } from '../layout/chronos';
-import { TIMELINE_WIDTH, xToYear, yearToX } from '../layout/eraScale';
+import { FIRST_YEAR, LAST_YEAR, TIMELINE_WIDTH, xToYear, yearToX } from '../layout/eraScale';
 import { actions, useStore } from '../state/store';
 import { Odometer } from './Odometer';
 import { HouseMark, TierPill } from './ui';
@@ -23,7 +23,7 @@ function Scrubber() {
       <div className="scrubber__track">
         <div className="scrubber__text">
           <span>{eraOf(year).name}</span>
-          <span className="num">{born} born by this year</span>
+          <span className="num">{born} pessoas nascidas até este ano</span>
         </div>
         <input
           type="range"
@@ -31,7 +31,7 @@ function Scrubber() {
           max={TIMELINE_WIDTH}
           step={1}
           value={yearToX(year)}
-          aria-label="Year"
+          aria-label="Ano"
           aria-valuetext={String(year)}
           onChange={(e) => useStore.setState({ scrubYear: Math.round(xToYear(Number(e.target.value))) })}
           onKeyDown={(e) => {
@@ -39,7 +39,7 @@ function Scrubber() {
             if (!d) return;
             e.preventDefault();
             e.stopPropagation();
-            useStore.setState({ scrubYear: Math.min(2025, Math.max(747, year + d)) });
+            useStore.setState({ scrubYear: Math.min(LAST_YEAR, Math.max(FIRST_YEAR, year + d)) });
           }}
         />
       </div>
@@ -51,8 +51,8 @@ function EraFeed() {
   const verifiedOnly = useStore((s) => s.verifiedOnly);
   const shown = byYear.filter((p) => !verifiedOnly || isVerified(p.verification));
   return (
-    <div className="feed" tabIndex={0} aria-label="Timeline by era">
-      <nav className="feed__rail" aria-label="Eras">
+    <div className="feed" tabIndex={0} aria-label="Cronologia por época">
+      <nav className="feed__rail" aria-label="Épocas">
         {ERAS.map((e) => (
           <a
             key={e.id}
@@ -114,12 +114,12 @@ export function Chronos() {
   if (view !== 'chronos') return null;
   return (
     <div className="chronos" data-mode={mode}>
-      <div className="segmented chronos__switch only-mobile" role="group" aria-label="Timeline layout" hidden={pathOpen}>
+      <div className="segmented chronos__switch only-mobile" role="group" aria-label="Disposição da cronologia" hidden={pathOpen}>
         <button type="button" aria-pressed={mode === 'feed'} onClick={() => useStore.setState({ chronosMode: 'feed' })}>
-          <Rows3 size={15} aria-hidden="true" /> Eras
+          <Rows3 size={15} aria-hidden="true" /> Épocas
         </button>
         <button type="button" aria-pressed={mode === 'chart'} onClick={() => useStore.setState({ chronosMode: 'chart' })}>
-          <ChartGantt size={15} aria-hidden="true" /> Chart
+          <ChartGantt size={15} aria-hidden="true" /> Gráfico
         </button>
       </div>
       <EraFeed />

@@ -1,5 +1,14 @@
-import { ID } from '../domain/graph';
-import { lourencoLine, mariaRitaLine } from '../domain/royal';
+import { ancestorDepths } from '../domain/generation';
+import { ID, person } from '../domain/graph';
+import {
+  generationOnTrunk,
+  highwayNodes,
+  lourencoFeeders,
+  lourencoLine,
+  mariaRitaArms,
+  mariaRitaLine,
+} from '../domain/royal';
+import { degreeLabel, royalAudit } from '../domain/royalAudit';
 import { placementYear } from '../layout/chronos';
 import { clamp, easeInOut, lerp } from './geometry';
 
@@ -30,16 +39,24 @@ export interface IgniteState {
 }
 
 const at = (id: string): number => lourencoLine.indexOf(id);
+const born = (id: string): number => person(id).birthYear!;
+const closest = royalAudit.convergences[0]!;
 const CARDS: { index: number; card: TitleCard }[] = [
-  { index: 0, card: { year: 747, title: 'Charlemagne', subtitle: 'Emperor at Aachen' } },
-  { index: at(ID.hughCapet), card: { year: 941, title: 'Hugh Capet', subtitle: 'Elected king of the Franks, 987' } },
-  { index: at(ID.afonsoHenriques), card: { year: 1109, title: 'D. Afonso Henriques', subtitle: 'First king of Portugal' } },
-  { index: SPLIT_INDEX, card: { year: 1210, title: 'D. Afonso III', subtitle: 'The line divides in two' } },
-  { index: SPLIT_INDEX + 1.2, card: { year: 1261, title: 'D. Dinis and D. Martim Chichorro', subtitle: 'Two half-brothers, two houses' } },
-  { index: at('g_32341') - 0.8, card: { year: 1895, title: 'Col. Álvaro da Silva Sanches', subtitle: 'Mayor of Arganil' } },
-  { index: at(ID.lourenco) - 0.5, card: { year: 1993, title: 'Lourenço and Maria Rita', subtitle: '21st cousins once removed' } },
+  { index: 0, card: { year: 747, title: 'Carlos Magno', subtitle: 'Imperador em Aquisgrão' } },
+  { index: at(ID.hughCapet), card: { year: 941, title: 'Hugo Capeto', subtitle: 'Eleito rei dos Francos em 987' } },
+  { index: generationOnTrunk(ID.guilhermeI), card: { year: 1025, title: 'Guilherme I, o Conquistador', subtitle: 'A linha de Inglaterra junta-se à malha' } },
+  { index: at(ID.afonsoHenriques), card: { year: 1109, title: 'D. Afonso Henriques', subtitle: 'Primeiro rei de Portugal' } },
+  { index: SPLIT_INDEX, card: { year: 1210, title: 'D. Afonso III', subtitle: 'Daqui partem as linhas de Lourenço e de Maria Rita' } },
+  { index: SPLIT_INDEX + 1, card: { year: 1261, title: 'D. Dinis e Jaime II de Aragão', subtitle: `Os monarcas mais próximos de Lourenço, a ${royalAudit.lourenco.nearest.generations} gerações` } },
+  { index: at(ID.albuquerque), card: { year: 1310, title: 'D. João Afonso de Albuquerque', subtitle: 'O antepassado comum mais próximo' } },
+  { index: at('g_32341') - 0.8, card: { year: 1895, title: 'Cor. Álvaro da Silva Sanches', subtitle: 'Presidente da Câmara de Arganil' } },
+  { index: at(ID.lourenco) - 0.5, card: { year: 1993, title: 'Lourenço e Maria Rita', subtitle: `Primos em ${degreeLabel(closest)}` } },
 ];
-const FINALE: TitleCard = { year: 2025, title: 'Benedita', subtitle: 'Both royal lines reunite after 815 years' };
+const FINALE: TitleCard = {
+  year: 2025,
+  title: 'Benedita',
+  subtitle: `Quatro ramos reais reunidos, ${born(ID.benedita) - born(ID.afonsoIII)} anos depois de D. Afonso III`,
+};
 
 /** Everything the sequence shows is a pure function of elapsed time. */
 export function igniteState(ms: number): IgniteState {
@@ -58,4 +75,47 @@ export function igniteState(ms: number): IgniteState {
     card: ms >= IMPACT_MS ? FINALE : CARDS.findLast((c) => gold >= c.index - 1e-9)!.card,
     bloom,
   };
+}
+
+interface Traveller {
+  chain: readonly string[];
+  /** Fractional position along the chain. */
+  at: number;
+  side: 'gold' | 'rose';
+}
+
+/** One light per royal line. Lourenço's advance in generation lockstep; Maria Rita's all land together. */
+export function travellers({ gold, rose }: IgniteState): Traveller[] {
+  const feeders = lourencoFeeders.map((chain) => ({ chain, at: gold - generationOnTrunk(chain[0]!) }));
+  const share = rose === null ? null : rose / (mariaRitaLine.length - 1);
+  return [
+    { chain: lourencoLine, at: gold, side: 'gold' as const },
+    ...feeders
+      .filter((f) => f.at > 0 && f.at < f.chain.length - 1)
+      .map((f) => ({ ...f, side: 'gold' as const })),
+    ...(share === null
+      ? []
+      : [mariaRitaLine, ...mariaRitaArms].map((chain) => ({
+          chain,
+          at: share * (chain.length - 1),
+          side: 'rose' as const,
+        }))),
+  ];
+}
+
+const lourencoAncestors = ancestorDepths(ID.lourenco);
+/** For Maria Rita's own ancestors: the share of the second half at which a light reaches them. */
+const roseArrival = new Map<string, number>();
+for (const chain of [mariaRitaLine, ...mariaRitaArms])
+  chain.forEach((id, i) => {
+    if (!lourencoAncestors.has(id))
+      roseArrival.set(id, Math.min(roseArrival.get(id) ?? 1, i / (chain.length - 1)));
+  });
+
+/** Has a light already passed this person? */
+export function isLit({ gold, rose }: IgniteState, id: string): boolean {
+  if (!highwayNodes.has(id)) return false;
+  if (lourencoAncestors.has(id)) return gold + 0.05 >= generationOnTrunk(id);
+  if (id === ID.benedita) return gold + 0.05 >= lourencoLine.length - 1;
+  return rose !== null && rose / (mariaRitaLine.length - 1) + 0.002 >= roseArrival.get(id)!;
 }

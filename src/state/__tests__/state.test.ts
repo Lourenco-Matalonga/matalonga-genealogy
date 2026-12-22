@@ -1,6 +1,7 @@
 import * as fc from 'fast-check';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { ID, people } from '../../domain/graph';
+import { PRESETS } from '../../domain/presets';
 import { actions, initialState, useStore, VIEWS, type AppState } from '../store';
 import { parseUrl, toUrl } from '../url';
 
@@ -17,6 +18,10 @@ describe('url state', () => {
       '?path=g_4140463..g_33165',
     );
     expect(toUrl({ ...initialState, royal: true })).toBe('?royal=1');
+  });
+  it('opens a shared link to each person the update added', () => {
+    for (const id of [ID.guilhermeI, ID.jaimeII, ID.albuquerque, ID.karin])
+      expect(parseUrl(`?p=${id}&verified=1`)).toEqual({ selected: id, verifiedOnly: true });
   });
   it('round-trips any shareable state', async () => {
     const id = fc.constantFrom(...people.map((p) => p.id));
@@ -53,6 +58,13 @@ describe('verified only', () => {
     expect(state()).toMatchObject({ verifiedOnly: true, selected: null, pathA: null, pathB: ID.lourenco });
     actions.select(CONTEXT);
     expect(state().selected).toBeNull();
+  });
+});
+
+describe('path presets', () => {
+  it('stay reachable by shared link with only verified links shown', () => {
+    for (const { a, b, label } of PRESETS)
+      expect(parseUrl(`?path=${a}..${b}&verified=1`), label).toMatchObject({ pathOpen: true, pathA: a, pathB: b });
   });
 });
 

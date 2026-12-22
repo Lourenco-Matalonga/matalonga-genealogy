@@ -39,8 +39,7 @@ export function descentCurve(p0: Point, p1: Point, chronosAmount: number): Curve
   const r0 = Math.hypot(p0.x, p0.y);
   const r1 = Math.hypot(p1.x, p1.y);
   const mx = (p0.x + p1.x) / 2;
-  const onArm = Math.min(r0, r1) > 740 && Math.abs(r0 - r1) > 20;
-  if (onArm) {
+  if (Math.min(r0, r1) > 740) {
     // Along a spiral arm, bearing and radius advance together, so the arm reads as one sweep.
     const a0 = Math.atan2(p0.y, p0.x);
     const turn = Math.atan2(
@@ -51,7 +50,9 @@ export function descentCurve(p0: Point, p1: Point, chronosAmount: number): Curve
       const r = lerp(r0, r1, t) * lift;
       return { x: r * Math.cos(a0 + turn * t), y: r * Math.sin(a0 + turn * t) };
     };
-    const lift = 1 + (turn * turn) / 9;
+    // Two people on the same ring: bow outwards, clear of anyone between them.
+    const sameRing = Math.abs(r0 - r1) < 20 ? 0.035 : 0;
+    const lift = 1 + (turn * turn) / 9 + sameRing;
     return {
       p0,
       c1: mix(along(1 / 3, lift), { x: mx, y: p0.y }, chronosAmount),

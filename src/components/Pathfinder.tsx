@@ -1,28 +1,30 @@
 import { ArrowDownUp, X } from 'lucide-react';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
-import { ID, person, type Relation } from '../domain/graph';
+import { count } from '../domain/format';
+import { person, type Relation } from '../domain/graph';
 import { shortName } from '../domain/names';
-import { closestBond, findKinship } from '../domain/pathfinder';
+import { closestBond, findKinship, type Kinship } from '../domain/pathfinder';
+import { PRESETS } from '../domain/presets';
 import { isVerified, TIER_INFO } from '../domain/provenance';
 import { searchPeople } from '../domain/search';
 import { useEngine } from '../scene/context';
 import { actions, useStore } from '../state/store';
 import { HouseMark, Share } from './ui';
 
-const PRESETS: { label: string; note: string; a: string; b: string }[] = [
-  { label: 'Lourenço ⟷ Charlemagne', note: '37 gens', a: ID.lourenco, b: ID.charlemagne },
-  { label: 'Lourenço ⟷ Maria Rita', note: '21st cousins 1× removed', a: ID.lourenco, b: ID.mariaRita },
-  { label: 'Lourenço ⟷ Marcelo Caetano', note: 'by Arminda', a: ID.lourenco, b: ID.marceloCaetano },
-  { label: 'Benedita ⟷ D. Afonso Henriques', note: '26 gens', a: ID.benedita, b: ID.afonsoHenriques },
-];
-
 const STEP: Record<Relation, string> = {
-  parent: 'parent',
-  child: 'child',
-  spouse: 'spouse',
-  sibling: 'sibling',
-  heritage: 'context',
+  parent: 'progenitor',
+  child: 'filho(a)',
+  spouse: 'cônjuge',
+  sibling: 'irmão/irmã',
+  heritage: 'contexto',
 };
+
+function bondKind(k: Kinship): string {
+  if (k.kind === 'blood') return 'Laço de sangue';
+  const relations = k.steps.map((s) => s.relation);
+  if (relations.includes('heritage')) return 'Contexto histórico';
+  return relations.includes('spouse') ? 'Ligação por casamento' : 'Laço de sangue, por irmãos registados';
+}
 
 function PersonField({ end, value }: { end: 'A' | 'B'; value: string | null }) {
   const verifiedOnly = useStore((s) => s.verifiedOnly);
@@ -44,8 +46,8 @@ function PersonField({ end, value }: { end: 'A' | 'B'; value: string | null }) {
     <div className="field">
       {value && !open && <HouseMark house={person(value).house} />}
       <input
-        aria-label={end === 'A' ? 'First person' : 'Second person'}
-        placeholder={end === 'A' ? 'First person' : 'Second person'}
+        aria-label={end === 'A' ? 'Primeira pessoa' : 'Segunda pessoa'}
+        placeholder={end === 'A' ? 'Primeira pessoa' : 'Segunda pessoa'}
         value={open ? query : value ? shortName(value) : ''}
         role="combobox"
         aria-expanded={showing}
@@ -116,10 +118,10 @@ export function Pathfinder() {
   };
 
   return (
-    <aside className="pathfinder panel" aria-label="Pathfinder">
+    <aside className="pathfinder panel" aria-label="Traçador de parentesco">
       <header className="pathfinder__head">
-        <h2>Pathfinder</h2>
-        <button type="button" className="icon-button" aria-label="Close Pathfinder" onClick={actions.closePath}>
+        <h2>Traçador</h2>
+        <button type="button" className="icon-button" aria-label="Fechar traçador" onClick={actions.closePath}>
           <X size={18} aria-hidden="true" />
         </button>
       </header>
@@ -127,7 +129,7 @@ export function Pathfinder() {
         <div className="pathfinder__ends">
           <PersonField end="A" value={a} />
           <PersonField end="B" value={b} />
-          <button type="button" className="icon-button pathfinder__swap" aria-label="Swap people" onClick={actions.swapPath}>
+          <button type="button" className="icon-button pathfinder__swap" aria-label="Trocar as pessoas" onClick={actions.swapPath}>
             <ArrowDownUp size={16} aria-hidden="true" />
           </button>
         </div>
@@ -141,41 +143,42 @@ export function Pathfinder() {
           ))}
         </ul>
 
-        {a && b && a === b && <p className="hint">Choose two different people.</p>}
+        {a && b && a === b && <p className="hint">Escolha duas pessoas diferentes.</p>}
         {ready && !k && (
           <p className="notice">
-            No verified path joins these two people.{verifiedOnly && ' Turn off “Verified only” to include heritage context.'}
+            Nenhum caminho verificado une estas duas pessoas.{verifiedOnly && ' Desligue «Apenas verificados» para incluir o contexto histórico.'}
           </p>
         )}
         {k && k.kind !== 'self' && a && b && (
           <div className="result" aria-live="polite">
-            <p className="result__lede">{shortName(b)} is {shortName(a)}’s</p>
+            <p className="result__lede">{shortName(b)}, em relação a {shortName(a)}</p>
             <p className="result__term">{k.term}</p>
+            <p className="result__bond" data-blood={k.kind === 'blood' || undefined}>{bondKind(k)}</p>
             {bond && bond.steps.length < k.steps.length && (
-              <p className="result__also">Also {bond.term}, {bond.steps.length - 1 === 1 ? 'one link' : `${bond.steps.length - 1} links`} apart.</p>
+              <p className="result__also">Também {bond.term}, a {count(bond.steps.length - 1, 'ligação', 'ligações')} de distância.</p>
             )}
             <dl className="facts">
               <div>
-                <dt>{k.kind === 'blood' && k.up > 0 && k.down > 0 ? 'Generations' : 'Links'}</dt>
-                <dd className="num">{k.kind === 'blood' && k.up > 0 && k.down > 0 ? `${k.up} up, ${k.down} down` : k.audit.total}</dd>
+                <dt>{k.kind === 'blood' && k.up > 0 && k.down > 0 ? 'Gerações' : 'Ligações'}</dt>
+                <dd className="num">{k.kind === 'blood' && k.up > 0 && k.down > 0 ? `${k.up} a subir, ${k.down} a descer` : k.audit.total}</dd>
               </div>
               {k.yearSpan && (
                 <div>
-                  <dt>Birth years</dt>
+                  <dt>Anos de nascimento</dt>
                   <dd className="num">{k.yearSpan[0]}–{k.yearSpan[1]}</dd>
-                  <dd className="facts__note">{k.yearSpan[1] - k.yearSpan[0]} years</dd>
+                  <dd className="facts__note">{count(k.yearSpan[1] - k.yearSpan[0], 'ano', 'anos')}</dd>
                 </div>
               )}
               {k.share && (
                 <div>
-                  <dt>DNA share</dt>
+                  <dt>ADN esperado</dt>
                   <dd className="num"><Share value={k.share} /></dd>
                 </div>
               )}
             </dl>
             {k.commonAncestors.length > 0 && k.up > 0 && k.down > 0 && (
               <p className="result__also">
-                Nearest recorded common {k.commonAncestors.length > 1 ? 'ancestors' : 'ancestor'}: {k.commonAncestors.map(shortName).join(' and ')}.
+                {k.commonAncestors.length > 1 ? 'Antepassados comuns mais próximos' : 'Antepassado comum mais próximo'}: {k.commonAncestors.map(shortName).join(' e ')}.
               </p>
             )}
             <p className="audit" data-ok={k.audit.gaps === 0 || undefined}>{k.audit.summary}</p>

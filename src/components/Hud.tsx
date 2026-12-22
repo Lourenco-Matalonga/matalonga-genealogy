@@ -67,14 +67,14 @@ function Telemetry() {
     if (!engine) return;
     const show: Parameters<typeof engine.telemetry.add>[0] = (t) => {
       if (ref.current)
-        ref.current.textContent = `RA ${t.ra} / DEC ${t.dec} / GEN-DEPTH ${t.depth}`;
+        ref.current.textContent = `AR ${t.ra} / DEC ${t.dec} / PROF-GEN ${t.depth}`;
     };
     engine.telemetry.add(show);
     return () => void engine.telemetry.delete(show);
   }, [engine]);
   return (
     <p className="telemetry" ref={ref} aria-hidden="true">
-      RA 00h00m / DEC +90.0° / GEN-DEPTH G00
+      AR 00h00m / DEC +90,0° / PROF-GEN G00
     </p>
   );
 }
@@ -89,9 +89,9 @@ export function Hud() {
       <div className="hud__map panel">
         <Minimap />
         <div className="hud__zoom">
-          <button type="button" className="icon-button" aria-label="Zoom in" onClick={() => engine?.zoomBy(1.5)}><Plus size={16} aria-hidden="true" /></button>
-          <button type="button" className="icon-button" aria-label="Zoom out" onClick={() => engine?.zoomBy(1 / 1.5)}><Minus size={16} aria-hidden="true" /></button>
-          <button type="button" className="icon-button" aria-label="Return to the family core" onClick={() => engine?.recenter()}><LocateFixed size={16} aria-hidden="true" /></button>
+          <button type="button" className="icon-button" aria-label="Aproximar" onClick={() => engine?.zoomBy(1.5)}><Plus size={16} aria-hidden="true" /></button>
+          <button type="button" className="icon-button" aria-label="Afastar" onClick={() => engine?.zoomBy(1 / 1.5)}><Minus size={16} aria-hidden="true" /></button>
+          <button type="button" className="icon-button" aria-label="Voltar ao núcleo familiar" onClick={() => engine?.recenter()}><LocateFixed size={16} aria-hidden="true" /></button>
         </div>
       </div>
       {view === 'astrolabe' && <Telemetry />}

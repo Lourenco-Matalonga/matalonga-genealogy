@@ -111,7 +111,7 @@ export function App() {
         <IgniteOverlay />
         <Dock />
         <SearchPalette />
-        <p className="sr-only" aria-live="polite">{selected ? `Selected ${shortName(selected)}` : ''}</p>
+        <p className="sr-only" aria-live="polite">{selected ? `${shortName(selected)}: ficha aberta` : ''}</p>
       </div>
     </EngineContext>
   );

@@ -1,0 +1,26 @@
+import { ID } from './graph';
+import { findKinship } from './pathfinder';
+
+export interface Preset {
+  label: string;
+  /** Computed from the graph, so it cannot drift from the path it opens. */
+  note: string;
+  a: string;
+  b: string;
+}
+
+function preset(label: string, a: string, b: string, detail?: string): Preset {
+  const k = findKinship(a, b);
+  if (!k) throw new Error(`No path for preset ${label}`);
+  const note = k.down === 0 ? `${k.up} gerações` : k.term;
+  return { label, note: detail ? `${note} · ${detail}` : note, a, b };
+}
+
+export const PRESETS: readonly Preset[] = [
+  preset('Lourenço ⟷ Carlos Magno', ID.lourenco, ID.charlemagne),
+  preset('Lourenço ⟷ Maria Rita', ID.lourenco, ID.mariaRita, 'por D. João Afonso de Albuquerque'),
+  preset('Lourenço ⟷ Guilherme I', ID.lourenco, ID.guilhermeI, 'Rei de Inglaterra'),
+  preset('Lourenço ⟷ Jaime II de Aragão', ID.lourenco, ID.jaimeII, 'Coroa de Aragão'),
+  preset('Lourenço ⟷ Marcelo Caetano', ID.lourenco, ID.marceloCaetano),
+  preset('Benedita ⟷ D. Afonso Henriques', ID.benedita, ID.afonsoHenriques),
+];

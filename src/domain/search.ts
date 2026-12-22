@@ -1,5 +1,5 @@
 import { people } from './graph';
-import { knownAs } from './names';
+import { searchNames } from './names';
 import type { Person } from './schema';
 
 export const fold = (s: string): string =>
@@ -30,7 +30,7 @@ function scoreToken(haystack: string, token: string): number {
 
 const index = people.map((p) => ({
   person: p,
-  name: fold(`${p.name} ${knownAs(p.id) ?? ''}`),
+  name: fold(searchNames(p.id)),
   detail: fold(`${p.role} ${p.location} ${p.tags.join(' ')} ${p.birthYear ?? ''} ${p.id}`),
 }));
 
