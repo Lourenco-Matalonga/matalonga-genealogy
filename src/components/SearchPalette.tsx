@@ -7,7 +7,24 @@ import { fold, searchPeople } from '../domain/search';
 import { actions, useStore } from '../state/store';
 import { HouseMark } from './ui';
 
-const SUGGESTED = [ID.lourenco, ID.mariaRita, ID.benedita, ID.manuelFrancisco, ID.albuquerque, ID.afonsoHenriques, ID.guilhermeI, ID.wifredo, ID.charlemagne, ID.arnulf];
+const SUGGESTED = [
+  ID.lourenco,
+  ID.mariaRita,
+  ID.benedita,
+  ID.manuelFrancisco,
+  ID.albuquerque,
+  ID.afonsoHenriques,
+  ID.guilhermeI,
+  ID.barbarossa,
+  ID.alexiosI,
+  ID.elCid,
+  ID.vladimirGrande,
+  ID.olavoII,
+  ID.alfredGreat,
+  ID.wifredo,
+  ID.charlemagne,
+  ID.arnulf,
+];
 
 const COMMANDS: { label: string; key: string; run: () => void }[] = [
   { label: 'Astrolábio', key: '1', run: () => actions.setView('astrolabe') },

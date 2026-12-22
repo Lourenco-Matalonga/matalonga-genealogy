@@ -113,6 +113,18 @@ const LANDMARKS: ReadonlySet<string> = new Set([
   ID.hughCapet,
   ID.sanchoIV,
   ID.albuquerque,
+  ID.barbarossa,
+  ID.fredericoII,
+  ID.alexiosI,
+  ID.alfredGreat,
+  ID.elCid,
+  ID.fulkV,
+  ID.filipeAugusto,
+  ID.rogerioII,
+  ID.haroldoII,
+  ID.olavoII,
+  ID.vladimirGrande,
+  ID.henriquePassarinheiro,
 ]);
 
 function nodeRadius(p: Person): number {
