@@ -83,7 +83,7 @@ export function Hud() {
   const engine = useEngine();
   const view = useStore((s) => s.view);
   const igniting = useStore((s) => s.igniting);
-  if (view === 'atlas') return null;
+  if (view === 'atlas' || view === 'tree') return null;
   return (
     <div className="hud" data-view={view} data-igniting={igniting || undefined}>
       <div className="hud__map panel">

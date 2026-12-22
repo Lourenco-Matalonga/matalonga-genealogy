@@ -95,6 +95,8 @@
   position: fixed;
   inset: 0;
   overflow: hidden;
+  /* `hidden` can still be scrolled by focus() or scrollIntoView(), dragging the dock up the screen. */
+  overflow: clip;
 }
 .scene-canvas {
   position: absolute;
@@ -273,9 +275,6 @@
   padding: 8px;
   transition: opacity 260ms;
 }
-.legend-trigger {
-  display: none;
-}
 .legend__houses button {
   display: flex;
   align-items: center;
@@ -333,7 +332,7 @@
 }
 [data-path] .legend,
 [data-igniting] .legend,
-[data-view='chronos'] .legend {
+:is([data-view='chronos'], [data-view='tree'], [data-view='atlas']) .legend {
   opacity: 0;
   visibility: hidden;
 }
@@ -468,7 +467,9 @@
   border-top: 1px solid var(--line);
 }
 .dossier__foot .button {
-  flex: 1;
+  flex: 1 1 auto;
+  padding: 0 8px;
+  font-size: 13.5px;
 }
 
 .tier,
@@ -1420,6 +1421,10 @@
   .only-mobile {
     display: flex;
   }
+  /* Without the blur, anything see-through leaves the text behind legible through the text in front. */
+  :root {
+    --panel-solid: #0b0f18;
+  }
   /* Full-surface blur is too expensive on phones. */
   .panel,
   .button,
@@ -1447,14 +1452,13 @@
     padding-bottom: 8px;
     background: #05070d;
   }
-  .topbar__meta {
-    display: none;
-  }
   .topbar__brand {
     min-width: 0;
     overflow: hidden;
   }
   .topbar__name {
+    /* Room for the tail of the «g», which the ellipsis clip would cut. */
+    line-height: 1.4;
     font-size: clamp(15px, 4.6vw, 19px);
     overflow: hidden;
     text-overflow: ellipsis;
@@ -1520,21 +1524,6 @@
     visibility: hidden;
   }
 
-  .legend-trigger {
-    position: absolute;
-    z-index: 11;
-    left: 12px;
-    bottom: calc(var(--dock) + var(--safe-bottom) + 12px);
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    height: 44px;
-    padding: 0 14px;
-    font: 520 14px/1 var(--sans);
-  }
-  :is([data-selected], [data-path], [data-igniting], [data-view='chronos']) .legend-trigger {
-    display: none;
-  }
   .legend {
     top: auto;
     left: 0;
@@ -1543,6 +1532,7 @@
     z-index: 22;
     width: auto;
     max-height: 66dvh;
+    opacity: 1;
     padding: 6px 12px 14px;
     border-width: 1px 0 0;
     border-radius: 12px 12px 0 0;
@@ -1552,8 +1542,9 @@
       transform 340ms var(--ease),
       visibility 0s 340ms;
   }
-  .legend[data-open] {
+  .app .legend[data-open] {
     visibility: visible;
+    opacity: 1;
     transform: none;
     transition: transform 340ms var(--ease);
   }
@@ -1621,7 +1612,7 @@
     bottom: 0;
     height: 80dvh;
     padding-bottom: calc(var(--dock) + var(--safe-bottom));
-    transform: translateY(calc(80dvh - var(--dock) - var(--safe-bottom) - 146px));
+    transform: translateY(calc(80dvh - var(--dock) - var(--safe-bottom) - 172px));
     transition: transform 380ms var(--ease);
     animation: sheet-in 380ms var(--ease) backwards;
   }
@@ -1654,7 +1645,7 @@
     padding: 26px 60px 10px 16px;
   }
   .dossier:not([data-expanded]) .dossier__head {
-    height: 146px;
+    height: 172px;
     border-bottom: 0;
   }
   .dossier__code {
@@ -1663,11 +1654,13 @@
   .dossier__head h2 {
     font-size: 21px;
   }
-  .dossier:not([data-expanded]) :is(.dossier__head h2, .dossier__sub) {
+  /* Room for two lines of the longest recorded names; nothing is cut short. */
+  .dossier:not([data-expanded]) .dossier__head h2 {
+    font-size: 19px;
+  }
+  .dossier:not([data-expanded]) .dossier__sub {
     overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    flex-wrap: nowrap;
+    max-height: 22px;
   }
   .dossier__sub {
     margin-top: 2px;
@@ -1736,8 +1729,11 @@
   .pathfinder__swap {
     display: none;
   }
+  .field input {
+    height: 100%;
+  }
   .field {
-    height: 44px;
+    height: 46px;
     padding: 0 10px;
     position: static;
   }
@@ -1844,7 +1840,7 @@
   .chronos__switch button {
     flex: 1;
     justify-content: center;
-    height: 40px;
+    height: 44px;
   }
   .chronos[data-mode='feed'] .scrubber {
     display: none;
@@ -1855,7 +1851,7 @@
   .feed {
     position: absolute;
     z-index: 9;
-    inset: calc(114px + env(safe-area-inset-top, 0px)) 0 calc(var(--dock) + var(--safe-bottom));
+    inset: calc(118px + env(safe-area-inset-top, 0px)) 0 calc(var(--dock) + var(--safe-bottom));
     overflow-y: auto;
     overscroll-behavior: contain;
     padding: 0 12px 24px 58px;
@@ -1865,12 +1861,12 @@
     position: absolute;
     inset: 0;
     z-index: 7;
-    background: rgba(4, 6, 11, 0.93);
+    background: rgba(4, 6, 11, 0.97);
   }
   .feed__rail {
     position: fixed;
     left: env(safe-area-inset-left, 0px);
-    top: calc(120px + env(safe-area-inset-top, 0px));
+    top: calc(124px + env(safe-area-inset-top, 0px));
     bottom: calc(var(--dock) + var(--safe-bottom) + 6px);
     width: 52px;
     display: flex;
@@ -2004,7 +2000,8 @@
     padding-right: 10px;
   }
   .audit-card__monarchs button {
-    min-height: 34px;
+    min-width: 44px;
+    min-height: 44px;
   }
   .audit-card__convergences {
     grid-template-columns: 1fr;
@@ -2053,6 +2050,12 @@
   }
   .members td:first-child {
     flex-basis: 100%;
+  }
+  .members td button {
+    display: flex;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
   }
   .members td:nth-child(3)::before {
     content: 'Ger. ';

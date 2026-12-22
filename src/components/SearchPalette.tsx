@@ -1,6 +1,7 @@
 import { Command } from 'cmdk';
 import { useMemo, useState } from 'react';
 import { ID, person } from '../domain/graph';
+import { LINEAGES } from '../domain/lineages';
 import { lifespan, shortName } from '../domain/names';
 import { isVerified } from '../domain/provenance';
 import { fold, searchPeople } from '../domain/search';
@@ -10,13 +11,15 @@ import { HouseMark } from './ui';
 const SUGGESTED = [ID.lourenco, ID.mariaRita, ID.benedita, ID.manuelFrancisco, ID.albuquerque, ID.afonsoHenriques, ID.guilhermeI, ID.charlemagne];
 
 const COMMANDS: { label: string; key: string; run: () => void }[] = [
-  { label: 'Astrolábio', key: '1', run: () => actions.setView('astrolabe') },
-  { label: 'Cronologia', key: '2', run: () => actions.setView('chronos') },
-  { label: 'Atlas das casas e auditoria real', key: '3', run: () => actions.setView('atlas') },
+  { label: 'Árvore', key: '1', run: () => actions.setView('tree') },
+  { label: 'Astrolábio', key: '2', run: () => actions.setView('astrolabe') },
+  { label: 'Cronologia', key: '3', run: () => actions.setView('chronos') },
+  { label: 'Atlas das casas e auditoria real', key: '4', run: () => actions.setView('atlas') },
   { label: 'Traçador de parentesco', key: 'P', run: () => actions.openPath() },
   { label: 'Acender a linhagem real', key: 'I', run: actions.ignite },
   { label: 'Apenas verificados', key: 'V', run: actions.toggleVerified },
   { label: 'Movimento ou calmo', key: 'M', run: actions.toggleMotion },
+  ...LINEAGES.map((l) => ({ label: `Fio: ${l.title}`, key: '', run: () => actions.openFio(l.id) })),
 ];
 
 function Palette() {
@@ -65,7 +68,7 @@ function Palette() {
                 }}
               >
                 <span className="palette__name">{c.label}</span>
-                <kbd className="only-desktop">{c.key}</kbd>
+                {c.key && <kbd className="only-desktop">{c.key}</kbd>}
               </Command.Item>
             ))}
           </Command.Group>

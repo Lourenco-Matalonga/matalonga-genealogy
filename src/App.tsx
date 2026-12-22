@@ -4,33 +4,44 @@ import { Chronos } from './components/Chronos';
 import { Dock } from './components/Dock';
 import { Dossier } from './components/Dossier';
 import { GraphCanvas } from './components/GraphCanvas';
+import { HouseStrip } from './components/HouseStrip';
 import { HouseLegend } from './components/HouseLegend';
 import { Hud } from './components/Hud';
 import { IgniteOverlay } from './components/IgniteOverlay';
+import { MoreSheet } from './components/MoreSheet';
 import { Pathfinder } from './components/Pathfinder';
 import { SearchPalette } from './components/SearchPalette';
 import { SkyCanvas } from './components/SkyCanvas';
 import { TopBar } from './components/TopBar';
+import { Arvore } from './components/tree/Arvore';
+import { deepestParent } from './domain/family';
 import { related, siblingsOf } from './domain/graph';
-import { shortName } from './domain/names';
+import { fullName, shortName } from './domain/names';
 import { isVerified } from './domain/provenance';
 import { EngineContext } from './scene/context';
 import { SceneEngine } from './scene/engine';
 import { actions, useStore } from './state/store';
 
-/** Up: parents. Down: children. Left and right: siblings, then spouse. */
+/**
+ * Up: parents. Down: children. Left and right: siblings, then spouse. The Árvore climbs the longest
+ * line and comes down the way the reader went up.
+ */
 function walk(key: string): boolean {
-  const { selected, verifiedOnly } = useStore.getState();
-  if (!selected) return false;
-  const lateral = [...siblingsOf(selected), ...related(selected, 'spouse')];
+  const { selected, verifiedOnly, view, focus, trail } = useStore.getState();
+  const inTree = view === 'tree';
+  const from = inTree ? focus : selected;
+  if (!from) return false;
+  const lateral = [...siblingsOf(from), ...related(from, 'spouse')];
+  const up = inTree ? deepestParent(from) : undefined;
+  const children = related(from, 'child');
   const options = {
-    ArrowUp: related(selected, 'parent'),
-    ArrowDown: related(selected, 'child'),
+    ArrowUp: up ? [up] : related(from, 'parent'),
+    ArrowDown: inTree ? children.toSorted((a, b) => Number(trail.includes(b.id)) - Number(trail.includes(a.id))) : children,
     ArrowRight: lateral,
     ArrowLeft: lateral.toReversed(),
   }[key]?.filter((p) => !verifiedOnly || isVerified(p.verification));
   const next = options?.[0];
-  if (next) actions.select(next.id);
+  if (next) (inTree ? actions.focusPerson : actions.select)(next.id);
   return options !== undefined;
 }
 
@@ -48,13 +59,14 @@ function useKeyboard() {
       }
       const typing = (e.target as Element).closest?.('input, textarea, select, [contenteditable], [role="dialog"]');
       if (typing || e.metaKey || e.ctrlKey || e.altKey) return;
-      const inScrollablePanel = (e.target as Element).closest?.('.dossier, .atlas, .feed, .pathfinder');
+      const inScrollablePanel = (e.target as Element).closest?.('.dossier, .atlas, .feed, .pathfinder, .fio');
       if (!inScrollablePanel && walk(e.key)) return e.preventDefault();
       const command: Record<string, () => void> = {
         '/': () => actions.setSearch(true),
-        '1': () => actions.setView('astrolabe'),
-        '2': () => actions.setView('chronos'),
-        '3': () => actions.setView('atlas'),
+        '1': () => actions.setView('tree'),
+        '2': () => actions.setView('astrolabe'),
+        '3': () => actions.setView('chronos'),
+        '4': () => actions.setView('atlas'),
         p: () => (useStore.getState().pathOpen ? actions.closePath() : actions.openPath()),
         i: actions.ignite,
         v: actions.toggleVerified,
@@ -78,6 +90,7 @@ export function App() {
   const selected = useStore((s) => s.selected);
   const view = useStore((s) => s.view);
   const pathOpen = useStore((s) => s.pathOpen);
+  const focus = useStore((s) => s.focus);
   const igniting = useStore((s) => s.igniting);
   const motion = useStore((s) => s.motion);
   useKeyboard();
@@ -102,16 +115,19 @@ export function App() {
           <GraphCanvas ref={graph} />
           <Atlas />
           <Chronos />
+          <Arvore />
         </main>
         <TopBar />
-        {view !== 'atlas' && <HouseLegend />}
+        <HouseStrip />
+        <HouseLegend />
         <Hud />
         <Pathfinder />
         <Dossier />
         <IgniteOverlay />
+        <MoreSheet />
         <Dock />
         <SearchPalette />
-        <p className="sr-only" aria-live="polite">{selected ? `${shortName(selected)}: ficha aberta` : ''}</p>
+        <p className="sr-only" aria-live="polite">{selected ? `${shortName(selected)}: ficha aberta` : view === 'tree' ? `Árvore em ${fullName(focus)}` : ''}</p>
       </div>
     </EngineContext>
   );

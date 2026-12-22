@@ -57,6 +57,32 @@ export function shortName(id: string): string {
   return [...significant.slice(0, 2), ...significant.slice(-2)].join(' ');
 }
 
+/** Full name for headings: the common Portuguese name of a historical figure, or the recorded one. */
+export const fullName = (id: string): string => KNOWN_AS[id] ?? baseName(person(id).name);
+
+/** Set by hand where the first words alone would mislead. */
+const GIVEN: Record<string, string> = { g_32341: 'Cor. Álvaro', ctx_johannes_pollmann_georgi: 'Johannes e Hilde' };
+/** First names that open a compound ("José Maria"), and the second names recorded after them. */
+const COMPOUND_FIRST = new Set(['Ana', 'António', 'João', 'José', 'Luís', 'Manuel', 'Mara', 'Maria']);
+const COMPOUND_SECOND = new Set(
+  ('Adelaide Adelina Antónia António Artur Cândido Elvira Filomena Francisco Isabel Joaquim José Judite Leonor ' +
+    'Madalena Manuela Maria Quitéria Rita Roberto Rosa').split(' '),
+);
+
+/** The shortest name that still tells people apart on the mesh: "José Maria", "D. Dinis", "Guilherme I". */
+export function givenName(id: string): string {
+  const set = GIVEN[id];
+  if (set) return set;
+  // "Guilherme I, o Conquistador" → "Guilherme I"; "Jaime II de Aragão" → "Jaime II".
+  const alias = KNOWN_AS[id]?.split(/,| d[aeo] /)[0];
+  if (alias) return alias;
+  const [first = '', second = '', third = ''] = baseName(person(id).name).split(/\s+/);
+  const joined = (a: string, b: string) => (b && !PARTICLES.has(b) ? `${a} ${b}` : a);
+  if (first === 'D.') return joined(`${first} ${second}`, third);
+  if (first === 'Casa') return joined(first, second);
+  return COMPOUND_FIRST.has(first) && COMPOUND_SECOND.has(second) ? `${first} ${second}` : first;
+}
+
 export function initials(id: string): string {
   const words = shortName(id)
     .split(/\s+/)

@@ -4,6 +4,7 @@ import '@fontsource-variable/martian-mono';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
 import './index.css';
+import './tree.css';
 import { useStore } from './state/store';
 import { startUrlSync } from './state/url';
 

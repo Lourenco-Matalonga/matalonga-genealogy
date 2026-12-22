@@ -5,6 +5,7 @@ import { FIRST_YEAR, LAST_YEAR } from '../layout/eraScale';
 import { actions, useStore, VIEWS, type View } from '../state/store';
 
 const VIEW_LABEL: Record<View, string> = {
+  tree: 'Árvore',
   astrolabe: 'Astrolábio',
   chronos: 'Cronologia',
   atlas: 'Atlas',
@@ -22,7 +23,7 @@ export function TopBar() {
         <Orbit size={20} strokeWidth={1.5} aria-hidden="true" />
         <span className="topbar__name">Matalonga</span>
         <span className="topbar__meta">
-          {shown} pessoas · {FIRST_YEAR}–{LAST_YEAR}
+          {shown} pessoas<span className="only-desktop"> · {FIRST_YEAR}–{LAST_YEAR}</span>
         </span>
       </div>
 
@@ -42,23 +43,23 @@ export function TopBar() {
         </button>
         <button
           type="button"
-          className="toggle toggle--verified"
+          className="toggle toggle--verified only-desktop"
           aria-pressed={verifiedOnly}
           onClick={actions.toggleVerified}
-          title="Ocultar as duas entradas de contexto histórico (V)"
+          title="Apenas verificados: ocultar as duas entradas de contexto histórico (V)"
         >
           <ShieldCheck size={16} aria-hidden="true" />
-          <span><span className="only-desktop">Apenas verificados</span><span className="only-mobile">Verificados</span></span>
+          <span>Verificados</span>
         </button>
         <button
           type="button"
-          className="toggle toggle--motion"
+          className="toggle toggle--motion only-desktop"
           aria-label={motion ? 'Movimento ligado. Mudar para calmo' : 'Modo calmo ligado. Retomar movimento'}
           title={motion ? 'Parar o movimento (M)' : 'Retomar o movimento (M)'}
           onClick={actions.toggleMotion}
         >
           {motion ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
-          <span className="only-desktop">{motion ? 'Movimento' : 'Calmo'}</span>
+          <span>{motion ? 'Movimento' : 'Calmo'}</span>
         </button>
         <button
           type="button"

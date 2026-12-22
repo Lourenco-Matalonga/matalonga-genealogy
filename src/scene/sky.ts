@@ -179,7 +179,7 @@ export class SkyRenderer {
       }
     }
     // A slow reticle just outside the family core.
-    const r = 236 * k;
+    const r = ringRadius(1.57) * k;
     if (r > 60) {
       const turn = f.time * 0.02;
       ctx.globalAlpha = alpha * 0.22;

@@ -3,10 +3,29 @@ import { ID, people, person, related } from '../domain/graph';
 import { descentLine } from '../domain/pathfinder';
 import type { Point } from './chronos';
 
-/** Radius of a generation ring: 150 per generation to the fifth, 95 beyond. */
-export const ringRadius = (d: number): number => (d <= 5 ? 150 * d : 750 + 95 * (d - 5));
+/** Width of a generation: widest in the family core, narrower in the fans, narrowest along the arms. */
+const CORE = 190;
+const FAN = 150;
+const ARM = 95;
+const CORE_DEPTH = 3;
+const FAN_DEPTH = 5;
+const CORE_RADIUS = CORE * CORE_DEPTH;
+const FAN_RADIUS = CORE_RADIUS + FAN * (FAN_DEPTH - CORE_DEPTH);
+
+/** Radius of a generation ring. */
+export const ringRadius = (d: number): number =>
+  d <= CORE_DEPTH
+    ? CORE * d
+    : d <= FAN_DEPTH
+      ? CORE_RADIUS + FAN * (d - CORE_DEPTH)
+      : FAN_RADIUS + ARM * (d - FAN_DEPTH);
 /** Inverse of `ringRadius`, for telemetry. */
-export const depthAtRadius = (r: number): number => (r <= 750 ? r / 150 : 5 + (r - 750) / 95);
+export const depthAtRadius = (r: number): number =>
+  r <= CORE_RADIUS
+    ? r / CORE
+    : r <= FAN_RADIUS
+      ? CORE_DEPTH + (r - CORE_RADIUS) / FAN
+      : FAN_DEPTH + (r - FAN_RADIUS) / ARM;
 
 /** Bearings run clockwise from north, in degrees. */
 export function polar(r: number, bearing: number): Point {
@@ -125,7 +144,9 @@ function layoutFeeder(child: string, childDepth: number, offset: number, out: Pl
 /**
  * The family core and the relatives outside both pedigrees are placed by hand. Direct ancestors
  * stay on the ring of their generation; brothers and sisters use the space between rings.
+ * Radii are written for rings 150 apart and scaled to the core's.
  */
+const FIXED_SCALE = CORE / 150;
 const FIXED: Record<string, [r: number, bearing: number]> = {
   [ID.lourenco]: [0, 0],
   [ID.mariaRita]: [118, 90],
@@ -176,7 +197,7 @@ const FIXED: Record<string, [r: number, bearing: number]> = {
 
 function computeAstrolabe(): Map<string, Point> {
   const placed: Placed = new Map();
-  for (const [id, [r, bearing]] of Object.entries(FIXED)) placed.set(id, { r, bearing });
+  for (const [id, [r, bearing]] of Object.entries(FIXED)) placed.set(id, { r: r * FIXED_SCALE, bearing });
 
   layoutFan({ root: ID.fernanda, depth: 2, maxDepth: 6, from: 312, to: 374 }, placed);
   layoutFan({ root: 'g_34459', depth: 1, maxDepth: 6, from: 22, to: 96 }, placed);

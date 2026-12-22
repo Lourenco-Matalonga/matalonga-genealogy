@@ -1,14 +1,16 @@
 import { interpolateZoom } from 'd3-interpolate';
 import { select } from 'd3-selection';
 import { zoom, zoomIdentity, type D3ZoomEvent, type ZoomBehavior } from 'd3-zoom';
+import { collaterals, isCollateral } from '../domain/family';
+import { depthsFromLourenco, generationsBack } from '../domain/generation';
 import { ID, isPresumedLiving, links, neighbors, people } from '../domain/graph';
 import { HOUSES } from '../domain/houses';
-import { initials, lifespan, shortName } from '../domain/names';
+import { givenName, initials, lifespan, shortName } from '../domain/names';
 import { isVerified } from '../domain/provenance';
 import { highwayLinks, highwayNodes, isSovereign, lourencoLine, mariaRitaLine, royalStatus } from '../domain/royal';
 import type { Kinship } from '../domain/pathfinder';
-import type { Link, Person } from '../domain/schema';
-import { astrolabe, depthAtRadius } from '../layout/astrolabe';
+import type { HouseId, Link, Person } from '../domain/schema';
+import { astrolabe, depthAtRadius, ringRadius } from '../layout/astrolabe';
 import { chronos, lifeEndX, placementYear, type Point } from '../layout/chronos';
 import { TIMELINE_WIDTH } from '../layout/eraScale';
 import { activeKinship, actions, useStore, type AppState, type View } from '../state/store';
@@ -27,6 +29,7 @@ import {
   type Curve,
 } from './geometry';
 import { igniteState, IGNITE_MS, isLit, travellers, type IgniteState } from './ignite';
+import { placeLabels, type Box, type LabelCandidate, type Obstacle } from './labels';
 import { GOLD, GOLD_CORE, houseColor, IVORY, MONO, PEARL, rgba, ROSE, SANS, SERIF, VOID } from './palette';
 import { SkyRenderer, type Camera } from './sky';
 import { BODY, BODY_SPRITE_SIZE, bodySprite, drawGlow } from './sprites';
@@ -34,6 +37,21 @@ import { BODY, BODY_SPRITE_SIZE, bodySprite, drawGlow } from './sprites';
 const MORPH_MS = 1100;
 const MOBILE = 768;
 const TAU = Math.PI * 2;
+/** Below this zoom, brothers and sisters outside the pedigrees fold into a "+8" beside their sibling. */
+const COLLAPSE_BELOW = 0.6;
+/** Generations of a filtered house that are framed; the rest of a royal arm runs off screen. */
+export const SOLO_REACH = { phone: 6, wide: 8 } as const;
+/** Label detail by zoom: landmarks only, then given names, then short names with years. */
+const GIVEN_FROM = 0.45;
+const FULL_FROM = 0.9;
+/** Labels this close to the selected person give way to that person's relatives. */
+const HUSH_RADIUS = 140;
+/** Height of the phone's house strip, the Árvore's trail and its stepper. */
+const STRIP = 54;
+/** The «N gerações até…» button at the foot of a lit arm. */
+const ARM_PILL = 68;
+const TREE_TOP = 120;
+const TREE_STEPPER = 56;
 
 interface Node {
   person: Person;
@@ -43,13 +61,14 @@ interface Node {
   radius: number;
   color: string;
   label: string;
+  given: string;
   caption: string;
   living: boolean;
   crowned: boolean;
   alpha: number;
   labelAlpha: number;
-  /** Last label side, tried first next frame so labels do not hop around. */
-  side: number;
+  /** Last label anchor, tried first next frame so labels do not hop around. */
+  anchor: number;
   phase: number;
 }
 interface Edge {
@@ -70,7 +89,14 @@ interface Insets {
   bottom: number;
   left: number;
 }
-type Box = [left: number, top: number, right: number, bottom: number];
+interface Pill {
+  n: Node;
+  text: string;
+  caption: string;
+  px: number;
+  /** A "+8" standing for folded relatives. */
+  badge: boolean;
+}
 interface Comet {
   chain: readonly string[];
   /** Fractional index along the chain. */
@@ -79,13 +105,20 @@ interface Comet {
   core: string;
 }
 
-/** Label sides: 0 below, 1 above, 2 right, 3 left. */
-const SIDE: Record<string, number> = { [ID.lourenco]: 3, [ID.mariaRita]: 2 };
-const CORE_NAME: Record<string, string> = {
-  [ID.lourenco]: 'Lourenço',
-  [ID.mariaRita]: 'Maria Rita',
-  [ID.benedita]: 'Benedita',
-};
+/** First label anchor: the couple's names sit on their outer sides. */
+const ANCHOR: Record<string, number> = { [ID.lourenco]: 3, [ID.mariaRita]: 2 };
+/** Monarchs and shared ancestors worth naming from any distance. */
+const LANDMARKS: ReadonlySet<string> = new Set([
+  ID.charlemagne,
+  ID.hughCapet,
+  ID.guilhermeI,
+  ID.afonsoHenriques,
+  ID.afonsoIII,
+  ID.dinis,
+  ID.jaimeII,
+  ID.sanchoIV,
+  ID.albuquerque,
+]);
 
 function nodeRadius(p: Person): number {
   if (p.id === ID.lourenco) return 30;
@@ -133,6 +166,8 @@ export class SceneEngine {
   private skyAge = Infinity;
   private skyCamera = '';
   private shownYear = 0;
+  private readonly textWidths = new Map<string, number>();
+  private badges: { id: string; box: Box }[] = [];
   private readonly particles: { angle: number; speed: number; size: number; rose: boolean }[];
 
   readonly telemetry = new Set<(t: Telemetry) => void>();
@@ -168,12 +203,13 @@ export class SceneEngine {
         radius: nodeRadius(p),
         color: houseColor(p.house),
         label: shortName(p.id),
+        given: givenName(p.id),
         caption: lifespan(p.id),
         living: isPresumedLiving(p),
         crowned: p.id !== ID.benedita && royalStatus(p.id) === 'recorded',
         alpha: 0,
         labelAlpha: 0,
-        side: SIDE[p.id] ?? 0,
+        anchor: ANCHOR[p.id] ?? 0,
         phase: random() * TAU,
       });
     }
@@ -209,6 +245,7 @@ export class SceneEngine {
     void document.fonts.ready.then(() => {
       this.dirty = true;
       this.skyAge = Infinity;
+      this.textWidths.clear();
     });
     // Canvas text does not trigger font loading by itself.
     for (const font of [`500 14px ${SERIF}`, `10px ${MONO}`, '600 12px "Instrument Sans Variable"'])
@@ -238,20 +275,31 @@ export class SceneEngine {
 
   private insets(): Insets {
     const s = this.state;
+    const pill = s.view === 'astrolabe' && !s.igniting && !s.selected && (s.royal || s.soloHouse) ? ARM_PILL : 0;
     if (this.mobile) {
       const dock = 64 + this.safeBottom;
-      const sheet = s.igniting ? 150 : s.selected ? 132 : s.pathOpen ? this.height * 0.5 : s.view === 'chronos' ? 88 : 0;
-      return { top: s.view === 'chronos' ? 114 : 60, right: 12, bottom: dock + sheet, left: 12 };
+      if (s.view === 'tree') return { top: TREE_TOP, right: 12, bottom: dock + TREE_STEPPER, left: 12 };
+      const strip = s.view === 'astrolabe' && !s.pathOpen && !s.igniting ? STRIP : 0;
+      const sheet = s.igniting ? 150 : s.selected ? 158 : s.pathOpen ? this.height * 0.5 : s.view === 'chronos' ? 88 : pill;
+      return { top: s.view === 'chronos' ? 118 : 60 + strip, right: 12, bottom: dock + sheet, left: 12 };
     }
     return {
       top: 76,
       right: s.selected ? 416 : 28,
-      bottom: s.view === 'chronos' ? 116 : 36,
-      left: s.pathOpen ? 412 : s.view === 'astrolabe' && !s.igniting && this.width >= 1100 ? 316 : 28,
+      bottom: s.view === 'chronos' ? 116 : pill || 36,
+      left: s.pathOpen
+        ? 412
+        : s.view === 'tree'
+          ? s.fio
+            ? 482
+            : 338
+          : s.view === 'astrolabe' && !s.igniting && this.width >= 1100
+            ? 316
+            : 28,
     };
   }
 
-  private shotFor(points: Point[], padding: number, maxK: number): Camera {
+  private shotFor(points: Point[], padding: number, maxK: number, minK = 0.035): Camera {
     const xs = points.map((p) => p.x);
     const ys = points.map((p) => p.y);
     const x0 = Math.min(...xs) - padding;
@@ -261,7 +309,7 @@ export class SceneEngine {
     const i = this.insets();
     const w = Math.max(this.width - i.left - i.right, 80);
     const h = Math.max(this.height - i.top - i.bottom, 80);
-    const k = clamp(Math.min(w / (x1 - x0), h / (y1 - y0)), 0.035, maxK);
+    const k = clamp(Math.min(w / (x1 - x0), h / (y1 - y0)), minK, maxK);
     return {
       k,
       x: i.left + w / 2 - ((x0 + x1) / 2) * k,
@@ -279,10 +327,18 @@ export class SceneEngine {
       const k = clamp(h / (chronos.height + 150), this.mobile ? 0.34 : 0.26, 0.9);
       return { k, x: this.width - i.right - (TIMELINE_WIDTH + 70) * k, y: i.top + 60 + 120 * k };
     }
-    if (this.mobile)
-      return this.shotFor([{ x: -300, y: -430 }, { x: 330, y: 330 }], 40, 0.75);
-    if (this.width < 1100) return this.shotFor([{ x: -640, y: -700 }, { x: 660, y: 620 }], 10, 0.8);
-    return this.shotFor([{ x: -640, y: -1000 }, { x: 1000, y: 470 }], 20, 0.8);
+    const ring = ringRadius(1);
+    if (this.mobile) return this.shotFor([{ x: -ring, y: -ring }, { x: ring, y: ring }], 54, 0.75);
+    // Three generations, near enough for every brother and sister to stay unfolded.
+    const core = ringRadius(3);
+    return this.shotFor([{ x: -core, y: -core }, { x: core * 1.25, y: core }], 30, 0.8, COLLAPSE_BELOW);
+  }
+
+  /** The generations of a house near the family core, large enough to read. The rest runs off screen. */
+  private soloShot(house: HouseId): Camera {
+    const reach = this.mobile ? SOLO_REACH.phone : SOLO_REACH.wide;
+    const near = people.filter((p) => p.house === house && generationsBack(p.id) <= reach);
+    return this.shotFor(near.map((p) => this.target(p.id)), 60, 0.9, this.mobile ? 0.42 : 0.3);
   }
 
   private openingShot(): Camera {
@@ -298,6 +354,7 @@ export class SceneEngine {
   private restingShot(): Camera {
     const s = this.state;
     if (this.pathNodes.size) return this.shotFor([...this.pathNodes].map(this.target), 90, 0.95);
+    if (s.view === 'tree') return this.nodeShot(s.focus);
     if (s.selected) return this.nodeShot(s.selected);
     if (s.view === 'atlas')
       return this.shotFor(
@@ -306,12 +363,7 @@ export class SceneEngine {
         0.8,
       );
     if (s.royal && s.view === 'astrolabe') return this.shotFor([...highwayNodes].map(this.target), 120, 0.9);
-    if (s.soloHouse)
-      return this.shotFor(
-        people.filter((p) => p.house === s.soloHouse).map((p) => this.target(p.id)),
-        120,
-        0.9,
-      );
+    if (s.soloHouse && s.view === 'astrolabe') return this.soloShot(s.soloHouse);
     return this.homeShot();
   }
 
@@ -363,6 +415,20 @@ export class SceneEngine {
   focusOn(id: string): void {
     this.flyTo(this.nodeShot(id), 700);
   }
+  /** Bearing to a person outside the free part of the screen, in degrees from north, or null if in view. */
+  bearingOffscreen(id: string): number | null {
+    const p = this.project(this.nodes.get(id)!.at);
+    const i = this.insets();
+    if (p.x > i.left && p.x < this.width - i.right && p.y > i.top && p.y < this.height - i.bottom) return null;
+    const dx = p.x - (i.left + this.width - i.right) / 2;
+    const dy = p.y - (i.top + this.height - i.bottom) / 2;
+    return ((Math.atan2(dy, dx) * 180) / Math.PI + 450) % 360;
+  }
+  /** Close in on a folded group until its people unfold. */
+  private unfold(id: string): void {
+    const group = [id, ...(collaterals.get(id) ?? [])].map(this.target);
+    this.flyTo(this.shotFor(group, 70, 1.1, COLLAPSE_BELOW + 0.12), 800);
+  }
   /** Centre a world point (minimap navigation). */
   centerAt(p: Point): void {
     const { k } = this.camera;
@@ -413,6 +479,7 @@ export class SceneEngine {
     if (next.igniting && !prev.igniting) return this.startIgnite();
     if (!next.igniting && prev.igniting) this.stopIgnite();
 
+    const climbed = next.view === 'tree' && (prev.focus !== next.focus || prev.fio !== next.fio);
     const reframe =
       prev.view !== next.view ||
       pathChanged ||
@@ -420,10 +487,11 @@ export class SceneEngine {
       prev.royal !== next.royal ||
       prev.soloHouse !== next.soloHouse ||
       (next.view === 'atlas' && prev.atlasHouse !== next.atlasHouse) ||
+      climbed ||
       (prev.igniting && !next.igniting);
     // Clearing a selection or filter leaves the camera where the reader put it.
     const cleared =
-      prev.view === next.view && !next.selected && !this.pathNodes.size && !next.soloHouse && !next.royal;
+      prev.view === next.view && !climbed && !next.selected && !this.pathNodes.size && !next.soloHouse && !next.royal;
     if (reframe && !(cleared && !prev.igniting))
       this.flyTo(this.restingShot(), prev.view !== next.view ? MORPH_MS : 950);
   }
@@ -433,7 +501,21 @@ export class SceneEngine {
     this.kinship = activeKinship(s);
     this.pathNodes = new Set(this.kinship?.steps.map((p) => p.id));
     this.pathLinks = new Set(this.kinship?.steps.flatMap((p) => (p.link ? [p.link.id] : [])));
-    this.focus = new Set(s.selected ? [s.selected, ...neighbors(s.selected).map((n) => n.id)] : []);
+    const centre = s.view === 'tree' ? s.focus : s.selected;
+    this.focus = new Set(centre ? [centre, ...neighbors(centre).map((n) => n.id)] : []);
+  }
+
+  /** Whether relatives outside the pedigrees are folded away at this distance. */
+  private get folded(): boolean {
+    const s = this.state;
+    return (
+      s.view === 'astrolabe' &&
+      this.chronosAmount === 0 &&
+      this.camera.k < COLLAPSE_BELOW &&
+      !s.selected &&
+      !s.soloHouse &&
+      !this.pathNodes.size
+    );
   }
 
   private hidden(p: Person): boolean {
@@ -443,14 +525,15 @@ export class SceneEngine {
   private targetAlpha(n: Node): number {
     const s = this.state;
     const { person: p } = n;
-    if (this.hidden(p)) return 0;
+    if (this.hidden(p) || (this.folded && isCollateral.has(p.id))) return 0;
     let a = 1;
     if (s.igniting) a = highwayNodes.has(p.id) ? (this.lit(p.id) ? 1 : 0.4) : 0.1;
     else if (this.pathNodes.size) a = this.pathNodes.has(p.id) ? 1 : 0.13;
+    else if (s.view === 'tree') a = this.focus.has(p.id) ? 1 : s.trail.includes(p.id) ? 0.8 : 0.35;
     else if (s.view === 'atlas') a = p.house === s.atlasHouse ? 0.55 : 0.1;
     else if (s.selected) a = this.focus.has(p.id) ? 1 : s.royal && highwayNodes.has(p.id) ? 0.7 : 0.32;
     else if (s.royal) a = highwayNodes.has(p.id) ? 1 : 0.16;
-    else if (s.soloHouse) a = p.house === s.soloHouse ? 1 : 0.12;
+    else if (s.soloHouse) a = p.house === s.soloHouse ? 1 : 0.06;
     if (s.view === 'chronos' && placementYear(p.id) > s.scrubYear) a = Math.min(a, 0.1);
     return a;
   }
@@ -547,9 +630,12 @@ export class SceneEngine {
         Math.hypot(p.x - down.x, p.y - down.y) < 9 &&
         e.timeStamp - down.at < 600
       ) {
-        const hit = this.hit(p, e.pointerType === 'mouse' ? 4 : 12);
+        const mouse = e.pointerType === 'mouse';
+        const badge = this.badgeAt(p, mouse ? 3 : 12);
+        if (badge) this.unfold(badge);
+        const hit = badge ? null : this.hit(p, mouse ? 4 : 22);
         if (this.state.view === 'atlas') actions.setView('astrolabe');
-        actions.select(hit);
+        if (!badge) actions.select(hit);
       }
       if (down?.id === e.pointerId) down = null;
     });
@@ -571,10 +657,11 @@ export class SceneEngine {
       if (e.pointerType !== 'mouse') return;
       const p = local(e);
       const hit = e.buttons ? null : this.hit(p, 4);
+      const pointer = hit !== null || (!e.buttons && this.badgeAt(p, 3) !== null);
+      canvas.style.cursor = pointer ? 'pointer' : '';
       if (hit !== this.hovered) {
         this.hovered = hit;
         this.dirty = true;
-        canvas.style.cursor = hit ? 'pointer' : '';
       }
       this.emitTelemetry(p);
     });
@@ -582,6 +669,13 @@ export class SceneEngine {
       this.hovered = null;
       this.dirty = true;
     });
+  }
+
+  private badgeAt(p: Point, tolerance: number): string | null {
+    const at = this.badges.find(
+      ({ box: b }) => p.x > b[0] - tolerance && p.x < b[2] + tolerance && p.y > b[1] - tolerance && p.y < b[3] + tolerance,
+    );
+    return at?.id ?? null;
   }
 
   private hit(p: Point, tolerance: number): string | null {
@@ -683,7 +777,8 @@ export class SceneEngine {
       } else n.alpha = goal;
     }
 
-    if (!this.state.motion && !this.dirty && !settling && !morphing) return;
+    const stillInTree = this.state.view === 'tree' && !this.flight;
+    if ((!this.state.motion || stillInTree) && !this.dirty && !settling && !morphing) return;
     this.dirty = false;
     this.drawSky(dt);
     if (this.state.view !== 'atlas' || settling || this.state.motion) this.draw();
@@ -708,7 +803,7 @@ export class SceneEngine {
       time: this.time,
       chronosAmount: this.chronosAmount,
       scrubYear: s.scrubYear,
-      dim: s.view === 'atlas' ? 0.5 : 1,
+      dim: s.view === 'atlas' ? 0.5 : s.view === 'tree' ? 0.7 : 1,
       top: this.mobile ? (s.pathOpen ? 60 : 114) : 72,
       left: this.mobile ? 10 : s.pathOpen ? 400 : 22,
     });
@@ -732,7 +827,8 @@ export class SceneEngine {
     for (const c of this.comets()) this.drawComet(c);
     if (this.ignite && this.ignite.bloom > 0) this.drawBloom(this.ignite.bloom);
     ctx.globalCompositeOperation = 'source-over';
-    if (this.state.view !== 'atlas') this.drawLabels();
+    this.badges = [];
+    if (this.state.view !== 'atlas' && this.state.view !== 'tree') this.drawLabels();
     if (this.chronosAmount > 0.5) this.drawLaneNames();
     ctx.globalAlpha = 1;
   }
@@ -1140,7 +1236,10 @@ export class SceneEngine {
     if (p.isAnchor) score += 300;
     if (this.focus.has(p.id) || this.pathNodes.has(p.id)) score += 220;
     if (isSovereign(p.id)) score += 130;
-    if (p.id === ID.charlemagne || p.id === ID.afonsoIII || p.id === ID.afonsoHenriques) score += 120;
+    if (LANDMARKS.has(p.id)) score += 120;
+    // Lourenço's own line reads outwards from the centre.
+    const depth = depthsFromLourenco.get(p.id);
+    if (depth !== undefined) score += Math.max(0, 180 - 60 * depth);
     if (highwayNodes.has(p.id)) score += 30;
     return score - Math.abs(p.generation);
   }
@@ -1153,8 +1252,8 @@ export class SceneEngine {
     if (this.mobile) {
       const covered = s.dossierExpanded || (s.view === 'chronos' && s.chronosMode === 'feed' && !s.selected);
       if (covered) return [[0, 0, w, h]];
-      const sheet = s.legendOpen ? h * 0.66 : s.selected || s.pathOpen ? 0 : s.view === 'chronos' ? 4 : 60;
-      return [[0, 0, w, i.top + (s.view === 'chronos' ? 74 : -4)], [0, h - i.bottom - sheet, w, h]];
+      const sheet = s.legendOpen ? h * 0.66 : s.selected || s.pathOpen ? 0 : s.view === 'chronos' ? 4 : s.royal || s.soloHouse ? 0 : 60;
+      return [[0, 0, w, i.top + (s.view === 'chronos' ? 74 : -2)], [0, h - i.bottom - sheet, w, h]];
     }
     const boxes: Box[] = [[0, 0, w, 60]];
     if (s.pathOpen) boxes.push([0, 0, 400, h]);
@@ -1163,78 +1262,161 @@ export class SceneEngine {
     else {
       boxes.push([0, h - 44, s.pathOpen ? 730 : 620, h]);
       if (!s.pathOpen) boxes.push([0, 76, 310, 380], [0, h - 164, 270, h]);
+      if (s.soloHouse || s.royal) boxes.push([w / 2 - 230, h - 76, w / 2 + 230, h]);
     }
     return boxes;
   }
 
+  private textWidth(text: string, font: string): number {
+    const key = `${font}|${text}`;
+    let w = this.textWidths.get(key);
+    if (w === undefined) {
+      this.ctx.font = font;
+      w = this.ctx.measureText(text).width;
+      this.textWidths.set(key, w);
+    }
+    return w;
+  }
+
+  /** What a person's label says at this zoom, or null if it should not compete for space. */
+  private labelFor(n: Node, p: Point, timeline: boolean): Pill | null {
+    const { state: s, camera } = this;
+    const id = n.person.id;
+    const chosenHere = id === s.selected || id === this.hovered;
+    const end = id === this.kinship?.from || id === this.kinship?.to;
+    const strong = chosenHere || end;
+    const near = this.focus.has(id) || this.pathNodes.has(id) || (s.soloHouse !== null && n.person.house === s.soloHouse);
+    if (!strong && !near) {
+      const chosen = s.selected ? this.project(this.nodes.get(s.selected)!.at) : null;
+      if (chosen && Math.hypot(p.x - chosen.x, p.y - chosen.y) < HUSH_RADIUS) return null;
+      const landmark = n.person.isAnchor || LANDMARKS.has(id);
+      if (camera.k < (timeline ? 0.3 : GIVEN_FROM) && !landmark) return null;
+    }
+    // Half a phone screen has no room for two full names, and the Traçador spells them out below.
+    const brief = this.mobile && end && !chosenHere;
+    const full = (strong && !brief) || timeline || camera.k >= FULL_FROM;
+    const years = (strong && !brief) || timeline || (full && (!this.mobile || this.focus.has(id)));
+    const main = strong || n.person.isAnchor;
+    return { n, text: full ? n.label : n.given, caption: years ? n.caption : '', px: main ? 14.5 : 13, badge: false };
+  }
+
   private drawLabels(): void {
-    const { ctx, camera, state: s } = this;
+    const { state: s } = this;
     const timeline = this.chronosAmount > 0.5;
-    const placed: Box[] = this.chromeBoxes();
-    const candidates: { n: Node; p: Point; r: number; score: number }[] = [];
-    const insets = this.insets();
+    const obstacles: Obstacle[] = this.chromeBoxes().map((box) => ({ box }));
+    const pills = new Map<string, Pill>();
+    const candidates: LabelCandidate[] = [];
+    const folded = this.folded && !s.royal && !s.igniting;
+    const top = this.insets().top;
     for (const n of this.nodes.values()) {
+      const id = n.person.id;
       const p = this.project(n.at);
       const r = this.screenRadius(n);
-      const inside = p.x > -80 && p.x < this.width + 80 && p.y > insets.top - 30 && p.y < this.height + 30;
-      if (!inside || n.alpha < 0.3) {
+      const inside = p.x > -80 && p.x < this.width + 80 && p.y > top - 30 && p.y < this.height + 30;
+      // Faint and folded people take no space.
+      if (inside && n.alpha >= 0.1) obstacles.push({ disc: { x: p.x, y: p.y, r } });
+      const pill = inside && n.alpha >= 0.3 ? this.labelFor(n, p, timeline) : null;
+      if (pill) {
+        const w = Math.max(
+          this.textWidth(pill.text, `500 ${pill.px}px ${SERIF}`),
+          pill.caption ? this.textWidth(pill.caption, `10px ${MONO}`) : 0,
+        );
+        const chosen = id === s.selected;
+        const gap = chosen || id === this.hovered ? r * 0.75 + 9 : r * 0.24 + 4;
+        const onScreen = p.x > 0 && p.x < this.width && p.y > top && p.y < this.height - this.insets().bottom;
+        pills.set(id, pill);
+        candidates.push({
+          id,
+          x: p.x,
+          y: p.y,
+          r,
+          w: w + 15,
+          h: pill.px + (pill.caption ? 21 : 8),
+          gap,
+          gapAbove: n.crowned ? Math.max(gap, r * 0.66 + 4) : gap,
+          score: this.labelPriority(n),
+          anchor: n.anchor,
+          reach: this.focus.has(id) || id === this.kinship?.from || id === this.kinship?.to
+            ? 4
+            : (depthsFromLourenco.get(id) ?? 9) <= 2 || (s.royal && LANDMARKS.has(id))
+              ? 3
+              : this.pathNodes.has(id)
+                ? 1
+                : 0,
+          pinned: chosen && onScreen,
+        });
+      } else {
         n.labelAlpha = 0;
-        continue;
       }
-      candidates.push({ n, p, r, score: this.labelPriority(n) });
-      // Labels may cross links but never cover another specimen.
-      if (r > 4) placed.push([p.x - r, p.y - r, p.x + r, p.y + r]);
-    }
-    candidates.sort((a, b) => b.score - a.score);
-    const scale = clamp(0.8 + camera.k * 0.35, 0.86, 1.15);
-    const threshold = timeline ? 0.3 : 0.42;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'alphabetic';
-    for (const { n, p, r, score } of candidates) {
-      const id = n.person.id;
-      const main = n.person.isAnchor || id === ID.benedita || score >= 900;
-      const px = Math.round((main ? 15.5 : 13) * scale * 2) / 2;
-      const text = (camera.k < 0.9 && score < 900 && CORE_NAME[id]) || n.label;
-      const caption = camera.k > 0.5 || score > 100 || timeline;
-      ctx.font = `500 ${px}px ${SERIF}`;
-      const w = Math.max(ctx.measureText(text).width, caption ? n.caption.length * 6.2 : 0) + 8;
-      const h = px + (caption ? 15 : 3);
-      const boxAt = (side: number): Box => {
-        const gap = id === s.selected || id === this.hovered ? r * 1.75 + 9 : r * 1.3 + 4;
-        const cx = side < 2 ? p.x : p.x + (side === 2 ? 1 : -1) * (gap + w / 2);
-        const top = side === 0 ? p.y + gap : side === 1 ? p.y - (n.crowned ? r * 1.75 : r * 1.2) - 3 - h : p.y - h / 2;
-        return [cx - w / 2, top, cx + w / 2, top + h];
-      };
-      const free = (b: Box) =>
-        b[0] > 2 && b[2] < this.width - 2 && !placed.some((q) => b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1]);
-      let shown = false;
-      if (camera.k > threshold || score > 100)
-        for (const side of [n.side, 0, 1, 2, 3]) {
-          if (!free(boxAt(side))) continue;
-          n.side = side;
-          shown = true;
-          break;
-        }
-      const box = boxAt(n.side);
-      n.labelAlpha = this.state.motion ? lerp(n.labelAlpha, shown ? 1 : 0, 0.16) : shown ? 1 : 0;
-      if (shown) placed.push(box);
-      if (n.labelAlpha < 0.03) continue;
-      const a = n.labelAlpha * Math.min(1, n.alpha);
-      const x = (box[0] + box[2]) / 2;
-      const y = box[1] + px * 0.82;
-      ctx.lineWidth = 4;
-      ctx.strokeStyle = rgba(VOID, 0.85);
-      ctx.globalAlpha = a;
-      ctx.strokeText(text, x, y);
-      ctx.fillStyle = IVORY;
-      ctx.fillText(text, x, y);
-      if (caption) {
-        ctx.font = `10px ${MONO}`;
-        ctx.strokeText(n.caption, x, y + 14);
-        ctx.globalAlpha = a * 0.7;
-        ctx.fillText(n.caption, x, y + 14);
+      if (!inside || n.alpha < 0.3) continue;
+      const group = folded ? collaterals.get(id) : undefined;
+      const count = group?.filter((g) => !this.hidden(this.nodes.get(g)!.person)).length ?? 0;
+      if (count) {
+        const text = `+${count}`;
+        pills.set(`+${id}`, { n, text, caption: '', px: 11, badge: true });
+        const width = this.textWidth(text, `600 11px ${MONO}`) + 12;
+        candidates.push({ id: `+${id}`, x: p.x, y: p.y, r, w: width, h: 19, gap: 3, score: 950, anchor: 6, reach: 2 });
       }
     }
+    const placed = placeLabels(candidates, obstacles, { width: this.width, height: this.height });
+    const shown = new Set(placed.map((l) => l.id));
+    for (const c of candidates) {
+      const pill = pills.get(c.id)!;
+      // A label that lost its place goes at once: fading out, it would lie under its successor.
+      if (!pill.badge && !shown.has(c.id)) pill.n.labelAlpha = 0;
+    }
+    for (const l of placed) {
+      const pill = pills.get(l.id)!;
+      const { n } = pill;
+      if (pill.badge) this.badges.push({ id: n.person.id, box: l.box });
+      else {
+        n.anchor = l.anchor;
+        n.labelAlpha = s.motion ? lerp(n.labelAlpha, 1, 0.2) : 1;
+      }
+      this.drawPill(pill, l.box, l.leader, (pill.badge ? 1 : n.labelAlpha) * Math.min(1, n.alpha));
+    }
+  }
+
+  /** Obsidian pill with the house's bar on its left edge, so names never run into the filaments. */
+  private drawPill(pill: Pill, box: Box, leader: readonly [Point, Point] | null, alpha: number): void {
+    const { ctx } = this;
+    const { n, text, caption, px, badge } = pill;
+    const [x, y, right, bottom] = box;
+    const w = right - x;
+    const h = bottom - y;
+    ctx.globalAlpha = alpha;
+    ctx.lineWidth = 1;
+    if (leader) {
+      ctx.strokeStyle = rgba(n.color, 0.7);
+      ctx.beginPath();
+      ctx.moveTo(leader[0].x, leader[0].y);
+      ctx.lineTo(leader[1].x, leader[1].y);
+      ctx.stroke();
+    }
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, badge ? h / 2 : 3);
+    ctx.fillStyle = rgba(VOID, 0.82);
+    ctx.fill();
+    ctx.strokeStyle = rgba(n.color, badge ? 0.85 : 0.34);
+    ctx.stroke();
+    ctx.textBaseline = 'middle';
+    if (badge) {
+      ctx.textAlign = 'center';
+      ctx.fillStyle = n.color;
+      ctx.font = `600 ${px}px ${MONO}`;
+      ctx.fillText(text, x + w / 2, y + h / 2 + 0.5);
+      return;
+    }
+    ctx.fillStyle = n.color;
+    ctx.fillRect(x, y + 2, 2, h - 4);
+    ctx.textAlign = 'left';
+    ctx.fillStyle = IVORY;
+    ctx.font = `500 ${px}px ${SERIF}`;
+    ctx.fillText(text, x + 8, y + (px + 8) / 2 + 0.5);
+    if (!caption) return;
+    ctx.font = `10px ${MONO}`;
+    ctx.globalAlpha = alpha * 0.72;
+    ctx.fillText(caption, x + 8, bottom - 9);
   }
 
   /** House names stay pinned to the left edge, over whatever scrolls beneath them. */

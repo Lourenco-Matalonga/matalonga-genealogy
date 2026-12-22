@@ -1,8 +1,8 @@
-import { ChevronUp, Crosshair, Route, X } from 'lucide-react';
+import { ChevronUp, Crosshair, GitFork, Orbit, Route, X } from 'lucide-react';
 import { useRef, type PointerEvent } from 'react';
 import { ID, isPresumedLiving, person, related, siblingsOf, neighbors, recheckedLinks, auditDate } from '../domain/graph';
 import { count, longDate } from '../domain/format';
-import { ancestralShares, generationsBack } from '../domain/generation';
+import { ancestralShares, generationCode } from '../domain/generation';
 import { HOUSES } from '../domain/houses';
 import { baseName, knownAs, lifespan, shortName, specimenId } from '../domain/names';
 import { closestBond, findKinship } from '../domain/pathfinder';
@@ -10,7 +10,7 @@ import { royalStatus } from '../domain/royal';
 import type { Person } from '../domain/schema';
 import { useEngine } from '../scene/context';
 import { actions, useStore } from '../state/store';
-import { HouseMark, Share, SourceLinks, TierPill } from './ui';
+import { HouseMark, isPhone, Share, SourceLinks, TierPill } from './ui';
 
 function Relations({ title, list }: { title: string; list: Person[] }) {
   const verifiedOnly = useStore((s) => s.verifiedOnly);
@@ -34,11 +34,10 @@ function Relations({ title, list }: { title: string; list: Person[] }) {
   );
 }
 
-const generationCode = (g: number): string => (g > 0 ? `G+${g}` : `G${Math.abs(g)}`);
-
 export function Dossier() {
   const id = useStore((s) => s.selected);
   const expanded = useStore((s) => s.dossierExpanded);
+  const inTree = useStore((s) => s.view === 'tree');
   const engine = useEngine();
   const drag = useRef<number | null>(null);
   if (!id) return null;
@@ -54,7 +53,9 @@ export function Dossier() {
   const title = baseName(p.name);
   const epithet = p.name.includes(',') ? p.name.slice(p.name.indexOf(',') + 1).trim() : null;
 
-  const toggle = () => useStore.setState({ dossierExpanded: !expanded });
+  // Over the Árvore a half-open sheet would cover the stepper, so there it is open or closed.
+  const collapse = () => (inTree && isPhone() ? actions.select(null) : useStore.setState({ dossierExpanded: false }));
+  const toggle = () => (expanded ? collapse() : useStore.setState({ dossierExpanded: true }));
   const onDown = (e: PointerEvent) => {
     drag.current = e.clientY;
     e.currentTarget.setPointerCapture(e.pointerId);
@@ -65,7 +66,7 @@ export function Dossier() {
     drag.current = null;
     if (dy < -24) useStore.setState({ dossierExpanded: true });
     else if (dy > 24) {
-      if (expanded) useStore.setState({ dossierExpanded: false });
+      if (expanded) collapse();
       else actions.select(null);
     } else if (!(e.target as Element).closest('[data-close]')) toggle();
   };
@@ -79,7 +80,7 @@ export function Dossier() {
         <div className="dossier__code">
           <HouseMark house={p.house} />
           <span>
-            ID: {specimenId(id)} · {generationCode(-generationsBack(id))}
+            ID: {specimenId(id)} · {generationCode(id)}
           </span>
         </div>
         <h2>{title}</h2>
@@ -175,9 +176,22 @@ export function Dossier() {
           <Route size={16} aria-hidden="true" />
           {id === ID.lourenco ? 'Traçar um caminho' : 'Traçar até Lourenço'}
         </button>
-        <button type="button" className="icon-button" aria-label="Centrar na malha" title="Centrar na malha" onClick={() => engine?.focusOn(id)}>
-          <Crosshair size={18} aria-hidden="true" />
-        </button>
+        {inTree ? (
+          <button type="button" className="button" onClick={() => actions.showInAstrolabe(id)}>
+            <Orbit size={16} aria-hidden="true" />
+            Ver no Astrolábio
+          </button>
+        ) : (
+          <>
+            <button type="button" className="button" onClick={() => actions.showInTree(id)}>
+              <GitFork size={16} aria-hidden="true" />
+              Ver na Árvore
+            </button>
+            <button type="button" className="icon-button only-desktop" aria-label="Centrar na malha" title="Centrar na malha" onClick={() => engine?.focusOn(id)}>
+              <Crosshair size={18} aria-hidden="true" />
+            </button>
+          </>
+        )}
       </footer>
     </aside>
   );

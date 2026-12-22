@@ -1,4 +1,4 @@
-import { Crown, Layers, X } from 'lucide-react';
+import { Crown, X } from 'lucide-react';
 import { people } from '../domain/graph';
 import { HOUSE_LIST } from '../domain/houses';
 import { isVerified, TIER_INFO } from '../domain/provenance';
@@ -39,7 +39,7 @@ function LinkSample({ kind }: { kind: (typeof LINKS)[number][0] }) {
   );
 }
 
-const countOf = (house: HouseId, verifiedOnly: boolean): number =>
+export const countOf = (house: HouseId, verifiedOnly: boolean): number =>
   people.filter((p) => p.house === house && (!verifiedOnly || isVerified(p.verification))).length;
 
 export function HouseLegend() {
@@ -48,63 +48,51 @@ export function HouseLegend() {
   const verifiedOnly = useStore((s) => s.verifiedOnly);
   const royal = useStore((s) => s.royal);
   return (
-    <>
-      <button
-        type="button"
-        className="legend-trigger panel"
-        aria-expanded={open}
-        aria-controls="legend"
-        onClick={() => actions.setLegend(!open)}
-      >
-        <Layers size={16} aria-hidden="true" />
-        Casas
-      </button>
-      <aside id="legend" className="legend panel" data-open={open || undefined} aria-label="Casas e símbolos">
-        <div className="legend__head only-mobile">
-          <h2>Casas e símbolos</h2>
-          <button type="button" className="icon-button" aria-label="Fechar" onClick={() => actions.setLegend(false)}>
-            <X size={18} aria-hidden="true" />
-          </button>
-        </div>
-        <ul className="legend__houses">
-          {HOUSE_LIST.map((h) => (
-            <li key={h.id}>
-              <button type="button" aria-pressed={solo === h.id} onClick={() => actions.setSolo(h.id)}>
-                <HouseMark house={h.id} />
-                <span>{h.name}</span>
-                <span className="num">{countOf(h.id, verifiedOnly)}</span>
-              </button>
-            </li>
-          ))}
-          <li>
-            <button type="button" aria-pressed={royal} onClick={actions.toggleRoyal}>
-              <Crown size={18} strokeWidth={1.6} color="#FFDF8C" aria-hidden="true" />
-              <span>Linha real</span>
-              <span className="num">{highwayNodes.size}</span>
+    <aside id="legend" className="legend panel" data-open={open || undefined} aria-label="Casas e símbolos">
+      <div className="legend__head only-mobile">
+        <h2>Casas e símbolos</h2>
+        <button type="button" className="icon-button" aria-label="Fechar" onClick={() => actions.setLegend(false)}>
+          <X size={18} aria-hidden="true" />
+        </button>
+      </div>
+      <ul className="legend__houses">
+        {HOUSE_LIST.map((h) => (
+          <li key={h.id}>
+            <button type="button" aria-pressed={solo === h.id} onClick={() => actions.setSolo(h.id)}>
+              <HouseMark house={h.id} />
+              <span>{h.name}</span>
+              <span className="num">{countOf(h.id, verifiedOnly)}</span>
             </button>
           </li>
+        ))}
+        <li>
+          <button type="button" aria-pressed={royal} onClick={actions.toggleRoyal}>
+            <Crown size={18} strokeWidth={1.6} color="#FFDF8C" aria-hidden="true" />
+            <span>Linha real</span>
+            <span className="num">{highwayNodes.size}</span>
+          </button>
+        </li>
+      </ul>
+      <details className="legend__key" key={String(open)} open={open}>
+        <summary>Ligações e verificação</summary>
+        <ul>
+          {LINKS.map(([kind, label]) => (
+            <li key={kind}>
+              <LinkSample kind={kind} />
+              {label}
+            </li>
+          ))}
         </ul>
-        <details className="legend__key">
-          <summary>Ligações e verificação</summary>
-          <ul>
-            {LINKS.map(([kind, label]) => (
-              <li key={kind}>
-                <LinkSample kind={kind} />
-                {label}
-              </li>
-            ))}
-          </ul>
-          <dl>
-            {TIERS.map((t) => (
-              <div key={t}>
-                <dt>{TIER_INFO[t].rim}</dt>
-                <dd>{TIER_INFO[t].short}</dd>
-              </div>
-            ))}
-          </dl>
-          <p>Três pontos dourados assinalam ascendência real com cadeia registada. Os nós que respiram são pessoas presumivelmente vivas.</p>
-        </details>
-      </aside>
-    </>
+        <dl>
+          {TIERS.map((t) => (
+            <div key={t}>
+              <dt>{TIER_INFO[t].rim}</dt>
+              <dd>{TIER_INFO[t].short}</dd>
+            </div>
+          ))}
+        </dl>
+        <p>Três pontos dourados assinalam ascendência real com cadeia registada. Os nós que respiram são pessoas presumivelmente vivas.</p>
+      </details>
+    </aside>
   );
 }

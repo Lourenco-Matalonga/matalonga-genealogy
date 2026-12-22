@@ -32,6 +32,8 @@ describe('url state', () => {
         fc.option(fc.tuple(id, id)),
         fc.boolean(),
         (view, selected, path, royal) => {
+          // Paths and the royal line are drawn on the mesh, never over the Árvore (see url.test.ts).
+          fc.pre(view !== 'tree');
           const s: AppState = {
             ...initialState,
             view,

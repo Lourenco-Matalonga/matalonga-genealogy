@@ -1,3 +1,4 @@
+import { ringRadius } from '../layout/astrolabe';
 import type { Point } from '../layout/chronos';
 
 export interface Curve {
@@ -34,12 +35,15 @@ const atRadius = (p: Point, r: number, fallback: Point): Point => {
   return d < 1 ? mix(p, fallback, 0.4) : { x: (p.x / d) * r, y: (p.y / d) * r };
 };
 
+/** People from the fifth ring outwards sit on a spiral arm. */
+const ARMS_FROM = ringRadius(5) - 1;
+
 /** Radial S-curve on the Astrolabe blending into a horizontal one on Chronos. */
 export function descentCurve(p0: Point, p1: Point, chronosAmount: number): Curve {
   const r0 = Math.hypot(p0.x, p0.y);
   const r1 = Math.hypot(p1.x, p1.y);
   const mx = (p0.x + p1.x) / 2;
-  if (Math.min(r0, r1) > 740) {
+  if (Math.min(r0, r1) > ARMS_FROM) {
     // Along a spiral arm, bearing and radius advance together, so the arm reads as one sweep.
     const a0 = Math.atan2(p0.y, p0.x);
     const turn = Math.atan2(

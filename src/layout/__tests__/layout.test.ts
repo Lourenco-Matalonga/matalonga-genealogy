@@ -64,7 +64,7 @@ describe('astrolabe layout', () => {
       expect(astrolabe.get(id)!.y).toBeCloseTo(y, 6);
     };
     near(ID.lourenco, 0, 0);
-    near(ID.benedita, 0, 115);
+    near(ID.benedita, 0, 115 * (190 / 150));
   });
   it('puts every ancestor on the ring of its generation', () => {
     for (const [id, d] of depthsFromLourenco) {
@@ -81,6 +81,12 @@ describe('astrolabe layout', () => {
     const c = closest(astrolabe);
     expect(c.d, c.pair).toBeGreaterThanOrEqual(64);
   });
+  it('spaces the family core for names: at least 80 between any two of its people', () => {
+    const core = new Map([...astrolabe].filter(([, p]) => Math.hypot(p.x, p.y) <= ringRadius(3) + 30));
+    expect(core.size).toBeGreaterThan(40);
+    const c = closest(core);
+    expect(c.d, c.pair).toBeGreaterThanOrEqual(80);
+  });
   it('leaves room beside Lourenço and Maria Rita for their names', () => {
     const { x } = astrolabe.get(ID.mariaRita)!;
     for (const p of people) {
@@ -91,7 +97,8 @@ describe('astrolabe layout', () => {
     }
   });
   it('inverts ring radius to generation depth', () => {
-    for (let d = 0; d <= 40; d++) expect(depthAtRadius(ringRadius(d))).toBeCloseTo(d, 9);
+    expect([1, 3, 5, 6].map(ringRadius)).toEqual([190, 570, 870, 965]);
+    for (let d = 0; d <= 40; d += 0.5) expect(depthAtRadius(ringRadius(d))).toBeCloseTo(d, 9);
   });
 });
 

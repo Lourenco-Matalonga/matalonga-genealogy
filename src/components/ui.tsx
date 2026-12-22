@@ -1,4 +1,5 @@
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, X } from 'lucide-react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { HOUSES, type House } from '../domain/houses';
 import { domainOf, sourceKind, TIER_INFO } from '../domain/provenance';
 import type { Person, Tier } from '../domain/schema';
@@ -33,6 +34,47 @@ export function HouseMark({ house, size = 18 }: { house: House['id']; size?: num
   );
 }
 
+const PHONE = '(max-width: 767px), (max-height: 500px) and (pointer: coarse)';
+/** Matches the phone layout in the stylesheet. */
+export const isPhone = (): boolean => window.matchMedia(PHONE).matches;
+
+/** Bottom sheet above the phone's dock, with a scrim. */
+export function Sheet({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const before = document.activeElement as HTMLElement | null;
+    // The sheet starts below the fold; focusing it must not scroll the app after it.
+    ref.current?.focus({ preventScroll: true });
+    return () => before?.focus?.({ preventScroll: true });
+  }, []);
+  return (
+    <div className="sheet-layer">
+      <button type="button" className="sheet-layer__scrim" aria-label="Fechar" tabIndex={-1} onClick={onClose} />
+      <div
+        ref={ref}
+        className="sheet"
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
+        tabIndex={-1}
+        onKeyDown={(e) => {
+          if (e.key !== 'Escape') return;
+          e.stopPropagation();
+          onClose();
+        }}
+      >
+        <header className="sheet__head">
+          <h2>{title}</h2>
+          <button type="button" className="icon-button" aria-label="Fechar" onClick={onClose}>
+            <X size={18} aria-hidden="true" />
+          </button>
+        </header>
+        <div className="sheet__body">{children}</div>
+      </div>
+    </div>
+  );
+}
+
 /** "2^-25" set as a real exponent; percentages pass through. */
 export function Share({ value }: { value: string }) {
   const [base, exponent] = value.split('^');
@@ -46,11 +88,19 @@ export function Share({ value }: { value: string }) {
   );
 }
 
-export function TierPill({ tier }: { tier: Tier }) {
+/** `brief`: the short label on phones, where the full one would take a line of its own. */
+export function TierPill({ tier, brief }: { tier: Tier; brief?: boolean }) {
   return (
     <span className={`tier tier--${tier}`} title={TIER_INFO[tier].detail}>
       <i aria-hidden="true" />
-      {TIER_INFO[tier].label}
+      {brief ? (
+        <>
+          <span className="only-desktop">{TIER_INFO[tier].label}</span>
+          <span className="only-mobile">{TIER_INFO[tier].short}</span>
+        </>
+      ) : (
+        TIER_INFO[tier].label
+      )}
     </span>
   );
 }

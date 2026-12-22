@@ -32,6 +32,12 @@ export const depthsFromMariaRita = ancestorDepths(ID.mariaRita);
 export const generationsBack = (id: string): number =>
   depthsFromLourenco.get(id) ?? depthsFromMariaRita.get(id) ?? -person(id).generation;
 
+/** "G0" is Lourenço's generation, "G2" his grandparents', "G+1" his daughter's. */
+export const generationCode = (id: string): string => {
+  const back = generationsBack(id);
+  return back < 0 ? `G+${-back}` : `G${back}`;
+};
+
 /** 1 → "50%", 3 → "12,5%", 25 → "2^-25". Beyond ten generations a percentage stops being readable. */
 export function formatShare(generations: number): string {
   if (generations <= 10) return `${String(Number((100 / 2 ** generations).toPrecision(4))).replace('.', ',')}%`;
