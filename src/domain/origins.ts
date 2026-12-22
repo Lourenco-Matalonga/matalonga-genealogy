@@ -42,7 +42,7 @@ export const REGIONS: Record<RegionId, Region> = {
   famalicao: { id: 'famalicao', name: 'Vila Nova de Famalicão', short: 'Famalicão', at: [-8.52, 41.41], portugal: true, places: /Famalicão|Calendário|\bLouro\b/ },
   porto: { id: 'porto', name: 'Porto', short: 'Porto', at: [-8.63, 41.15], portugal: true, places: /Porto|Penafiel|Bustelo|Espinho|Massarelos|Nevogilde/ },
   coimbra: { id: 'coimbra', name: 'Beira, Arganil e Coimbra', short: 'Arganil e Coimbra', at: [-8.05, 40.22], portugal: true, places: /Arganil|Coimbra|Beira|Viseu|Mortágua|Pampilhosa|Góis|Alvares|Simantorta|Colmeal|Benfeita|Vouzela|Ribafeita|Gumiei|São Pedro do Sul|Serrazes|Castro Daire|Cinfães|Gouveia|Castelo Rodrigo|Figueira da Foz|Oleiros|Leiria|Batalha,|Pombal/ },
-  lisboa: { id: 'lisboa', name: 'Lisboa, Cascais e Alentejo', short: 'Lisboa e Cascais', at: [-9.14, 38.72], portugal: true, places: /Lisboa|Cascais|Mafra|Tancos|Évora|Vila Viçosa|Estremoz|Beja/ },
+  lisboa: { id: 'lisboa', name: 'Lisboa, Cascais e Alentejo', short: 'Lisboa e Cascais', at: [-9.14, 38.72], portugal: true, places: /Lisboa|Cascais|Mafra|Santarém|Palmela|Tancos|Évora|Vila Viçosa|Estremoz|Beja/ },
   bahia: { id: 'bahia', name: 'Bahia, Brasil', short: 'Bahia', at: [-38.97, -12.27], places: /Bahia/ },
 };
 export const REGION_LIST = REGION_IDS.map((id) => REGIONS[id]);

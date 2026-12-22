@@ -532,3 +532,34 @@ describe('search', () => {
     for (const p of people) expect(shortName(p.id).length, p.name).toBeLessThanOrEqual(40);
   });
 });
+
+describe('dossier quality', () => {
+  const PLACEHOLDER = /Ancestral documentado no Geneall|Ancestral (?:fidalgo )?verificado(?: \(G| de Maria Rita)|Ancestral de Maria Rita \(G/;
+
+  it('leaves no generic placeholder in any of the 384 dossiers', () => {
+    expect(people).toHaveLength(384);
+    expect(people.filter((p) => PLACEHOLDER.test(p.role) || PLACEHOLDER.test(p.bio)).map((p) => p.id)).toEqual([]);
+  });
+  it('writes the computed generation in every (G#) role', () => {
+    const labelled = people.flatMap((p) => [...p.role.matchAll(/\(G(\d+)/g)].map((m) => ({ id: p.id, stated: Number(m[1]) })));
+    expect(labelled.length).toBeGreaterThan(200);
+    expect(labelled.filter(({ id, stated }) => stated !== generationsBack(id))).toEqual([]);
+  });
+  it('never leaves a dossier in either-or gender wording', () => {
+    expect(people.filter((p) => /Irmão\/Irmã|Irmão ou irmã|Tio-avô \/ Tia-avó|cunhado\/a/.test(p.role + p.bio)).map((p) => p.id)).toEqual([]);
+  });
+  it('states no birth or death year in prose that the record itself leaves open', () => {
+    const claims = people.filter(
+      (p) =>
+        (p.birthYear === null && /^Nascid[oa] (?:c\.|em) \d{3,4}/.test(p.bio)) ||
+        (p.deathYear === null && /\bMorreu (?:c\.|em) \d{3,4}/.test(p.bio)),
+    );
+    expect(claims.map((p) => p.id)).toEqual([]);
+  });
+  it('keeps open the years that Geneall contradicts or cannot support', () => {
+    for (const id of ['g_1169940', 'g_175751', 'g_224169', 'g_9419', 'g_2476020', 'g_4923767', 'g_281700', 'g_184346', 'g_187394'])
+      expect(person(id).birthYear, id).toBeNull();
+    // For the last four, the harvest carried a marriage year or an unsupported one.
+    for (const id of ['g_32366', 'g_40462', 'g_40464', 'g_40490', 'g_178002', 'g_1614567']) expect(person(id).deathYear, id).toBeNull();
+  });
+});
