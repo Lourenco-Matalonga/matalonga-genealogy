@@ -26,6 +26,6 @@ describe('older phone browsers', () => {
   });
   it('never implicitly returns a DOM value or Promise from useEffect', () => {
     // Newer Chromium returns a Promise from scrollIntoView(), which React treats as a cleanup function and crashes.
-    expect(offenders(/\.tsx?$/, /\buseEffect\(\s*\(\)\s*=>\s*[^{]/)).toEqual([]);
+    expect(offenders(/\.tsx?$/, /\buseEffect\(\s*\(\)\s*=>\s*[^{\s]/)).toEqual([]);
   });
 });
