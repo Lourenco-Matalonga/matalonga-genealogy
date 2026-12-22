@@ -235,7 +235,7 @@
       "id": "g_32345",
       "name": "Fernanda Isabel Alves da Silva Sanches",
       "birthYear": 1920,
-      "deathYear": null,
+      "deathYear": 1990,
       "house": "silva_sanches",
       "generation": -2,
       "role": "Avó paterna · Farmacêutica e herdeira da linhagem real Silva Sanches",
@@ -248,6 +248,10 @@
       "sources": [
         {
           "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/32345/fernanda-isabel-alves-da-silva-sanches/"
+        },
+        {
+          "label": "Geneall Plus — Os Sanches de Vila Viçosa, p. 122",
           "url": "https://geneall.net/pt/nome/32345/fernanda-isabel-alves-da-silva-sanches/"
         }
       ],
@@ -2057,6 +2061,10 @@
       "isConvergence": false,
       "isAnchor": false,
       "sources": [
+        {
+          "label": "Perfil Geneall.net (ID 2294228)",
+          "url": "https://geneall.net/pt/nome/2294228/manuel-artur-nogueira-de-sousa-lopes/"
+        },
         {
           "label": "Adega Casa da Torre",
           "url": "https://www.adegacasadatorre.com/"
