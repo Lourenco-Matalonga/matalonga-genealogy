@@ -24,4 +24,8 @@ describe('older phone browsers', () => {
     expect(files(/\.css$/).map((x) => x.f)).toEqual(['index.css']);
     expect(offenders(/\.css$/, /color-mix\(|@layer|@property|oklch\(|:has\(|^\s*(translate|scale|rotate):|\d(dvh|svh|lvh)\b(?!;)/).filter((l) => !l.includes('@supports'))).toEqual([]);
   });
+  it('never implicitly returns a DOM value or Promise from useEffect', () => {
+    // Newer Chromium returns a Promise from scrollIntoView(), which React treats as a cleanup function and crashes.
+    expect(offenders(/\.tsx?$/, /\buseEffect\(\s*\(\)\s*=>\s*[^{]/)).toEqual([]);
+  });
 });

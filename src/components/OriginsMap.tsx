@@ -54,7 +54,10 @@ function RegionPeople({ group, onClose }: { group: RegionGroup; onClose: () => v
   const { region, people: here, houses, byHouse } = group;
   const ref = useRef<HTMLDivElement>(null);
   // The list opens under the map, which can fill the screen.
-  useEffect(() => ref.current?.scrollIntoView({ block: 'nearest' }), [region.id]);
+  // Curly braces keep the effect returning void: newer Chromium returns a Promise from scrollIntoView.
+  useEffect(() => {
+    ref.current?.scrollIntoView({ block: 'nearest' });
+  }, [region.id]);
   return (
     <div className="origins__people" ref={ref} aria-live="polite">
       <header>
