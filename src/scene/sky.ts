@@ -1,5 +1,5 @@
 import { ERAS, MILESTONES } from '../domain/eras';
-import { polar, ringRadius } from '../layout/astrolabe';
+import { LAST_RING, polar, ringRadius } from '../layout/astrolabe';
 import { chronos } from '../layout/chronos';
 import { eraStartX, TIMELINE_WIDTH, yearToX } from '../layout/eraScale';
 import { clamp, seeded } from './geometry';
@@ -155,9 +155,9 @@ export class SkyRenderer {
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     const stride = 95 * k < 16 ? 5 : 1;
-    for (let d = 1; d <= 37; d++) {
+    for (let d = 1; d <= LAST_RING; d++) {
       const major = d % 5 === 0;
-      if (stride > 1 && !major && d !== 37) continue;
+      if (stride > 1 && !major && d !== LAST_RING) continue;
       const r = ringRadius(d) * k;
       if (r < near - 30 || r > far + 30) continue;
       ctx.globalAlpha = alpha * (major ? 0.17 : 0.075);

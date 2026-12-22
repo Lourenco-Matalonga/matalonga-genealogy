@@ -21,6 +21,8 @@ export const ID = {
   fernanda: 'g_32345',
   manuelFrancisco: 'p_sousa_lopes_grandfather',
   karin: 'p_karin_pollmann_georgi',
+  arnulf: 'g_33152',
+  charlesMartel: 'g_33161',
   charlemagne: 'g_33165',
   hughCapet: 'g_5',
   afonsoHenriques: 'g_1',
@@ -30,6 +32,13 @@ export const ID = {
   guilhermeI: 'g_24',
   jaimeII: 'g_411',
   sanchoIV: 'g_396',
+  afonsoX: 'g_259',
+  urraca: 'g_56',
+  fernandoI: 'g_16',
+  jaimeI: 'g_216',
+  wifredo: 'g_8347',
+  rollo: 'g_453',
+  leonorAquitania: 'g_103',
   marceloCaetano: 'g_32342',
 } as const;
 

@@ -91,8 +91,9 @@ interface Comet {
 
 /** First label anchor: the couple's names sit on their outer sides. */
 const ANCHOR: Record<string, number> = { [ID.lourenco]: 3, [ID.mariaRita]: 2 };
-/** Monarchs named from any distance, however far their label has to move. */
+/** The founder and the monarchs named from any distance, however far their label has to move. */
 const MONARCHS: ReadonlySet<string> = new Set([
+  ID.arnulf,
   ID.charlemagne,
   ID.guilhermeI,
   ID.afonsoHenriques,
@@ -101,7 +102,18 @@ const MONARCHS: ReadonlySet<string> = new Set([
   ID.jaimeII,
 ]);
 /** Those, and others worth naming from a distance where there is room. */
-const LANDMARKS: ReadonlySet<string> = new Set([...MONARCHS, ID.hughCapet, ID.sanchoIV, ID.albuquerque]);
+const LANDMARKS: ReadonlySet<string> = new Set([
+  ...MONARCHS,
+  ID.charlesMartel,
+  ID.wifredo,
+  ID.rollo,
+  ID.jaimeI,
+  ID.afonsoX,
+  ID.leonorAquitania,
+  ID.hughCapet,
+  ID.sanchoIV,
+  ID.albuquerque,
+]);
 
 function nodeRadius(p: Person): number {
   if (p.id === ID.lourenco) return 30;
@@ -355,7 +367,7 @@ export class SceneEngine {
   focusOn(id: string): void {
     this.flyTo(this.nodeShot(id), 700);
   }
-  /** Everyone in the mesh at once, from Benedita to Charlemagne. */
+  /** Everyone in the mesh at once, from Benedita to Santo Arnulfo. */
   fitAll(): void {
     this.flyTo(this.shotOf(people.filter((p) => !this.hidden(p)).map((p) => p.id), 90, 0.9), 1100);
   }
@@ -465,7 +477,7 @@ export class SceneEngine {
       return;
     }
     this.igniteStart = performance.now();
-    const c = this.target(ID.charlemagne);
+    const c = this.target(lourencoLine[0]!);
     const k = this.mobile ? 0.6 : 0.85;
     this.flyTo({ k, x: this.width / 2 - c.x * k, y: this.height / 2 - c.y * k }, 1600);
   }
@@ -492,7 +504,8 @@ export class SceneEngine {
     const w = this.width - i.left - i.right;
     const h = this.height - i.top - i.bottom;
     const spread = Math.max(Math.abs(gold.x - rose.x) / w, Math.abs(gold.y - rose.y) / h, 0.0001);
-    const closing = clamp((s.gold - 33) / 5, 0, 1);
+    // Move in over the last generations before Benedita.
+    const closing = clamp((s.gold - (lourencoLine.length - 6)) / 5, 0, 1);
     const k = Math.min(0.62 / spread, lerp(this.mobile ? 0.5 : 0.72, this.mobile ? 0.95 : 1.25, closing));
     const mid = mix(gold, rose, 0.5);
     const want = { k, x: i.left + w / 2 - mid.x * k, y: i.top + h / 2 - mid.y * k };

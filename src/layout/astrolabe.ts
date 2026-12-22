@@ -1,4 +1,5 @@
 import { hierarchy } from 'd3-hierarchy';
+import { depthsFromLourenco } from '../domain/generation';
 import { ID, people, person, related } from '../domain/graph';
 import { descentLine } from '../domain/pathfinder';
 import type { Point } from './chronos';
@@ -19,6 +20,8 @@ export const ringRadius = (d: number): number =>
     : d <= FAN_DEPTH
       ? CORE_RADIUS + FAN * (d - CORE_DEPTH)
       : FAN_RADIUS + ARM * (d - FAN_DEPTH);
+/** The furthest recorded generation. */
+export const LAST_RING = Math.max(...depthsFromLourenco.values());
 /** Inverse of `ringRadius`, for telemetry. */
 export const depthAtRadius = (r: number): number =>
   r <= CORE_RADIUS
@@ -41,7 +44,7 @@ type Placed = Map<string, Polar>;
 
 const parentsOf = (id: string): string[] => related(id, 'parent').map((p) => p.id);
 
-/** Degrees the trunk to Charlemagne turns per generation. */
+/** Degrees the trunk to Santo Arnulfo turns per generation. */
 const TRUNK_TWIST = 5;
 
 /**
@@ -133,11 +136,14 @@ function layoutArm(from: string, fromDepth: number, endBearing: number, out: Pla
   );
 }
 
-/** A second royal line joining the trunk at `child`, drawn parallel to it. */
-function layoutFeeder(child: string, childDepth: number, offset: number, out: Placed): void {
+/** A second royal line joining the trunk at `child`. It runs beside the trunk, `near` degrees away at first and `far` from its fifth person on. */
+function layoutFeeder(child: string, childDepth: number, near: number, far: number, out: Placed): void {
   const start = out.get(child)!.bearing;
   unplacedLine(child, out).forEach((id, i) =>
-    out.set(id, { r: ringRadius(childDepth + i + 1), bearing: start + TRUNK_TWIST * (i + 1) + offset }),
+    out.set(id, {
+      r: ringRadius(childDepth + i + 1),
+      bearing: start + TRUNK_TWIST * (i + 1) + near + (far - near) * Math.min(i / 4, 1),
+    }),
   );
 }
 
@@ -170,7 +176,8 @@ const FIXED: Record<string, [r: number, bearing: number]> = {
   p_werner_pollmann_georgi: [300, 174],
   p_klaus_pollmann_georgi: [376, 181],
   [ID.karin]: [300, 188],
-  ctx_johannes_pollmann_georgi: [470, 188],
+  p_johannes_konrad_georgi: [450, 178],
+  p_hilde_pollmann_georgi: [450, 194],
   // Nogueira de Sousa Lopes: nine brothers and sisters in two staggered rows
   [ID.manuelFrancisco]: [300, 202],
   p_manuel_artur_sousa_lopes: [376, 209],
@@ -203,18 +210,21 @@ function computeAstrolabe(): Map<string, Point> {
   layoutFan({ root: 'g_34459', depth: 1, maxDepth: 6, from: 22, to: 96 }, placed);
   layoutFan({ root: 'g_34460', depth: 1, maxDepth: 5, from: 96, to: 164 }, placed);
 
-  // The trunk: Fernanda's line out to Charlemagne.
-  const trunk = descentLine(ID.charlemagne, 'g_32378').reverse();
+  // The trunk: Fernanda's line out to Santo Arnulfo.
+  const trunk = descentLine(ID.arnulf, 'g_32378').reverse();
   const start = placed.get('g_32378')!.bearing;
   trunk.forEach((id, i) => placed.set(id, { r: ringRadius(6 + i), bearing: start + TRUNK_TWIST * i }));
   const depthOnTrunk = (id: string) => 6 + trunk.indexOf(id);
-  for (const [child, offset] of [
-    ['g_31810', -7], // Jaime II of Aragon, by the counts of Prades
-    [ID.albuquerque, 4], // Sancho IV of Castile
-    [ID.afonsoIII, -6], // William the Conqueror
-    [ID.afonsoHenriques, 6], // Ferdinand I of León
+  // Eleanor of Aquitaine first, between the two lines that pass her, so that England's runs through Henry II.
+  const england = depthOnTrunk(ID.afonsoIII) + 3;
+  placed.set(ID.leonorAquitania, { r: ringRadius(england), bearing: start + TRUNK_TWIST * (england - 6) - 9.5 });
+  for (const [child, near, far] of [
+    [ID.afonsoHenriques, 4, 4], // Ferdinand I of León
+    [ID.albuquerque, 4, 8], // Castile, round to D. Urraca beside her father Afonso VI
+    [ID.afonsoIII, -6, -6], // William the Conqueror and the dukes of Normandy, to Rollo
+    ['g_31810', -7, -13], // The counts of Prades, Aragon and Barcelona, to Wifredo
   ] as const)
-    layoutFeeder(child, depthOnTrunk(child), offset, placed);
+    layoutFeeder(child, depthOnTrunk(child), near, far, placed);
 
   // Maria Rita's five arms, anticlockwise to clockwise. Each ends where it rejoins an earlier one.
   const meeting = placed.get(ID.afonsoIII)!.bearing % 360;
@@ -222,7 +232,9 @@ function computeAstrolabe(): Map<string, Point> {
   layoutArm('g_40464', 6, meeting + 5, placed); // João → D. João Afonso de Albuquerque
   layoutArm('g_40469', 6, meeting + 10, placed); // João → Mafra e Ericeira → D. Afonso III
   layoutArm('g_35818', 6, meeting + 16, placed); // João → Sousa Chichorro → D. Afonso III
-  layoutArm('g_44882', 5, meeting + 14, placed); // Isabel → Mafra e Ericeira
+  // João's and Isabel's lines both reach José Lopes de Calheiros, who takes the ring of the shorter one.
+  layoutArm('g_44816', 6, meeting + 14, placed); // João and Isabel → Mafra e Ericeira
+  placed.set('g_44880', { r: ringRadius(6), bearing: placed.get('g_44882')!.bearing });
 
   const sister = placed.get('g_32376')!;
   placed.set('p_julio_liberal_minister', { r: sister.r, bearing: sister.bearing - 8 });

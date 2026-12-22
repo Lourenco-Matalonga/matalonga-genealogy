@@ -20,7 +20,7 @@ describe('url state', () => {
     expect(toUrl({ ...initialState, royal: true })).toBe('?royal=1');
   });
   it('opens a shared link to each person the update added', () => {
-    for (const id of [ID.guilhermeI, ID.jaimeII, ID.albuquerque, ID.karin])
+    for (const id of [ID.guilhermeI, ID.jaimeII, ID.albuquerque, ID.karin, ID.arnulf, ID.wifredo, ID.rollo])
       expect(parseUrl(`?p=${id}&verified=1`)).toEqual({ selected: id, verifiedOnly: true });
   });
   it('round-trips any shareable state', async () => {

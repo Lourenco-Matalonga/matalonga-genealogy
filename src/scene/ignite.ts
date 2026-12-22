@@ -13,7 +13,7 @@ import { placementYear } from '../layout/chronos';
 import { clamp, easeInOut, lerp } from './geometry';
 
 const FLY_MS = 1700;
-const TRUNK_MS = 6300;
+const TRUNK_MS = 8300;
 const SPLIT_MS = 500;
 const DUAL_MS = 6500;
 export const IMPACT_MS = FLY_MS + TRUNK_MS + SPLIT_MS + DUAL_MS;
@@ -28,7 +28,7 @@ export interface TitleCard {
 }
 
 export interface IgniteState {
-  /** Fractional position along Lourenço's line (Charlemagne = 0). */
+  /** Fractional position along Lourenço's line (Santo Arnulfo = 0). */
   gold: number;
   /** Fractional position along Maria Rita's line, or null before the split. */
   rose: number | null;
@@ -42,7 +42,10 @@ const at = (id: string): number => lourencoLine.indexOf(id);
 const born = (id: string): number => person(id).birthYear!;
 const closest = royalAudit.convergences[0]!;
 const CARDS: { index: number; card: TitleCard }[] = [
-  { index: 0, card: { year: 747, title: 'Carlos Magno', subtitle: 'Imperador em Aquisgrão' } },
+  { index: 0, card: { year: 580, title: 'Santo Arnulfo de Metz', subtitle: 'O antepassado mais recuado desta malha' } },
+  { index: at(ID.charlesMartel), card: { year: 690, title: 'Carlos Martel', subtitle: 'Vencedor de Poitiers em 732' } },
+  { index: at(ID.charlemagne), card: { year: 747, title: 'Carlos Magno', subtitle: 'Imperador em Aquisgrão' } },
+  { index: generationOnTrunk(ID.rollo), card: { year: 845, title: 'Wifredo e Rollo', subtitle: 'Barcelona e a Normandia juntam-se à malha' } },
   { index: at(ID.hughCapet), card: { year: 941, title: 'Hugo Capeto', subtitle: 'Eleito rei dos Francos em 987' } },
   { index: generationOnTrunk(ID.guilhermeI), card: { year: 1025, title: 'Guilherme I, o Conquistador', subtitle: 'A linha de Inglaterra junta-se à malha' } },
   { index: at(ID.afonsoHenriques), card: { year: 1109, title: 'D. Afonso Henriques', subtitle: 'Primeiro rei de Portugal' } },

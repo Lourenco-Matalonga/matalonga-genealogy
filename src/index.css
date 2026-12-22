@@ -1160,12 +1160,229 @@ kbd {
 .atlas__content {
   min-width: 0;
 }
-.atlas__page {
+.atlas__page,
+.atlas__stop {
   scroll-margin-top: 96px;
 }
 .atlas__page > section,
 .atlas__columns {
   margin-top: 44px;
+}
+
+/* Export and print */
+.export {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-bottom: 44px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+  outline-offset: 8px;
+}
+.export h2 {
+  flex: 1 1 200px;
+  font-size: 20px;
+}
+.export__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.export .button {
+  height: 44px;
+}
+.export .hint {
+  flex-basis: 100%;
+}
+
+/* Origins map */
+.origins {
+  margin-bottom: 72px;
+  padding-bottom: 56px;
+  border-bottom: 1px solid var(--line-strong);
+}
+.origins__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+}
+.origins__head h2 {
+  font-size: clamp(27px, 3.6vw, 40px);
+}
+.origins__views {
+  height: auto;
+}
+.origins__views button {
+  height: 44px;
+}
+.origins__lede {
+  margin: 14px 0 20px;
+  max-width: 64ch;
+  color: var(--muted);
+}
+.origins__sea {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: radial-gradient(circle at 45% 40%, #0a1726, #05080f 75%);
+}
+.origins__frame {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+}
+.origins__frame svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.origins__frame svg * {
+  vector-effect: non-scaling-stroke;
+}
+.origins__land {
+  fill: #121b29;
+  stroke: rgba(143, 199, 217, 0.42);
+  stroke-width: 1px;
+  stroke-linejoin: round;
+}
+.origins__border {
+  fill: none;
+  stroke: rgba(236, 232, 223, 0.38);
+  stroke-width: 1px;
+  stroke-dasharray: 3 4;
+}
+.origins__arc {
+  fill: none;
+  stroke-width: 1.4px;
+  stroke-linecap: round;
+  opacity: 0.5;
+  transition: opacity 200ms;
+}
+.origins__arc[data-off] {
+  opacity: 0.16;
+}
+.origins__arc[data-on] {
+  stroke-width: 2.4px;
+  opacity: 1;
+}
+.origins__leader line {
+  stroke: rgba(236, 232, 223, 0.55);
+  stroke-width: 1px;
+}
+.origins__leader circle {
+  fill: var(--ivory);
+}
+/* 44px of target around a smaller disc. */
+.origins__pin {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+.origins__pin i {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--r) * 2);
+  height: calc(var(--r) * 2);
+  border: 1.5px solid var(--house);
+  border-radius: 50%;
+  background: #070b13;
+  font-size: 10px;
+  font-style: normal;
+  letter-spacing: -0.04em;
+  color: var(--ivory);
+}
+.origins__pin:hover i {
+  background: #1b2535;
+}
+.origins__pin[aria-pressed='true'] i {
+  background: var(--house);
+  color: #04060b;
+  font-weight: 700;
+}
+.origins__pin span {
+  position: absolute;
+  font: 540 12px/1.2 var(--sans);
+  white-space: nowrap;
+  color: var(--ivory);
+  text-shadow: 0 0 4px #04060b, 0 0 4px #04060b, 0 0 2px #04060b;
+  pointer-events: none;
+}
+.origins__pin[data-label='right'] span {
+  left: calc(50% + var(--r) + 5px);
+}
+.origins__pin[data-label='left'] span {
+  right: calc(50% + var(--r) + 5px);
+}
+.origins__pin[data-label='above'] span {
+  bottom: calc(50% + var(--r) + 3px);
+}
+.origins__pin[data-label='below'] span {
+  top: calc(50% + var(--r) + 3px);
+}
+.origins__people {
+  margin-top: 20px;
+}
+.origins__people header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.origins__people header .num {
+  flex: 1;
+  color: var(--muted);
+}
+.origins__people h3 {
+  font-size: 20px;
+}
+.origins__people .icon-button {
+  width: 44px;
+  height: 44px;
+}
+.origins__people ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 0 24px;
+  max-height: 420px;
+  margin-top: 12px;
+  overflow-y: auto;
+}
+.origins__people li button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  min-height: 52px;
+  padding: 7px 4px 7px 0;
+  border-top: 1px solid var(--line);
+  text-align: left;
+  line-height: 1.3;
+}
+.origins__people li button:hover {
+  background: var(--raised);
+}
+.origins__people li small {
+  display: block;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.origins__people li .num {
+  font-size: 12px;
+  color: var(--muted);
+}
+.only-print {
+  display: none;
 }
 
 /* Lourenço vs. Maria Rita */
@@ -2182,8 +2399,28 @@ kbd {
     border: 1px solid var(--line);
     white-space: nowrap;
   }
-  .atlas__page {
+  .atlas__page,
+  .atlas__stop {
     scroll-margin-top: 130px;
+  }
+  .export {
+    margin-bottom: 30px;
+  }
+  .export h2 {
+    flex-basis: 100%;
+  }
+  .export__actions {
+    width: 100%;
+  }
+  .export .button {
+    flex: 1 1 210px;
+  }
+  .origins {
+    margin-bottom: 44px;
+    padding-bottom: 36px;
+  }
+  .origins__people ul {
+    max-height: 50vh;
   }
   .audit-card {
     margin-bottom: 44px;
@@ -2342,5 +2579,178 @@ kbd {
   * {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+/* ── Paper ─────────────────────────────────────────────
+   Printing from the Atlas gives a monograph: ink on white, every house, no controls. */
+@media print {
+  @page {
+    margin: 16mm 14mm;
+  }
+  :root {
+    color-scheme: light;
+    --void: #fff;
+    --ivory: #111;
+    --muted: #444;
+    --gold: #111;
+    --line: #ccc;
+    --line-strong: #888;
+  }
+  html,
+  body,
+  #root {
+    height: auto;
+    overflow: visible;
+    background: #fff;
+  }
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .app[data-view='atlas'] {
+    position: static;
+    overflow: visible;
+    font-size: 10pt;
+    line-height: 1.4;
+  }
+  [data-view='atlas'] > :not(.stage),
+  [data-view='atlas'] .scene-canvas,
+  .atlas__rail,
+  .atlas__page,
+  .export,
+  .origins__views,
+  .origins__lede,
+  .origins__people,
+  .audit-card > .button {
+    display: none !important;
+  }
+  .atlas {
+    position: static;
+    display: block;
+    padding: 0;
+    overflow: visible;
+    background: none;
+  }
+  .only-print {
+    display: block;
+  }
+  table.only-print {
+    display: table;
+  }
+  .print-cover {
+    margin-bottom: 8mm;
+    padding-bottom: 4mm;
+    border-bottom: 1.5pt solid #111;
+  }
+  .print-cover h1 {
+    font-size: 26pt;
+  }
+  .audit-card,
+  .origins {
+    margin: 0 0 8mm;
+    padding: 0;
+    border: 0;
+  }
+  .audit-card h1,
+  .origins__head h2,
+  .register h2 {
+    font-size: 17pt;
+    break-after: avoid;
+  }
+  .audit-card__verdict {
+    margin: 3mm 0;
+    font-size: 11pt;
+  }
+  .audit-card :is(th, td) {
+    padding-block: 1.5mm;
+  }
+  .audit-card td b {
+    font-size: 14pt;
+  }
+  .audit-card thead [data-side] {
+    color: #111 !important;
+  }
+  .audit-card__convergences li {
+    border-top-color: #111;
+  }
+  .audit-card__convergences {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .audit-card__monarchs button {
+    min-height: 0;
+  }
+  .origins {
+    break-before: page;
+  }
+  .origins__sea {
+    margin: 4mm 0;
+    border-color: #888;
+    background: #fff;
+  }
+  .origins__frame {
+    max-width: 130mm;
+  }
+  .origins__land {
+    fill: #f0f0f0;
+    stroke: #777;
+  }
+  .origins__border {
+    stroke: #777;
+  }
+  .origins__leader line {
+    stroke: #777;
+  }
+  .origins__arc {
+    stroke: #999;
+    opacity: 1;
+  }
+  .origins__pin i,
+  .origins__pin[aria-pressed='true'] i {
+    border-color: #111;
+    background: #fff;
+    color: #111;
+  }
+  .origins__pin span {
+    text-shadow: none;
+  }
+  :is(.register, .origins) table {
+    width: 100%;
+    font-size: 8.5pt;
+  }
+  .register table {
+    margin-top: 3mm;
+  }
+  :is(.register, .origins) thead {
+    display: table-header-group;
+  }
+  :is(.register, .origins) :is(th, td) {
+    padding: 1.2mm 3mm 1.2mm 0;
+    border-top: 0.5pt solid #ccc;
+    text-align: left;
+    vertical-align: top;
+    font-weight: 400;
+  }
+  .register tbody th {
+    width: 48%;
+    font-weight: 600;
+  }
+  .register th small {
+    display: block;
+    font-weight: 400;
+    color: #444;
+  }
+  .register td:nth-child(2) {
+    white-space: nowrap;
+  }
+  .register section {
+    break-before: page;
+  }
+  .register p {
+    margin-top: 2mm;
+  }
+  tr,
+  .audit-card__convergences li {
+    break-inside: avoid;
   }
 }

@@ -1,5 +1,6 @@
 import { X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { FIRST_YEAR } from '../layout/eraScale';
 import { useEngine } from '../scene/context';
 import type { TitleCard } from '../scene/ignite';
 import { actions, useStore } from '../state/store';
@@ -23,7 +24,7 @@ export function IgniteOverlay() {
   return (
     <div className="ignite" role="region" aria-label="Sequência da linhagem real">
       <div className="ignite__card" aria-live="polite">
-        <Odometer year={747} live />
+        <Odometer year={FIRST_YEAR} live />
         {card && (
           <div key={card.title} className="ignite__title">
             <h2>{card.title}</h2>

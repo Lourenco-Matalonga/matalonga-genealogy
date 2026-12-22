@@ -171,6 +171,9 @@ export function Dossier() {
             Os dados de origem assinalam aqui ascendência real, mas esta base de dados não contém uma cadeia que a demonstre. Por isso não se desenha coroa.
           </p>
         )}
+        {royal === 'progenitor' && (
+          <p className="hint">Antepassado de reis. A coroa só marca quem é ou descende de um soberano registado.</p>
+        )}
         {p.verification === 'heritage_context' && (
           <p className="notice">Apenas contexto. A ligação tracejada não prova filiação direta.</p>
         )}

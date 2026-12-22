@@ -3,6 +3,10 @@ import type { Sex } from './kinship';
 
 /** Portuguese names under which historical figures are commonly known. */
 const KNOWN_AS: Record<string, string> = {
+  [ID.arnulf]: 'Santo Arnulfo de Metz',
+  g_33155: 'Pepino II de Herstal',
+  [ID.charlesMartel]: 'Carlos Martel',
+  g_33162: 'Pepino III, o Breve',
   [ID.charlemagne]: 'Carlos Magno',
   [ID.hughCapet]: 'Hugo Capeto',
   g_33166: 'Pepino de Itália',
@@ -17,20 +21,52 @@ const KNOWN_AS: Record<string, string> = {
   g_40: 'Conde D. Henrique',
   g_42: 'D. Teresa de Leão',
   g_30: 'Afonso VI de Leão',
-  g_16: 'Fernando I de Leão',
+  [ID.fernandoI]: 'Fernando I de Leão',
+  [ID.rollo]: 'Rollo da Normandia',
+  g_496: 'Guilherme I Longa-Espada',
+  g_4: 'Ricardo I da Normandia',
+  g_6: 'Ricardo II da Normandia',
+  g_10: 'Roberto I da Normandia',
   [ID.guilhermeI]: 'Guilherme I, o Conquistador',
   g_60: 'Henrique I de Inglaterra',
   g_88: 'Matilde de Inglaterra',
   g_112: 'Henrique II de Inglaterra',
+  [ID.leonorAquitania]: 'Leonor da Aquitânia',
   g_144: 'Leonor Plantageneta',
   g_169: 'Urraca de Castela',
   [ID.jaimeII]: 'Jaime II de Aragão',
+  g_300: 'Pedro III de Aragão',
+  [ID.jaimeI]: 'Jaime I, o Conquistador',
+  g_161: 'Pedro II de Aragão',
+  g_135: 'Afonso II de Aragão',
+  g_66: 'Ramón Berenguer IV',
+  g_8411: 'Ramón Berenguer III',
+  g_8410: 'Ramón Berenguer II',
+  g_8408: 'Ramón Berenguer I',
+  g_8405: 'Berenguer Ramón I',
+  g_8386: 'Ramón Borrell',
+  g_8376: 'Borrell II de Barcelona',
+  g_8358: 'Suñer I de Barcelona',
+  [ID.wifredo]: 'Wifredo, o Cabeludo',
   [ID.sanchoIV]: 'Sancho IV de Castela',
+  [ID.afonsoX]: 'Afonso X, o Sábio',
+  g_194: 'Fernando III, o Santo',
+  g_159: 'Afonso IX de Leão',
+  g_117: 'Fernando II de Leão',
+  g_89: 'Afonso VII, o Imperador',
+  [ID.urraca]: 'D. Urraca de Leão e Castela',
 };
 export const knownAs = (id: string): string | undefined => KNOWN_AS[id];
 
 /** Foreign spellings that search accepts. Never shown. */
 const SEARCH_ALIASES: Record<string, string> = {
+  [ID.arnulf]: 'Saint Arnulf Arnoul',
+  [ID.charlesMartel]: 'Charles Martel',
+  [ID.wifredo]: 'Guifré el Pilós Wilfred the Hairy',
+  [ID.rollo]: 'Rollon Hrolfr',
+  [ID.jaimeI]: 'James I of Aragon Jaume I',
+  [ID.afonsoX]: 'Alfonso el Sabio',
+  [ID.leonorAquitania]: 'Eleanor of Aquitaine Aliénor',
   [ID.charlemagne]: 'Charlemagne Karl der Grosse',
   [ID.hughCapet]: 'Hugh Capet Hugues Capet',
   [ID.guilhermeI]: 'William the Conqueror Guillaume le Conquérant',
@@ -58,7 +94,7 @@ export function shortName(id: string): string {
 }
 
 /** Set by hand where the first words alone would mislead. */
-const GIVEN: Record<string, string> = { g_32341: 'Cor. Álvaro', ctx_johannes_pollmann_georgi: 'Johannes e Hilde' };
+const GIVEN: Record<string, string> = { g_32341: 'Cor. Álvaro', [ID.leonorAquitania]: 'Leonor da Aquitânia', g_496: 'Longa-Espada' };
 /** First names that open a compound ("José Maria"), and the second names recorded after them. */
 const COMPOUND_FIRST = new Set(['Ana', 'António', 'João', 'José', 'Luís', 'Manuel', 'Mara', 'Maria']);
 const COMPOUND_SECOND = new Set(
@@ -98,11 +134,11 @@ export function lifespan(id: string): string {
   return deathYear === null ? `* ${birthYear}` : `${birthYear} – ${deathYear}`;
 }
 
-const MALE = /^(?:nascido|filho|irmão|pai|avô|bisavô|tio|rei|conde)(?!\p{L})/iu;
+const MALE = /^(?:nascido|filho|irmão|pai|avô|bisavô|tio|rei|conde|bispo|mordomo)(?!\p{L})/iu;
 const FEMALE = /^(?:nascida|filha|irmã|mãe|avó|bisavó|tia|rainha|condessa|infanta|princesa)(?!\p{L})/iu;
 /** "Irmão ou irmã de…", "Tio-avô / Tia-avó": the record itself leaves it open. */
 const UNDECIDED = / ou irmã|\/\s*(?:irmã|tia)/iu;
-const MALE_TITLE = /^(?:rei|imperador|conde|comte|duque|marquês|senhor|mestre|alcaide-mor)(?!\p{L})/iu;
+const MALE_TITLE = /^(?:rei|imperador|conde|comte|visconde|duque|marquês|bispo|senhor|mestre|alcaide-mor)(?!\p{L})/iu;
 const FEMALE_TITLE = /^(?:rainha|condessa|infanta|princesa|senhora)(?!\p{L})/iu;
 
 /**

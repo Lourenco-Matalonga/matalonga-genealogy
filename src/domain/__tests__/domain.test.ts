@@ -34,11 +34,17 @@ import { fold, searchPeople } from '../search';
 const anyPerson = fc.constantFrom(...people.map((p) => p.id));
 
 describe('dataset', () => {
-  it('validates all 221 people and 303 links', () => {
+  it('validates all 254 people and 343 links', () => {
     const d = datasetSchema.parse(raw);
-    expect(d.people).toHaveLength(221);
-    expect(d.links).toHaveLength(303);
-    expect(d.meta).toMatchObject({ totalPeople: 221, totalLinks: 303, earliestYear: 747, latestYear: 2025 });
+    expect(d.people).toHaveLength(254);
+    expect(d.links).toHaveLength(343);
+    expect(d.meta).toMatchObject({
+      totalPeople: 254,
+      totalLinks: 343,
+      earliestYear: 580,
+      latestYear: 2025,
+      timeSpanYears: 1445,
+    });
   });
   it('states generation counts in its metadata that match the graph', () => {
     const { meta } = datasetSchema.parse(raw);
@@ -118,9 +124,9 @@ describe('dataset', () => {
           }
       return seen.size;
     };
-    expect(reach(false)).toBe(221);
-    expect(reach(true)).toBe(219);
-    expect(verifiedPeopleCount).toBe(219);
+    expect(reach(false)).toBe(254);
+    expect(reach(true)).toBe(253);
+    expect(verifiedPeopleCount).toBe(253);
   });
 });
 
@@ -151,15 +157,15 @@ describe('provenance', () => {
     for (const p of people.filter((x) => x.id.startsWith('g_')))
       expect(p.sources.some((s) => s.url.includes(`/nome/${p.id.slice(2)}/`)), p.id).toBe(true);
   });
-  it('confines heritage context to two people and two links, never parentage', () => {
-    expect(people.filter((p) => !isVerified(p.verification))).toHaveLength(2);
+  it('confines heritage context to one person and one link, never parentage', () => {
+    expect(people.filter((p) => !isVerified(p.verification))).toHaveLength(1);
     const context = links.filter((l) => !isVerified(l.verification));
-    expect(context).toHaveLength(2);
+    expect(context).toHaveLength(1);
     for (const l of context) expect(l.type).toBe('heritage_branch');
   });
   it('lists only real parent links in the live parentage audit', () => {
     const parentLinks = new Set(links.filter((l) => l.type === 'parent_child').map((l) => l.id));
-    expect(recheckedLinks.size).toBe(160);
+    expect(recheckedLinks.size).toBe(194);
     for (const id of recheckedLinks) expect(parentLinks.has(id), id).toBe(true);
   });
 });
@@ -185,6 +191,23 @@ describe('pathfinder', () => {
       expect(k.audit).toMatchObject({ verified: up, total: up, gaps: 0 });
     }
     expect(depthsFromMariaRita.has(ID.jaimeII)).toBe(false);
+  });
+  it('reaches the founders of the four royal houses by verified links only', () => {
+    for (const [id, up] of [
+      [ID.arnulf, 42],
+      [ID.charlesMartel, 39],
+      [ID.wifredo, 34],
+      [ID.rollo, 33],
+      [ID.leonorAquitania, 25],
+      [ID.afonsoX, 23],
+      [ID.jaimeI, 23],
+    ] as const) {
+      const k = findKinship(ID.lourenco, id, true)!;
+      expect(k, id).toMatchObject({ kind: 'blood', up, down: 0 });
+      expect(k.audit, id).toMatchObject({ verified: up, total: up, gaps: 0 });
+    }
+    expect(gens(ID.lourenco, ID.arnulf)).toMatchObject({ term: '41.º avô (42 gerações)', yearSpan: [580, 1993] });
+    expect(gens(ID.afonsoX, 'g_30').up).toBe(6);
   });
   it('audits the Charlemagne chain hop by hop', () => {
     const k = gens(ID.lourenco, ID.charlemagne);
@@ -303,12 +326,15 @@ describe('kinship terms', () => {
 });
 
 describe('path presets', () => {
-  it('opens the six requested paths with notes taken from the graph', () => {
+  it('opens the requested paths with notes taken from the graph', () => {
     expect(PRESETS.map((p) => [p.a, p.b, p.note])).toEqual([
       [ID.lourenco, ID.charlemagne, '37 gerações'],
+      [ID.lourenco, ID.arnulf, '42 gerações'],
       [ID.lourenco, ID.mariaRita, 'prima em 18.º grau (2.ª remoção) · por D. João Afonso de Albuquerque'],
       [ID.lourenco, ID.guilhermeI, '28 gerações · Rei de Inglaterra'],
       [ID.lourenco, ID.jaimeII, '21 gerações · Coroa de Aragão'],
+      [ID.lourenco, ID.wifredo, '34 gerações · Condes de Barcelona'],
+      [ID.lourenco, ID.rollo, '33 gerações · 1.º duque da Normandia'],
       [ID.lourenco, ID.marceloCaetano, 'tio-bisavô'],
       [ID.benedita, ID.afonsoHenriques, '26 gerações'],
     ]);
@@ -317,7 +343,9 @@ describe('path presets', () => {
 
 describe('royal highway', () => {
   it('runs both main lines to Benedita by consecutive parent links', () => {
-    expect(lourencoLine).toHaveLength(39);
+    expect(lourencoLine).toHaveLength(44);
+    expect(lourencoLine[0]).toBe(ID.arnulf);
+    expect(lourencoLine).toEqual(expect.arrayContaining([ID.charlesMartel, ID.charlemagne, ID.hughCapet]));
     expect(mariaRitaLine).toHaveLength(24);
     for (const chain of [lourencoLine, mariaRitaLine, ...lourencoFeeders, ...mariaRitaArms])
       chain.slice(1).forEach((id, i) => {
@@ -327,14 +355,19 @@ describe('royal highway', () => {
     for (const chain of [lourencoLine, mariaRitaLine, ...mariaRitaArms]) expect(chain[chain.length - 1]).toBe(ID.benedita);
     for (const chain of lourencoFeeders) expect(lourencoLine).toContain(chain[chain.length - 1]);
   });
-  it('is exactly Benedita’s recorded royal ancestry, and the lines cover it', () => {
-    expect(highwayNodes.size).toBe(150);
-    for (const id of highwayNodes) expect(royalStatus(id), id).toBe('recorded');
-    for (const id of [ID.guilhermeI, ID.jaimeII, ID.albuquerque, ID.dinis]) expect(highwayNodes.has(id), id).toBe(true);
+  it('is exactly Benedita’s recorded royal ancestry and the ancestors of its sovereigns, and the lines cover it', () => {
+    expect(highwayNodes.size).toBe(183);
+    for (const id of highwayNodes) expect(['recorded', 'progenitor'], id).toContain(royalStatus(id));
+    const covered = new Set([lourencoLine, mariaRitaLine, ...lourencoFeeders, ...mariaRitaArms].flat());
+    expect([...highwayNodes].filter((id) => !covered.has(id))).toEqual([]);
+    for (const id of [ID.arnulf, ID.wifredo, ID.rollo, ID.afonsoX, ID.leonorAquitania, ID.guilhermeI, ID.jaimeII, ID.albuquerque, ID.dinis]) expect(highwayNodes.has(id), id).toBe(true);
   });
   it('gives no crown without a recorded chain', () => {
-    expect(people.filter((p) => royalStatus(p.id) === 'claimed')).toHaveLength(12);
-    expect(people.filter((p) => royalStatus(p.id) === 'recorded')).toHaveLength(159);
+    expect(people.filter((p) => royalStatus(p.id) === 'claimed')).toHaveLength(10);
+    expect(people.filter((p) => royalStatus(p.id) === 'recorded')).toHaveLength(174);
+    // Santo Arnulfo to Carlos Martel, nine counts of Barcelona and five dukes of Normandy: above kings, below none.
+    expect(people.filter((p) => royalStatus(p.id) === 'progenitor')).toHaveLength(18);
+    for (const id of ['g_44815', 'g_44812', 'g_34458']) expect(royalStatus(id), person(id).name).toBe('recorded');
     for (const id of ['g_32340', 'g_35281']) {
       expect(person(id).isRoyal, person(id).name).toBe(false);
       expect(royalStatus(id), person(id).name).toBe('none');
@@ -346,7 +379,7 @@ describe('royal audit', () => {
   it('compares breadth, density and proximity', () => {
     const { lourenco, mariaRita } = royalAudit;
     expect(lourenco).toMatchObject({ royalGrandparents: 1, linesFromAfonsoIII: 1, through: 'só pelo pai' });
-    expect(mariaRita).toMatchObject({ royalGrandparents: 3, linesFromAfonsoIII: 4, through: 'por ambos os pais' });
+    expect(mariaRita).toMatchObject({ royalGrandparents: 3, linesFromAfonsoIII: 5, through: 'por ambos os pais' });
     expect(lourenco.grandparents.filter((g) => g.royal).map((g) => g.person.id)).toEqual([ID.fernanda]);
     expect([lourenco.grandparents.length, mariaRita.grandparents.length]).toEqual([4, 4]);
     expect(lourenco.nearest).toEqual({ generations: 21, monarchs: [ID.dinis, ID.jaimeII] });
@@ -371,9 +404,9 @@ describe('ancestral share', () => {
     expect(ancestralShares(ID.afonsoIII).map((s) => s.generations)).toEqual([22, 22]);
     expect(ancestralShares(ID.marceloCaetano)).toEqual([]);
   });
-  it('agrees with the stored generation, except where three ancestors are stored by a longer line', () => {
+  it('agrees with the stored generation, except where Castile’s line is stored by a longer one', () => {
     const differ = [...depthsFromLourenco].filter(([id, g]) => Math.abs(person(id).generation) !== g);
-    expect(differ.map(([id]) => id).sort()).toEqual(['g_396', 'g_507', 'g_544']);
+    expect(differ.map(([id]) => id).sort()).toEqual(['g_117', 'g_159', 'g_194', 'g_259', 'g_396', 'g_507', 'g_544', 'g_56', 'g_89']);
     for (const [id, g] of depthsFromLourenco) expect(generationsBack(id)).toBe(g);
     expect(ancestorDepths(ID.benedita).get(ID.lourenco)).toBe(1);
   });
@@ -386,6 +419,12 @@ describe('search', () => {
     ['guilherme conquistador', ID.guilhermeI],
     ['william the conqueror', ID.guilhermeI],
     ['jaime ii', ID.jaimeII],
+    ['santo arnulfo', ID.arnulf],
+    ['wifredo', ID.wifredo],
+    ['guifre el pilos', ID.wifredo],
+    ['rollo', ID.rollo],
+    ['afonso x', ID.afonsoX],
+    ['leonor da aquitania', ID.leonorAquitania],
     ['lourenco matalonga', ID.lourenco],
     ['alvaro sanches', 'p_alvaro_sanches_matalonga'],
     ['alvaro duarte sanches', 'g_32341'],

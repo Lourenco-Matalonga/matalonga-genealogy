@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, Crown } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Crown, Download, Map as MapIcon } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { count, longDate } from '../domain/format';
 import { generationsBack } from '../domain/generation';
@@ -9,6 +9,8 @@ import { lifespan, baseName } from '../domain/names';
 import { hasDirectRecord, isVerified, sourceLedger, tierCounts } from '../domain/provenance';
 import { fold } from '../domain/search';
 import { actions, useStore } from '../state/store';
+import { ExportBar, PrintCover, PrintRegister } from './Export';
+import { OriginsMap } from './OriginsMap';
 import { RoyalAudit } from './RoyalAudit';
 import { HouseMark, TierMeter, TierPill } from './ui';
 
@@ -54,17 +56,19 @@ export function Atlas() {
   const scroller = useRef<HTMLDivElement>(null);
   const page = useRef<HTMLElement>(null);
   const toHouse = useRef(false);
-  const [atAudit, setAtAudit] = useState(true);
+  const audit = useRef<HTMLDivElement>(null);
+  const map = useRef<HTMLDivElement>(null);
+  const [at, setAt] = useState<'audit' | 'map' | 'house'>('audit');
   const markSection = () => {
-    const top = page.current?.getBoundingClientRect().top;
-    if (top !== undefined) setAtAudit(top > window.innerHeight / 2);
+    const passed = (e: HTMLElement | null) => e !== null && e.getBoundingClientRect().top <= window.innerHeight / 2;
+    setAt(passed(page.current) ? 'house' : passed(map.current) ? 'map' : 'audit');
   };
   const house = HOUSES[id];
   useEffect(() => {
     setQuery('');
   }, [id]);
   useEffect(() => {
-    setAtAudit(true);
+    setAt('audit');
   }, [view]);
   // Choosing a house brings its page up; the comparison stays above it.
   const showPage = () => page.current?.scrollIntoView({ block: 'start' });
@@ -97,19 +101,37 @@ export function Atlas() {
   return (
     <div className="atlas" ref={scroller} tabIndex={-1} onScroll={markSection}>
       <nav className="atlas__rail" aria-label="Secções do Atlas">
-        <button type="button" aria-current={atAudit || undefined} onClick={() => scroller.current?.scrollTo({ top: 0 })}>
+        <button type="button" aria-current={at === 'audit' || undefined} onClick={() => audit.current?.scrollIntoView({ block: 'start' })}>
           <Crown size={18} strokeWidth={1.6} color="#FFDF8C" aria-hidden="true" />
           Auditoria real
         </button>
+        <button type="button" aria-current={at === 'map' || undefined} onClick={() => map.current?.scrollIntoView({ block: 'start' })}>
+          <MapIcon size={18} strokeWidth={1.6} aria-hidden="true" />
+          Mapa das Origens
+        </button>
         {HOUSE_LIST.map((h) => (
-          <button key={h.id} type="button" aria-current={(!atAudit && h.id === id) || undefined} onClick={() => choose(h.id)}>
+          <button key={h.id} type="button" aria-current={(at === 'house' && h.id === id) || undefined} onClick={() => choose(h.id)}>
             <HouseMark house={h.id} />
             {h.name}
           </button>
         ))}
+        <button
+          type="button"
+          onClick={() => {
+            scroller.current?.scrollTo({ top: 0 });
+            document.getElementById('exportar')?.focus({ preventScroll: true });
+          }}
+        >
+          <Download size={18} strokeWidth={1.6} aria-hidden="true" />
+          Exportar e imprimir
+        </button>
       </nav>
       <div className="atlas__content">
-      <RoyalAudit />
+      <PrintCover />
+      <ExportBar />
+      <div className="atlas__stop" ref={audit}><RoyalAudit /></div>
+      <div className="atlas__stop" ref={map}><OriginsMap /></div>
+      <PrintRegister />
       <article className="atlas__page" ref={page} key={id} style={{ '--house': house.color } as React.CSSProperties}>
         <header className="atlas__hero">
           <HouseMark house={id} size={58} />

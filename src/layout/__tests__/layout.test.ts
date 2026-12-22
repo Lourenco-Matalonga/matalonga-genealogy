@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { ERAS } from '../../domain/eras';
 import { ID, links, people } from '../../domain/graph';
 import { depthsFromLourenco, depthsFromMariaRita } from '../../domain/generation';
-import { astrolabe, depthAtRadius, ringRadius } from '../astrolabe';
+import { astrolabe, depthAtRadius, LAST_RING, ringRadius } from '../astrolabe';
 import { chronos, placementYear, type Point } from '../chronos';
 import { FIRST_YEAR, LAST_YEAR, TIMELINE_WIDTH, xToYear, yearToX } from '../eraScale';
 
@@ -21,13 +21,13 @@ function closest(positions: ReadonlyMap<string, Point>) {
 }
 
 describe('eraScale', () => {
-  const year = fc.double({ min: 700, max: 2100, noNaN: true });
+  const year = fc.double({ min: 500, max: 2100, noNaN: true });
 
-  it('is contiguous across nine eras from 747 to 2025', () => {
-    expect(ERAS).toHaveLength(9);
+  it('is contiguous across ten eras from 580 to 2025', () => {
+    expect(ERAS).toHaveLength(10);
     ERAS.slice(1).forEach((e, i) => expect(e.from).toBe(ERAS[i]!.to));
-    expect([FIRST_YEAR, LAST_YEAR]).toEqual([747, 2025]);
-    expect(yearToX(747)).toBe(0);
+    expect([FIRST_YEAR, LAST_YEAR]).toEqual([580, 2025]);
+    expect(yearToX(580)).toBe(0);
     expect(yearToX(2025)).toBeCloseTo(TIMELINE_WIDTH, 6);
   });
   it('is strictly monotonic', async () => {
@@ -57,7 +57,7 @@ describe('eraScale', () => {
 
 describe('astrolabe layout', () => {
   it('places everyone, with the family core where the design fixes it', () => {
-    expect(astrolabe.size).toBe(221);
+    expect(astrolabe.size).toBe(254);
     expect(astrolabe.size).toBe(people.length);
     const near = (id: string, x: number, y: number) => {
       expect(astrolabe.get(id)!.x).toBeCloseTo(x, 6);
@@ -76,6 +76,14 @@ describe('astrolabe layout', () => {
       const p = astrolabe.get(id)!;
       expect(Math.hypot(p.x, p.y)).toBeCloseTo(ringRadius(d), 6);
     }
+  });
+  it('draws the trunk out to Santo Arnulfo on the last ring, clear of the lines beside it', () => {
+    expect(LAST_RING).toBe(42);
+    const { x, y } = astrolabe.get(ID.arnulf)!;
+    expect(Math.hypot(x, y)).toBeCloseTo(ringRadius(42), 6);
+    const outer = new Map([...astrolabe].filter(([, p]) => Math.hypot(p.x, p.y) > ringRadius(22)));
+    const c = closest(outer);
+    expect(c.d, c.pair).toBeGreaterThanOrEqual(90);
   });
   it('keeps nodes apart', () => {
     const c = closest(astrolabe);
@@ -98,7 +106,7 @@ describe('astrolabe layout', () => {
   });
   it('inverts ring radius to generation depth', () => {
     expect([1, 3, 5, 6].map(ringRadius)).toEqual([190, 570, 870, 965]);
-    for (let d = 0; d <= 40; d += 0.5) expect(depthAtRadius(ringRadius(d))).toBeCloseTo(d, 9);
+    for (let d = 0; d <= 45; d += 0.5) expect(depthAtRadius(ringRadius(d))).toBeCloseTo(d, 9);
   });
 });
 

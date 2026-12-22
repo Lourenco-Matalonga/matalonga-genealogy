@@ -42,10 +42,10 @@ describe('quick steps', () => {
       for (const n of neighbors(p.id)) if (n.relation !== 'heritage') expect(ids, p.name).toContain(n.id);
     }
   });
-  it('walk from Benedita to Charlemagne by parents alone', () => {
+  it('walk from Benedita to Santo Arnulfo by parents alone', () => {
     const seen = new Set([ID.benedita as string]);
     for (const id of seen) for (const s of quickSteps(id, true)) if (s.mark === '↑') seen.add(s.id);
-    expect(seen).toContain(ID.charlemagne);
+    for (const id of [ID.charlemagne, ID.arnulf, ID.wifredo, ID.rollo]) expect(seen).toContain(id);
   });
   it('leave out heritage context when only verified people are shown', () => {
     const shown = new Set(people.flatMap((p) => quickSteps(p.id, true).map((s) => s.id)));
@@ -64,6 +64,9 @@ describe('given names', () => {
     [ID.guilhermeI, 'Guilherme I'],
     [ID.jaimeII, 'Jaime II'],
     [ID.charlemagne, 'Carlos Magno'],
+    [ID.arnulf, 'Santo Arnulfo'],
+    [ID.wifredo, 'Wifredo'],
+    [ID.leonorAquitania, 'Leonor da Aquitânia'],
     ['ctx_terrassa_matalonga', 'Casa Matalonga'],
   ])('%s is %s', (id, name) => expect(givenName(id)).toBe(name));
   it('stay short, and never end on a particle', () => {

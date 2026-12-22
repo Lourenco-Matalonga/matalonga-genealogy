@@ -1,11 +1,11 @@
 {
   "meta": {
     "subject": "Lourenço Sousa Lopes Matalonga",
-    "timeSpanYears": 1278,
-    "earliestYear": 747,
+    "timeSpanYears": 1445,
+    "earliestYear": 580,
     "latestYear": 2025,
-    "totalPeople": 221,
-    "totalLinks": 303,
+    "totalPeople": 254,
+    "totalLinks": 343,
     "convergenceAncestorId": "g_221",
     "closestConvergenceId": "g_689",
     "anchorId": "g_4140463",
@@ -25,7 +25,9 @@
     "lourencoToCharlemagneGens": 37,
     "lourencoRoyalGrandparents": 1,
     "mariaRitaRoyalGrandparents": 3,
-    "cousinRelationship": "Primos em 18.º grau (2.ª remoção) por D. João Afonso de Albuquerque (* 1310) e em 21.º grau por D. Afonso III (* 1210)"
+    "cousinRelationship": "Primos em 18.º grau (2.ª remoção) por D. João Afonso de Albuquerque (* 1310) e em 21.º grau por D. Afonso III (* 1210)",
+    "spanYears": 1445,
+    "lastUpdated": "2026-12-22"
   },
   "people": [
     {
@@ -217,6 +219,10 @@
         {
           "label": "Diário do Governo — Atos societários",
           "url": "https://diariodarepublica.pt/"
+        },
+        {
+          "label": "Diário do Governo n.º 109/1959 (FIAR — Fiandeira de Avelar, S.A.R.L.)",
+          "url": "https://diariodarepublica.pt/"
         }
       ],
       "tags": [
@@ -269,6 +275,10 @@
       "sources": [
         {
           "label": "Diário do Governo — Arquivo DRE",
+          "url": "https://diariodarepublica.pt/"
+        },
+        {
+          "label": "Diário do Governo n.º 109/1959 (FIAR — Fiandeira de Avelar, S.A.R.L.)",
           "url": "https://diariodarepublica.pt/"
         }
       ],
@@ -424,7 +434,7 @@
       "id": "g_32340",
       "name": "Arminda das Neves Alves Caetano",
       "birthYear": 1891,
-      "deathYear": null,
+      "deathYear": 1977,
       "house": "silva_sanches",
       "generation": -3,
       "role": "Bisavó paterna · Irmã mais velha de Marcelo Caetano",
@@ -501,7 +511,7 @@
       "id": "g_32343",
       "name": "José Maria Alves Caetano",
       "birthYear": 1863,
-      "deathYear": null,
+      "deathYear": 1946,
       "house": "silva_sanches",
       "generation": -4,
       "role": "Ancestral verificado (G4) · Silva Sanches / Alves Caetano",
@@ -525,7 +535,7 @@
       "id": "g_32344",
       "name": "Josefa Maria das Neves",
       "birthYear": 1859,
-      "deathYear": null,
+      "deathYear": 1917,
       "house": "silva_sanches",
       "generation": -4,
       "role": "Ancestral verificado (G4) · Silva Sanches / Alves Caetano",
@@ -1312,7 +1322,7 @@
       "id": "g_689",
       "name": "D. João Afonso de Albuquerque, o do Ataúde, 6º senhor de Albuquerque",
       "birthYear": 1310,
-      "deathYear": null,
+      "deathYear": 1354,
       "house": "silva_sanches",
       "generation": -19,
       "role": "6.º Senhor de Albuquerque ('o do Ataúde', * 1310) · Convergência mais próxima",
@@ -1337,7 +1347,7 @@
       "id": "g_482",
       "name": "D. Afonso Sanches",
       "birthYear": 1289,
-      "deathYear": null,
+      "deathYear": 1329,
       "house": "silva_sanches",
       "generation": -20,
       "role": "Senhor de Albuquerque · Trovador e filho primogénito de D. Dinis",
@@ -1361,7 +1371,7 @@
       "id": "g_409",
       "name": "D. Dinis, rei de Portugal",
       "birthYear": 1261,
-      "deathYear": null,
+      "deathYear": 1325,
       "house": "silva_sanches",
       "generation": -21,
       "role": "6.º Rei de Portugal ('o Lavrador', r. 1279–1325)",
@@ -1386,7 +1396,7 @@
       "id": "g_221",
       "name": "D. Afonso III, rei de Portugal",
       "birthYear": 1210,
-      "deathYear": null,
+      "deathYear": 1279,
       "house": "silva_sanches",
       "generation": -22,
       "role": "5.º Rei de Portugal ('o Bolonhês', r. 1248–1279) · Convergência Real",
@@ -1412,7 +1422,7 @@
       "id": "g_168",
       "name": "D. Afonso II, rei de Portugal",
       "birthYear": 1185,
-      "deathYear": null,
+      "deathYear": 1223,
       "house": "silva_sanches",
       "generation": -23,
       "role": "3.º Rei de Portugal ('o Gordo', r. 1211–1223)",
@@ -1437,7 +1447,7 @@
       "id": "g_136",
       "name": "D. Sancho I, rei de Portugal",
       "birthYear": 1154,
-      "deathYear": null,
+      "deathYear": 1211,
       "house": "silva_sanches",
       "generation": -24,
       "role": "2.º Rei de Portugal ('o Povoador', r. 1185–1211)",
@@ -1462,7 +1472,7 @@
       "id": "g_1",
       "name": "D. Afonso Henriques, rei de Portugal",
       "birthYear": 1109,
-      "deathYear": null,
+      "deathYear": 1185,
       "house": "silva_sanches",
       "generation": -25,
       "role": "1.º Rei e Fundador de Portugal ('o Conquistador', r. 1139–1185)",
@@ -1487,7 +1497,7 @@
       "id": "g_40",
       "name": "Henrique de Borgonha, conde de Portugal",
       "birthYear": 1069,
-      "deathYear": null,
+      "deathYear": 1112,
       "house": "silva_sanches",
       "generation": -26,
       "role": "Conde de Portugal (1069–1112)",
@@ -1511,7 +1521,7 @@
       "id": "g_29",
       "name": "Henri, duque da Borgonha",
       "birthYear": 1035,
-      "deathYear": null,
+      "deathYear": 1070,
       "house": "silva_sanches",
       "generation": -27,
       "role": "Ancestral verificado (G27) · Silva Sanches / Alves Caetano",
@@ -1535,7 +1545,7 @@
       "id": "g_17",
       "name": "Roberto I o Velho, duque de Borgonha",
       "birthYear": 1011,
-      "deathYear": null,
+      "deathYear": 1076,
       "house": "silva_sanches",
       "generation": -28,
       "role": "Ancestral verificado (G28) · Silva Sanches / Alves Caetano",
@@ -1559,7 +1569,7 @@
       "id": "g_7",
       "name": "Roberto II o Piedoso, rei dos Francos",
       "birthYear": 972,
-      "deathYear": null,
+      "deathYear": 1031,
       "house": "silva_sanches",
       "generation": -29,
       "role": "Ancestral verificado (G29) · Silva Sanches / Alves Caetano",
@@ -1583,7 +1593,7 @@
       "id": "g_5",
       "name": "Hugo I Capeto, rei de França",
       "birthYear": 941,
-      "deathYear": null,
+      "deathYear": 996,
       "house": "silva_sanches",
       "generation": -30,
       "role": "Rei de França (r. 987–996) · Fundador da Dinastia Capetiana",
@@ -1608,7 +1618,7 @@
       "id": "g_7678",
       "name": "Hugues le Grand, marquês de Neustrie, duque de França",
       "birthYear": 895,
-      "deathYear": null,
+      "deathYear": 956,
       "house": "silva_sanches",
       "generation": -31,
       "role": "Ancestral verificado (G31) · Silva Sanches / Alves Caetano",
@@ -1632,7 +1642,7 @@
       "id": "g_11621",
       "name": "Beatrice de Vermandois",
       "birthYear": 880,
-      "deathYear": null,
+      "deathYear": 931,
       "house": "silva_sanches",
       "generation": -32,
       "role": "Ancestral verificado (G32) · Silva Sanches / Alves Caetano",
@@ -1656,7 +1666,7 @@
       "id": "g_42244",
       "name": "Herbert I, conde de Vermandois",
       "birthYear": 840,
-      "deathYear": null,
+      "deathYear": 907,
       "house": "silva_sanches",
       "generation": -33,
       "role": "Ancestral verificado (G33) · Silva Sanches / Alves Caetano",
@@ -1680,7 +1690,7 @@
       "id": "g_42243",
       "name": "Pépin II, comte de Vermandois",
       "birthYear": 818,
-      "deathYear": null,
+      "deathYear": 850,
       "house": "silva_sanches",
       "generation": -34,
       "role": "Ancestral verificado (G34) · Silva Sanches / Alves Caetano",
@@ -1704,7 +1714,7 @@
       "id": "g_42241",
       "name": "Bernardo, rei de Itália",
       "birthYear": 795,
-      "deathYear": null,
+      "deathYear": 818,
       "house": "silva_sanches",
       "generation": -35,
       "role": "Ancestral verificado (G35) · Silva Sanches / Alves Caetano",
@@ -1728,7 +1738,7 @@
       "id": "g_33166",
       "name": "Pepino I, rei de Itália",
       "birthYear": 773,
-      "deathYear": null,
+      "deathYear": 810,
       "house": "silva_sanches",
       "generation": -36,
       "role": "Ancestral verificado (G36) · Silva Sanches / Alves Caetano",
@@ -1752,7 +1762,7 @@
       "id": "g_33165",
       "name": "Carlos Magno, Imperador Romano-Germânico",
       "birthYear": 747,
-      "deathYear": null,
+      "deathYear": 814,
       "house": "silva_sanches",
       "generation": -37,
       "role": "Carlos Magno · Rei dos Francos e 1.º Imperador Romano-Germânico (747–814)",
@@ -1777,7 +1787,7 @@
       "id": "g_42",
       "name": "Teresa de Leão, condessa de Portugal",
       "birthYear": 1080,
-      "deathYear": null,
+      "deathYear": 1130,
       "house": "silva_sanches",
       "generation": -26,
       "role": "Condessa e Rainha-Regente de Portugal (1080–1130)",
@@ -1801,7 +1811,7 @@
       "id": "g_30",
       "name": "Afonso VI, rei de Leão e Castela",
       "birthYear": 1039,
-      "deathYear": null,
+      "deathYear": 1109,
       "house": "silva_sanches",
       "generation": -27,
       "role": "Ancestral verificado (G27) · Silva Sanches / Alves Caetano",
@@ -1825,7 +1835,7 @@
       "id": "g_16",
       "name": "Fernando I o Magno, rei de Leão e Castela",
       "birthYear": 1016,
-      "deathYear": null,
+      "deathYear": 1065,
       "house": "silva_sanches",
       "generation": -28,
       "role": "Rei de Leão e Castela ('o Magno', 1016–1065)",
@@ -1849,12 +1859,12 @@
     {
       "id": "p_karin_pollmann_georgi",
       "name": "Karin Pollmann Georgi de Sousa Lopes",
-      "birthYear": null,
+      "birthYear": 1940,
       "deathYear": null,
       "house": "pollmann_georgi",
       "generation": -2,
       "role": "Avó materna · Cofundadora da Sociedade Agrícola da Casa do Cruzeiro (1971)",
-      "bio": "Avó materna de Lourenço, de origem germano-portuguesa (irmã de Klaus e Werner Pollmann Georgi). Casada com Manuel Francisco Nogueira de Sousa Lopes. Consta na escritura de constituição da Sociedade Agrícola da Casa do Cruzeiro, S.A.R.L. (Diário da República, 1971) em Vila Nova de Famalicão.",
+      "bio": "Nascida em 1940. Avó materna de Lourenço, filha de Johannes Konrad Georgi e de Hilde Pollmann Georgi (irmã de Klaus e Werner Pollmann Georgi). Casada com Manuel Francisco Nogueira de Sousa Lopes. Consta na escritura de constituição da Sociedade Agrícola da Casa do Cruzeiro, S.A.R.L. (Diário da República, 1971) em Vila Nova de Famalicão.",
       "location": "Alemanha → Porto / Vila Nova de Famalicão, Portugal",
       "verification": "primary_verified",
       "isRoyal": false,
@@ -1875,7 +1885,7 @@
     {
       "id": "p_sousa_lopes_grandfather",
       "name": "Manuel Francisco Nogueira de Sousa Lopes",
-      "birthYear": null,
+      "birthYear": 1937,
       "deathYear": null,
       "house": "sousa_lopes",
       "generation": -2,
@@ -2062,27 +2072,54 @@
       ]
     },
     {
-      "id": "ctx_johannes_pollmann_georgi",
-      "name": "Johannes Konrad Georgi e Hilde Pollmann Georgi",
+      "id": "p_johannes_konrad_georgi",
+      "name": "Johannes Konrad Georgi",
       "birthYear": null,
       "deathYear": null,
       "house": "pollmann_georgi",
       "generation": -3,
-      "role": "Contexto arquivístico germano-português · Hotel Atlântico, Estoril (1942)",
-      "bio": "Registos consecutivos nos boletins individuais de alojamento do Arquivo Histórico Municipal de Cascais (Hotel Atlântico, Monte Estoril, verão de 1942, ref. PT/CMCSC-AHMCSC/AADL/CMC/I/009-003-004 DS 004/001/0070–0071), documentando o casal Pollmann × Georgi em Portugal durante a Segunda Guerra Mundial. Mantido como contexto arquivístico até confirmação documental da filiação direta de Karin, Klaus e Werner.",
+      "role": "Bisavô materno · Linhagem alemã Georgi (Hotel Atlântico, Estoril, 1942)",
+      "bio": "Bisavô materno de Lourenço, pai de Karin (n. 1940), Klaus e Werner Pollmann Georgi, confirmado por filiação civil primária. Registado no boletim individual de alojamento do Hotel Atlântico (Monte Estoril, Cascais) entre 29 de julho e 6 de agosto de 1942 (Arquivo Histórico Municipal de Cascais, ref. PT/CMCSC-AHMCSC/AADL/CMC/I/009-003-004 DS 004/001/0071).",
       "location": "Alemanha → Cascais / Estoril, Portugal",
-      "verification": "heritage_context",
+      "verification": "primary_verified",
       "isRoyal": false,
       "isConvergence": false,
       "isAnchor": false,
       "sources": [
         {
-          "label": "Arquivo Histórico Municipal de Cascais — Hotel Atlântico (1942)",
+          "label": "Arquivo Histórico Municipal de Cascais — Hotel Atlântico (1942, doc. 0071)",
           "url": "https://arquivodigital.cascais.pt/xarqweb/Result.aspx?id=131888&type=PCD"
         }
       ],
       "tags": [
-        "Contexto Arquivístico",
+        "Bisavô materno",
+        "Pollmann Georgi",
+        "Herança Alemã"
+      ]
+    },
+    {
+      "id": "p_hilde_pollmann_georgi",
+      "name": "Hilde Pollmann Georgi",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "pollmann_georgi",
+      "generation": -3,
+      "role": "Bisavó materna · Linhagem alemã Pollmann Georgi (Hotel Atlântico, Estoril, 1942)",
+      "bio": "Bisavó materna de Lourenço, mãe de Karin (n. 1940), Klaus e Werner Pollmann Georgi, confirmada por filiação civil primária. Registada no boletim individual de alojamento do Hotel Atlântico (Monte Estoril, Cascais) em 1942, adjacente ao de Johannes Konrad Georgi (Arquivo Histórico Municipal de Cascais, ref. PT/CMCSC-AHMCSC/AADL/CMC/I/009-003-004 DS 004/001/0070).",
+      "location": "Alemanha → Cascais / Estoril, Portugal",
+      "verification": "primary_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Histórico Municipal de Cascais — Hotel Atlântico (1942, doc. 0070)",
+          "url": "https://arquivodigital.cascais.pt/xarqweb/Result.aspx?id=131888&type=PCD"
+        }
+      ],
+      "tags": [
+        "Bisavó materna",
+        "Pollmann Georgi",
         "Herança Alemã"
       ]
     },
@@ -2330,12 +2367,12 @@
       "id": "g_125497",
       "name": "Alberto Bastos da Costa e Silva",
       "birthYear": 1878,
-      "deathYear": null,
+      "deathYear": 1961,
       "house": "abreu_coutinho",
       "generation": -3,
       "role": "Ancestral de Maria Rita (G3) · Abreu Coutinho / Bastos",
       "bio": "Ancestral verificado de Maria Rita de Magalhães e Bastos de Abreu Coutinho no Geneall.net.",
-      "location": "Norte de Portugal / Minho / Douro",
+      "location": "Feira de Santana (Bahia, Brasil) / Figueira da Foz",
       "verification": "geneall_verified",
       "isRoyal": false,
       "isConvergence": false,
@@ -2811,7 +2848,7 @@
     {
       "id": "g_366535",
       "name": "João de Magalhães e Bastos de Abreu Coutinho",
-      "birthYear": null,
+      "birthYear": 1988,
       "deathYear": null,
       "house": "abreu_coutinho",
       "generation": 0,
@@ -2836,7 +2873,7 @@
     {
       "id": "g_359937",
       "name": "António de Magalhães e Bastos de Abreu Coutinho",
-      "birthYear": null,
+      "birthYear": 1991,
       "deathYear": null,
       "house": "abreu_coutinho",
       "generation": 0,
@@ -2861,7 +2898,7 @@
     {
       "id": "g_371459",
       "name": "Maria Leonor de Magalhães e Bastos de Abreu Coutinho",
-      "birthYear": null,
+      "birthYear": 1998,
       "deathYear": null,
       "house": "abreu_coutinho",
       "generation": 0,
@@ -3669,7 +3706,7 @@
       "id": "g_169",
       "name": "Urraca, infanta de Castela",
       "birthYear": 1186,
-      "deathYear": null,
+      "deathYear": 1220,
       "house": "silva_sanches",
       "generation": -23,
       "role": "Infanta de Castela e Rainha de Portugal (1186–1220)",
@@ -3694,7 +3731,7 @@
       "id": "g_144",
       "name": "Leonor Plantageneta, princesa de Inglaterra",
       "birthYear": 1162,
-      "deathYear": null,
+      "deathYear": 1214,
       "house": "silva_sanches",
       "generation": -24,
       "role": "Princesa de Inglaterra e Rainha de Castela (1162–1214)",
@@ -3719,7 +3756,7 @@
       "id": "g_112",
       "name": "Henrique II, rei de Inglaterra",
       "birthYear": 1133,
-      "deathYear": null,
+      "deathYear": 1189,
       "house": "silva_sanches",
       "generation": -25,
       "role": "Rei de Inglaterra (1133–1189) · Dinastia Plantageneta",
@@ -3744,7 +3781,7 @@
       "id": "g_88",
       "name": "Matilde, rainha de Inglaterra",
       "birthYear": 1102,
-      "deathYear": null,
+      "deathYear": 1167,
       "house": "silva_sanches",
       "generation": -26,
       "role": "Imperatriz e Senhora dos Ingleses (1102–1167)",
@@ -3769,7 +3806,7 @@
       "id": "g_60",
       "name": "Henrique I, rei de Inglaterra",
       "birthYear": 1068,
-      "deathYear": null,
+      "deathYear": 1135,
       "house": "silva_sanches",
       "generation": -27,
       "role": "Rei de Inglaterra ('Beauclerc', 1068–1135)",
@@ -3794,7 +3831,7 @@
       "id": "g_24",
       "name": "Guilherme I o Conquistador, rei de Inglaterra",
       "birthYear": 1025,
-      "deathYear": null,
+      "deathYear": 1087,
       "house": "silva_sanches",
       "generation": -28,
       "role": "Guilherme I o Conquistador · Rei de Inglaterra e Duque da Normandia (* 1025)",
@@ -3844,7 +3881,7 @@
       "id": "g_17581",
       "name": "Juan de Aragón, conde de Prades",
       "birthYear": 1335,
-      "deathYear": null,
+      "deathYear": 1414,
       "house": "silva_sanches",
       "generation": -19,
       "role": "Ancestral fidalgo verificado (G19)",
@@ -3869,7 +3906,7 @@
       "id": "g_8667",
       "name": "Pedro de Aragão, conde de Ribagorza, Ampurias e Prades",
       "birthYear": 1305,
-      "deathYear": null,
+      "deathYear": 1381,
       "house": "silva_sanches",
       "generation": -20,
       "role": "Ancestral fidalgo verificado (G20)",
@@ -3894,7 +3931,7 @@
       "id": "g_411",
       "name": "Jaime II, rei de Aragão",
       "birthYear": 1267,
-      "deathYear": null,
+      "deathYear": 1327,
       "house": "silva_sanches",
       "generation": -21,
       "role": "Rei de Aragão e Conde de Barcelona (1267–1327)",
@@ -4769,7 +4806,7 @@
       "id": "g_396",
       "name": "Sancho IV el Bravo, rei de Castela",
       "birthYear": 1258,
-      "deathYear": null,
+      "deathYear": 1295,
       "house": "abreu_coutinho",
       "generation": -24,
       "role": "Rei de Castela e Leão ('el Bravo', 1258–1295)",
@@ -5589,6 +5626,791 @@
         "Linhagem Real",
         "Ramo Cerveira Pinto"
       ]
+    },
+    {
+      "id": "g_33162",
+      "name": "Pepino III o Breve, rei dos Francos",
+      "birthYear": 714,
+      "deathYear": 768,
+      "house": "silva_sanches",
+      "generation": -38,
+      "role": "Rei dos Francos (751–768) · Pai de Carlos Magno",
+      "bio": "Primeiro rei da dinastia carolíngia (coroado em 751), pai de Carlos Magno e fundador dos Estados Pontifícios (Doação de Pepino).",
+      "location": "França Carolíngia (Saint-Denis)",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/33162/pepino-iii-o-breve-rei-dos-francos/"
+        }
+      ],
+      "tags": [
+        "Carolíngios",
+        "Monarca"
+      ]
+    },
+    {
+      "id": "g_33161",
+      "name": "Carlos Martel, duque dos Francos",
+      "birthYear": 690,
+      "deathYear": 741,
+      "house": "silva_sanches",
+      "generation": -39,
+      "role": "Mordomo do Palácio e Duque dos Francos · Vencedor de Poitiers (732)",
+      "bio": "Líder militar e político dos Francos que venceu a Batalha de Poitiers (732) e lançou as bases da dinastia carolíngia. Avô de Carlos Magno.",
+      "location": "Austrásia / França (Quierzy)",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/33161/carlos-martel-duque-dos-francos/"
+        }
+      ],
+      "tags": [
+        "Carolíngios"
+      ]
+    },
+    {
+      "id": "g_33155",
+      "name": "Pepino II de Herstal",
+      "birthYear": 635,
+      "deathYear": 714,
+      "house": "silva_sanches",
+      "generation": -40,
+      "role": "Mordomo do Palácio da Austrásia e Nêustria",
+      "bio": "Unificador de facto dos reinos francos após a Batalha de Tertry (687) e pai de Carlos Martel.",
+      "location": "Herstal (Austrásia / atual Bélgica)",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/33155/pepin-d-heristal/"
+        }
+      ],
+      "tags": [
+        "Carolíngios"
+      ]
+    },
+    {
+      "id": "g_33153",
+      "name": "Ansegisel",
+      "birthYear": 602,
+      "deathYear": 662,
+      "house": "silva_sanches",
+      "generation": -41,
+      "role": "Mordomo do Palácio da Austrásia · Casa Arnulfiana",
+      "bio": "Nobre franco da Austrásia, filho de Santo Arnulfo de Metz e casado com Santa Bega, unindo as casas Arnulfiana e Pipínida.",
+      "location": "Metz / Austrásia",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/33153/ansegise-prefet-du-palais/"
+        }
+      ],
+      "tags": [
+        "Carolíngios"
+      ]
+    },
+    {
+      "id": "g_33152",
+      "name": "Santo Arnulfo, bispo de Metz",
+      "birthYear": 580,
+      "deathYear": 640,
+      "house": "silva_sanches",
+      "generation": -42,
+      "role": "Bispo de Metz e Conselheiro de Clotário II · Patriarca da Casa Carolíngia",
+      "bio": "Nobre franco, bispo de Metz e conselheiro dos reis merovíngios. É o antepassado mais recuado historicamente consensual da dinastia carolíngia.",
+      "location": "Metz (Lorena, França)",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/33152/saint-arnulf-bispo-de-metz/"
+        }
+      ],
+      "tags": [
+        "Carolíngios",
+        "Patriarca"
+      ]
+    },
+    {
+      "id": "g_300",
+      "name": "Pedro III, rei de Aragão e Sicília",
+      "birthYear": 1236,
+      "deathYear": 1285,
+      "house": "silva_sanches",
+      "generation": -22,
+      "role": "Rei de Aragão, Valência e Sicília · Conde de Barcelona",
+      "bio": "Conhecido como Pedro o Grande, rei de Aragão e conde de Barcelona; pai de Jaime II de Aragão e da Rainha Santa Isabel de Portugal.",
+      "location": "Aragão / Catalunha",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/300/pedro-iii-rei-de-aragao-e-sicilia/"
+        }
+      ],
+      "tags": [
+        "Coroa de Aragão",
+        "Monarca"
+      ]
+    },
+    {
+      "id": "g_216",
+      "name": "Jaime I o Conquistador, rei de Aragão",
+      "birthYear": 1208,
+      "deathYear": 1276,
+      "house": "silva_sanches",
+      "generation": -23,
+      "role": "Rei de Aragão, Valência e Maiorca · Conde de Barcelona",
+      "bio": "Um dos maiores monarcas medievais ibéricos, conquistador de Maiorca e Valência e impulsionador da expansão catalã no Mediterrâneo.",
+      "location": "Aragão / Catalunha (Montpellier / Valência)",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/216/jaime-i-o-conquistador-rei-de-aragao-valencia-e-maiorca/"
+        }
+      ],
+      "tags": [
+        "Coroa de Aragão",
+        "Monarca"
+      ]
+    },
+    {
+      "id": "g_161",
+      "name": "Pedro II o Católico, rei de Aragão",
+      "birthYear": 1176,
+      "deathYear": 1213,
+      "house": "silva_sanches",
+      "generation": -24,
+      "role": "Rei de Aragão e Conde de Barcelona",
+      "bio": "Vencedor de Las Navas de Tolosa (1212) ao lado dos reis cristãos peninsulares; pai de Jaime I o Conquistador.",
+      "location": "Aragão / Barcelona",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/161/pedro-ii-o-catolico-rei-de-aragao/"
+        }
+      ],
+      "tags": [
+        "Coroa de Aragão",
+        "Monarca"
+      ]
+    },
+    {
+      "id": "g_135",
+      "name": "Afonso II, rei de Aragão",
+      "birthYear": 1152,
+      "deathYear": 1196,
+      "house": "silva_sanches",
+      "generation": -25,
+      "role": "Primeiro Rei da Coroa de Aragão e Conde de Barcelona",
+      "bio": "Filho de Ramón Berenguer IV de Barcelona e da rainha Petronila de Aragão, reuniu dinasticamente o Condado de Barcelona e o Reino de Aragão.",
+      "location": "Barcelona / Aragão",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/135/afonso-ii-rei-de-aragao/"
+        }
+      ],
+      "tags": [
+        "Coroa de Aragão",
+        "Monarca"
+      ]
+    },
+    {
+      "id": "g_66",
+      "name": "Ramón Berenguer IV, conde de Barcelona",
+      "birthYear": 1113,
+      "deathYear": 1162,
+      "house": "silva_sanches",
+      "generation": -26,
+      "role": "Conde de Barcelona e Príncipe de Aragão",
+      "bio": "Artífice da união entre a Catalunha e Aragão através do casamento com Petronila de Aragão; conquistador de Tortosa e Lérida.",
+      "location": "Barcelona (Catalunha)",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/66/ramon-berenguer-iv-conde-de-barcelona/"
+        }
+      ],
+      "tags": [
+        "Condes de Barcelona"
+      ]
+    },
+    {
+      "id": "g_8411",
+      "name": "Ramón Berenguer III o Grande, conde de Barcelona",
+      "birthYear": 1082,
+      "deathYear": 1131,
+      "house": "silva_sanches",
+      "generation": -27,
+      "role": "Conde de Barcelona, Girona, Osona e Provença",
+      "bio": "Expandiu o Condado de Barcelona até à Provença e consolidou a presença marítima catalã no Mediterrâneo.",
+      "location": "Barcelona (Catalunha)",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/8411/ramon-berenguer-iii-o-grande-conde-de-barcelona/"
+        }
+      ],
+      "tags": [
+        "Condes de Barcelona"
+      ]
+    },
+    {
+      "id": "g_8410",
+      "name": "Ramón Berenguer II, conde de Barcelona",
+      "birthYear": 1055,
+      "deathYear": 1082,
+      "house": "silva_sanches",
+      "generation": -28,
+      "role": "Conde de Barcelona («Cabeça de Estopa»)",
+      "bio": "Co-governante do Condado de Barcelona na segunda metade do século XI; pai de Ramón Berenguer III.",
+      "location": "Barcelona (Catalunha)",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/8410/ramon-berenguer-ii-cabeca-de-estopa-conde-de-barcelona/"
+        }
+      ],
+      "tags": [
+        "Condes de Barcelona"
+      ]
+    },
+    {
+      "id": "g_8408",
+      "name": "Ramón Berenguer I o Velho, conde de Barcelona",
+      "birthYear": 1023,
+      "deathYear": 1076,
+      "house": "silva_sanches",
+      "generation": -29,
+      "role": "Conde de Barcelona · Promulgador dos Usatges",
+      "bio": "Promulgou os Usatges de Barcelona, uma das primeiras compilações de direito feudal da Europa.",
+      "location": "Barcelona (Catalunha)",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/8408/ramon-berenguer-i-o-velho-conde-de-barcelona/"
+        }
+      ],
+      "tags": [
+        "Condes de Barcelona"
+      ]
+    },
+    {
+      "id": "g_8405",
+      "name": "Berenguer Ramón o Curvo, conde de Barcelona",
+      "birthYear": 995,
+      "deathYear": 1035,
+      "house": "silva_sanches",
+      "generation": -30,
+      "role": "Conde de Barcelona, Girona e Osona",
+      "bio": "Conde de Barcelona no início do século XI, filho de Ramón Borrell I e de Ermesinda de Carcassonne.",
+      "location": "Barcelona (Catalunha)",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/8405/berenguer-ramon-o-curvo-conde-de-barcelona/"
+        }
+      ],
+      "tags": [
+        "Condes de Barcelona"
+      ]
+    },
+    {
+      "id": "g_8386",
+      "name": "Ramón Borrell I, conde de Barcelona",
+      "birthYear": 972,
+      "deathYear": 1017,
+      "house": "silva_sanches",
+      "generation": -31,
+      "role": "Conde de Barcelona, Girona e Osona",
+      "bio": "Liderou a reconstrução da Catalunha após o saque de Almançor em 985 e cunhou moeda própria em Barcelona.",
+      "location": "Barcelona (Catalunha)",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/8386/ramon-borrell-i-conde-de-barcelona/"
+        }
+      ],
+      "tags": [
+        "Condes de Barcelona"
+      ]
+    },
+    {
+      "id": "g_8376",
+      "name": "Borrell II, conde de Barcelona",
+      "birthYear": 920,
+      "deathYear": 992,
+      "house": "silva_sanches",
+      "generation": -32,
+      "role": "Conde de Barcelona, Girona e Urgel · Independência de facto (988)",
+      "bio": "Ao não renovar o juramento de vassalagem a Hugo Capeto em 988, consolidou a independência de facto dos condados catalães.",
+      "location": "Barcelona (Catalunha)",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/8376/borrell-ii-conde-de-barcelona-girona-e-urgel/"
+        }
+      ],
+      "tags": [
+        "Condes de Barcelona"
+      ]
+    },
+    {
+      "id": "g_8358",
+      "name": "Suñer I, conde de Barcelona",
+      "birthYear": 870,
+      "deathYear": 950,
+      "house": "silva_sanches",
+      "generation": -33,
+      "role": "Conde de Barcelona, Girona e Osona",
+      "bio": "Filho de Wifredo o Cabeludo, consolidou o domínio hereditário da Casa de Barcelona sobre a Catalunha Velha.",
+      "location": "Barcelona (Catalunha)",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/8358/suner-i-conde-de-barcelona/"
+        }
+      ],
+      "tags": [
+        "Condes de Barcelona"
+      ]
+    },
+    {
+      "id": "g_8347",
+      "name": "Wifredo o Cabeludo, conde de Barcelona",
+      "birthYear": 830,
+      "deathYear": 897,
+      "house": "silva_sanches",
+      "generation": -34,
+      "role": "Fundador da Casa de Barcelona e da Catalunha histórica",
+      "bio": "Wifredo el Velloso (Guifré el Pelós), conde de Barcelona, Urgel, Cerdanha, Girona e Osona. Fundador da dinastia que governou a Catalunha durante mais de cinco séculos — um elo medieval catalão notável na linhagem de Lourenço.",
+      "location": "Catalunha (Barcelona / Ripoll)",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/8347/wifredo-el-velloso-conde-de-barcelona/"
+        }
+      ],
+      "tags": [
+        "Condes de Barcelona",
+        "Fundador"
+      ]
+    },
+    {
+      "id": "g_10",
+      "name": "Roberto I, duque da Normandia",
+      "birthYear": 1010,
+      "deathYear": 1035,
+      "house": "silva_sanches",
+      "generation": -29,
+      "role": "Duque da Normandia («o Magnífico») · Pai de Guilherme I",
+      "bio": "Duque da Normandia (1027–1035) e pai de Guilherme I o Conquistador; faleceu em Niceia no regresso de peregrinação a Jerusalém.",
+      "location": "Normandia (França)",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/10/robert-i-duque-da-normandia/"
+        }
+      ],
+      "tags": [
+        "Normandia"
+      ]
+    },
+    {
+      "id": "g_6",
+      "name": "Ricardo II, duque da Normandia",
+      "birthYear": 970,
+      "deathYear": 1026,
+      "house": "silva_sanches",
+      "generation": -30,
+      "role": "Duque da Normandia («o Bom»)",
+      "bio": "Fortaleceu a aliança entre a Normandia e a coroa francesa e promoveu a reforma monástica normanda; avô de Guilherme o Conquistador.",
+      "location": "Normandia (Fécamp, França)",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/6/richard-ii-duque-da-normandia/"
+        }
+      ],
+      "tags": [
+        "Normandia"
+      ]
+    },
+    {
+      "id": "g_4",
+      "name": "Ricardo I, conde da Normandia",
+      "birthYear": 933,
+      "deathYear": 996,
+      "house": "silva_sanches",
+      "generation": -31,
+      "role": "Conde/Duque da Normandia («o Sem Medo»)",
+      "bio": "Governou a Normandia durante mais de meio século, consolidando a língua e a cultura normando-francesa no ducado.",
+      "location": "Normandia (Ruão, França)",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/4/ricardo-i-conde-da-normandia/"
+        }
+      ],
+      "tags": [
+        "Normandia"
+      ]
+    },
+    {
+      "id": "g_496",
+      "name": "Guilherme I Longa-Espada, conde da Normandia",
+      "birthYear": 893,
+      "deathYear": 942,
+      "house": "silva_sanches",
+      "generation": -32,
+      "role": "Segundo governante da Normandia · Filho de Rollo",
+      "bio": "Filho de Rollo, expandiu o território normando para o Cotentin e Avranchin antes de ser assassinado em 942.",
+      "location": "Normandia (Ruão, França)",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/496/guilherme-i-longa-espada-conde-da-normandia/"
+        }
+      ],
+      "tags": [
+        "Normandia"
+      ]
+    },
+    {
+      "id": "g_453",
+      "name": "Rollo (Roberto I), 1.º duque da Normandia",
+      "birthYear": 845,
+      "deathYear": 932,
+      "house": "silva_sanches",
+      "generation": -33,
+      "role": "Líder viquingue e fundador do Ducado da Normandia (911)",
+      "bio": "Hrólfr (batizado Roberto I), chefe nórdico a quem Carlos o Simples concedeu a Normandia pelo Tratado de Saint-Clair-sur-Epte (911). Tetravô de Guilherme I o Conquistador.",
+      "location": "Escandinávia / Normandia (Ruão)",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/453/robert-i-conde-de-normandie/"
+        }
+      ],
+      "tags": [
+        "Normandia",
+        "Viquingues",
+        "Fundador"
+      ]
+    },
+    {
+      "id": "g_259",
+      "name": "Afonso X o Sábio, rei de Castela",
+      "birthYear": 1221,
+      "deathYear": 1284,
+      "house": "abreu_coutinho",
+      "generation": -25,
+      "role": "Rei de Castela e Leão · Autor das Cantigas de Santa Maria",
+      "bio": "Monarca erudito, jurista e poeta em galego-português (Cantigas de Santa Maria, Siete Partidas). Pai de Sancho IV e avô de D. Dinis.",
+      "location": "Castela e Leão (Toledo / Sevilha)",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/259/afonso-x-rei-de-castela/"
+        }
+      ],
+      "tags": [
+        "Castela e Leão",
+        "Monarca"
+      ]
+    },
+    {
+      "id": "g_194",
+      "name": "Fernando III o Santo, rei de Castela",
+      "birthYear": 1201,
+      "deathYear": 1252,
+      "house": "abreu_coutinho",
+      "generation": -26,
+      "role": "Rei de Castela e Leão · Unificador das duas coroas (1230)",
+      "bio": "Reuniu definitivamente Castela e Leão em 1230 e conquistou Córdova e Sevilha; canonizado em 1671.",
+      "location": "Castela e Leão (Sevilha)",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/194/fernando-iii-o-santo-rei-de-castela/"
+        }
+      ],
+      "tags": [
+        "Castela e Leão",
+        "Monarca"
+      ]
+    },
+    {
+      "id": "g_159",
+      "name": "Afonso IX, rei de Leão",
+      "birthYear": 1171,
+      "deathYear": 1230,
+      "house": "abreu_coutinho",
+      "generation": -27,
+      "role": "Rei de Leão · Fundador da Universidade de Salamanca (1218)",
+      "bio": "Convocou as Cortes de Leão de 1188 (reconhecidas pela UNESCO como berço do parlamentarismo europeu) e fundou a Universidade de Salamanca.",
+      "location": "Reino de Leão (Zamora / Salamanca)",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/159/afonso-ix-rei-de-leao-e-castela/"
+        }
+      ],
+      "tags": [
+        "Castela e Leão",
+        "Monarca"
+      ]
+    },
+    {
+      "id": "g_117",
+      "name": "Fernando II, rei de Leão",
+      "birthYear": 1137,
+      "deathYear": 1188,
+      "house": "abreu_coutinho",
+      "generation": -28,
+      "role": "Rei de Leão e Galiza · Casado com D. Urraca de Portugal",
+      "bio": "Filho de Afonso VII o Imperador; governou o Reino de Leão e casou com a infanta D. Urraca, filha de D. Afonso Henriques.",
+      "location": "Reino de Leão",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/117/fernando-ii-rei-de-castela-e-leao/"
+        }
+      ],
+      "tags": [
+        "Castela e Leão",
+        "Monarca"
+      ]
+    },
+    {
+      "id": "g_89",
+      "name": "Afonso VII o Imperador, rei de Leão e Castela",
+      "birthYear": 1105,
+      "deathYear": 1157,
+      "house": "abreu_coutinho",
+      "generation": -29,
+      "role": "Imperador de Toda a Hispânia · Primo de D. Afonso Henriques",
+      "bio": "Coroado Imperator totius Hispaniae em 1135; assinou com o seu primo D. Afonso Henriques o Tratado de Zamora (1143) que reconheceu o Reino de Portugal.",
+      "location": "Leão e Castela (Toledo)",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/89/afonso-vii-o-imperador-rei-de-leao-e-castela/"
+        }
+      ],
+      "tags": [
+        "Castela e Leão",
+        "Monarca"
+      ]
+    },
+    {
+      "id": "g_56",
+      "name": "D. Urraca, rainha de Leão e Castela",
+      "birthYear": 1082,
+      "deathYear": 1126,
+      "house": "abreu_coutinho",
+      "generation": -30,
+      "role": "Rainha reinante de Leão, Castela e Galiza · Filha de Afonso VI",
+      "bio": "Primeira mulher a reinar por direito próprio na Europa medieval ocidental; meia-irmã de D. Teresa de Leão (mãe de D. Afonso Henriques).",
+      "location": "Leão e Castela",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/56/urraca-rainha-de-leao-e-castela/"
+        }
+      ],
+      "tags": [
+        "Castela e Leão",
+        "Monarca"
+      ]
+    },
+    {
+      "id": "g_103",
+      "name": "Leonor da Aquitânia, rainha de França e Inglaterra",
+      "birthYear": 1122,
+      "deathYear": 1204,
+      "house": "silva_sanches",
+      "generation": -25,
+      "role": "Duquesa da Aquitânia · Rainha de França e Rainha de Inglaterra",
+      "bio": "Uma das figuras políticas e culturais mais influentes da Idade Média europeia; mãe de Leonor Plantageneta, Ricardo Coração de Leão e João Sem Terra.",
+      "location": "Aquitânia / Inglaterra (Poitiers / Fontevraud)",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/103/leonor-da-aquitania/"
+        }
+      ],
+      "tags": [
+        "Aquitânia",
+        "Plantagenetas",
+        "Monarca"
+      ]
+    },
+    {
+      "id": "g_44815",
+      "name": "Clara Carolina das Dores Malheiro Reymão Teles de Menezes",
+      "birthYear": 1825,
+      "deathYear": null,
+      "house": "abreu_coutinho",
+      "generation": -5,
+      "role": "Casa Malheiro Reymão e Calheiros · Elo real de Maria Madalena",
+      "bio": "Filha de José Lopes de Calheiros e Menezes (já ligado à linhagem real portuguesa) e mãe de Clara Carolina Malheiro Reymão Pereira de Castro, fechando a cadeia real documentada pelo ramo Pereira de Castro.",
+      "location": "Minho / Ponte de Lima, Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/44815/clara-carolina-das-dores-malheiro-reymao-teles-de-menezes/"
+        }
+      ],
+      "tags": [
+        "Casa Malheiro Reymão"
+      ]
+    },
+    {
+      "id": "g_55049",
+      "name": "José Luís Nogueira, 1.º visconde de Mozelos",
+      "birthYear": 1822,
+      "deathYear": 1887,
+      "house": "abreu_coutinho",
+      "generation": -5,
+      "role": "1.º Visconde de Mozelos · Pai de António Cândido Nogueira",
+      "bio": "Titular português do século XIX, agraciado com o título de 1.º Visconde de Mozelos; ascendente materno de Maria Rita pelo ramo Reymão Nogueira.",
+      "location": "Minho / Mozelos, Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/55049/jose-luis-nogueira-1o-visconde-de-mozelos/"
+        }
+      ],
+      "tags": [
+        "Titular"
+      ]
     }
   ],
   "links": [
@@ -6390,7 +7212,7 @@
       "target": "p_sousa_lopes_grandfather",
       "type": "parent_child",
       "label": "Pai",
-      "verification": "archival_verified"
+      "verification": "primary_verified"
     },
     {
       "id": "p_elvira_nogueira_sousa_lopes--parent_child--p_sousa_lopes_grandfather",
@@ -6398,7 +7220,7 @@
       "target": "p_sousa_lopes_grandfather",
       "type": "parent_child",
       "label": "Mãe",
-      "verification": "archival_verified"
+      "verification": "primary_verified"
     },
     {
       "id": "p_manuel_sousa_lopes--parent_child--p_manuel_artur_sousa_lopes",
@@ -6415,14 +7237,6 @@
       "type": "parent_child",
       "label": "Mãe",
       "verification": "archival_verified"
-    },
-    {
-      "id": "ctx_johannes_pollmann_georgi--heritage_branch--p_karin_pollmann_georgi",
-      "source": "ctx_johannes_pollmann_georgi",
-      "target": "p_karin_pollmann_georgi",
-      "type": "heritage_branch",
-      "label": "Contexto arquivístico Pollmann Georgi",
-      "verification": "heritage_context"
     },
     {
       "id": "g_34459--parent_child--g_371951",
@@ -8015,6 +8829,334 @@
       "type": "parent_child",
       "label": "Ramo Cerveira Pinto",
       "verification": "verified"
+    },
+    {
+      "id": "g_33162--parent_child--g_33165",
+      "source": "g_33162",
+      "target": "g_33165",
+      "type": "parent_child",
+      "verification": "geneall_verified",
+      "label": "Filiação verificada no Geneall"
+    },
+    {
+      "id": "g_33161--parent_child--g_33162",
+      "source": "g_33161",
+      "target": "g_33162",
+      "type": "parent_child",
+      "verification": "geneall_verified",
+      "label": "Filiação verificada no Geneall"
+    },
+    {
+      "id": "g_33155--parent_child--g_33161",
+      "source": "g_33155",
+      "target": "g_33161",
+      "type": "parent_child",
+      "verification": "geneall_verified",
+      "label": "Filiação verificada no Geneall"
+    },
+    {
+      "id": "g_33153--parent_child--g_33155",
+      "source": "g_33153",
+      "target": "g_33155",
+      "type": "parent_child",
+      "verification": "geneall_verified",
+      "label": "Filiação verificada no Geneall"
+    },
+    {
+      "id": "g_33152--parent_child--g_33153",
+      "source": "g_33152",
+      "target": "g_33153",
+      "type": "parent_child",
+      "verification": "geneall_verified",
+      "label": "Filiação verificada no Geneall"
+    },
+    {
+      "id": "g_300--parent_child--g_411",
+      "source": "g_300",
+      "target": "g_411",
+      "type": "parent_child",
+      "verification": "geneall_verified",
+      "label": "Filiação verificada no Geneall"
+    },
+    {
+      "id": "g_216--parent_child--g_300",
+      "source": "g_216",
+      "target": "g_300",
+      "type": "parent_child",
+      "verification": "geneall_verified",
+      "label": "Filiação verificada no Geneall"
+    },
+    {
+      "id": "g_161--parent_child--g_216",
+      "source": "g_161",
+      "target": "g_216",
+      "type": "parent_child",
+      "verification": "geneall_verified",
+      "label": "Filiação verificada no Geneall"
+    },
+    {
+      "id": "g_135--parent_child--g_161",
+      "source": "g_135",
+      "target": "g_161",
+      "type": "parent_child",
+      "verification": "geneall_verified",
+      "label": "Filiação verificada no Geneall"
+    },
+    {
+      "id": "g_66--parent_child--g_135",
+      "source": "g_66",
+      "target": "g_135",
+      "type": "parent_child",
+      "verification": "geneall_verified",
+      "label": "Filiação verificada no Geneall"
+    },
+    {
+      "id": "g_8411--parent_child--g_66",
+      "source": "g_8411",
+      "target": "g_66",
+      "type": "parent_child",
+      "verification": "geneall_verified",
+      "label": "Filiação verificada no Geneall"
+    },
+    {
+      "id": "g_8410--parent_child--g_8411",
+      "source": "g_8410",
+      "target": "g_8411",
+      "type": "parent_child",
+      "verification": "geneall_verified",
+      "label": "Filiação verificada no Geneall"
+    },
+    {
+      "id": "g_8408--parent_child--g_8410",
+      "source": "g_8408",
+      "target": "g_8410",
+      "type": "parent_child",
+      "verification": "geneall_verified",
+      "label": "Filiação verificada no Geneall"
+    },
+    {
+      "id": "g_8405--parent_child--g_8408",
+      "source": "g_8405",
+      "target": "g_8408",
+      "type": "parent_child",
+      "verification": "geneall_verified",
+      "label": "Filiação verificada no Geneall"
+    },
+    {
+      "id": "g_8386--parent_child--g_8405",
+      "source": "g_8386",
+      "target": "g_8405",
+      "type": "parent_child",
+      "verification": "geneall_verified",
+      "label": "Filiação verificada no Geneall"
+    },
+    {
+      "id": "g_8376--parent_child--g_8386",
+      "source": "g_8376",
+      "target": "g_8386",
+      "type": "parent_child",
+      "verification": "geneall_verified",
+      "label": "Filiação verificada no Geneall"
+    },
+    {
+      "id": "g_8358--parent_child--g_8376",
+      "source": "g_8358",
+      "target": "g_8376",
+      "type": "parent_child",
+      "verification": "geneall_verified",
+      "label": "Filiação verificada no Geneall"
+    },
+    {
+      "id": "g_8347--parent_child--g_8358",
+      "source": "g_8347",
+      "target": "g_8358",
+      "type": "parent_child",
+      "verification": "geneall_verified",
+      "label": "Filiação verificada no Geneall"
+    },
+    {
+      "id": "g_10--parent_child--g_24",
+      "source": "g_10",
+      "target": "g_24",
+      "type": "parent_child",
+      "verification": "geneall_verified",
+      "label": "Filiação verificada no Geneall"
+    },
+    {
+      "id": "g_6--parent_child--g_10",
+      "source": "g_6",
+      "target": "g_10",
+      "type": "parent_child",
+      "verification": "geneall_verified",
+      "label": "Filiação verificada no Geneall"
+    },
+    {
+      "id": "g_4--parent_child--g_6",
+      "source": "g_4",
+      "target": "g_6",
+      "type": "parent_child",
+      "verification": "geneall_verified",
+      "label": "Filiação verificada no Geneall"
+    },
+    {
+      "id": "g_496--parent_child--g_4",
+      "source": "g_496",
+      "target": "g_4",
+      "type": "parent_child",
+      "verification": "geneall_verified",
+      "label": "Filiação verificada no Geneall"
+    },
+    {
+      "id": "g_453--parent_child--g_496",
+      "source": "g_453",
+      "target": "g_496",
+      "type": "parent_child",
+      "verification": "geneall_verified",
+      "label": "Filiação verificada no Geneall"
+    },
+    {
+      "id": "g_259--parent_child--g_396",
+      "source": "g_259",
+      "target": "g_396",
+      "type": "parent_child",
+      "verification": "geneall_verified",
+      "label": "Filiação verificada no Geneall"
+    },
+    {
+      "id": "g_194--parent_child--g_259",
+      "source": "g_194",
+      "target": "g_259",
+      "type": "parent_child",
+      "verification": "geneall_verified",
+      "label": "Filiação verificada no Geneall"
+    },
+    {
+      "id": "g_159--parent_child--g_194",
+      "source": "g_159",
+      "target": "g_194",
+      "type": "parent_child",
+      "verification": "geneall_verified",
+      "label": "Filiação verificada no Geneall"
+    },
+    {
+      "id": "g_117--parent_child--g_159",
+      "source": "g_117",
+      "target": "g_159",
+      "type": "parent_child",
+      "verification": "geneall_verified",
+      "label": "Filiação verificada no Geneall"
+    },
+    {
+      "id": "g_89--parent_child--g_117",
+      "source": "g_89",
+      "target": "g_117",
+      "type": "parent_child",
+      "verification": "geneall_verified",
+      "label": "Filiação verificada no Geneall"
+    },
+    {
+      "id": "g_56--parent_child--g_89",
+      "source": "g_56",
+      "target": "g_89",
+      "type": "parent_child",
+      "verification": "geneall_verified",
+      "label": "Filiação verificada no Geneall"
+    },
+    {
+      "id": "g_30--parent_child--g_56",
+      "source": "g_30",
+      "target": "g_56",
+      "type": "parent_child",
+      "verification": "geneall_verified",
+      "label": "Filiação verificada no Geneall"
+    },
+    {
+      "id": "g_103--parent_child--g_144",
+      "source": "g_103",
+      "target": "g_144",
+      "type": "parent_child",
+      "verification": "geneall_verified",
+      "label": "Filiação verificada no Geneall"
+    },
+    {
+      "id": "g_44816--parent_child--g_44815",
+      "source": "g_44816",
+      "target": "g_44815",
+      "type": "parent_child",
+      "verification": "geneall_verified",
+      "label": "Filiação verificada no Geneall"
+    },
+    {
+      "id": "g_44815--parent_child--g_44812",
+      "source": "g_44815",
+      "target": "g_44812",
+      "type": "parent_child",
+      "verification": "geneall_verified",
+      "label": "Filiação verificada no Geneall"
+    },
+    {
+      "id": "g_55049--parent_child--g_44885",
+      "source": "g_55049",
+      "target": "g_44885",
+      "type": "parent_child",
+      "verification": "geneall_verified",
+      "label": "Filiação verificada no Geneall"
+    },
+    {
+      "id": "p_johannes_konrad_georgi--marriage--p_hilde_pollmann_georgi",
+      "source": "p_johannes_konrad_georgi",
+      "target": "p_hilde_pollmann_georgi",
+      "type": "marriage",
+      "label": "Casamento",
+      "verification": "primary_verified"
+    },
+    {
+      "id": "p_johannes_konrad_georgi--parent_child--p_karin_pollmann_georgi",
+      "source": "p_johannes_konrad_georgi",
+      "target": "p_karin_pollmann_georgi",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "primary_verified"
+    },
+    {
+      "id": "p_hilde_pollmann_georgi--parent_child--p_karin_pollmann_georgi",
+      "source": "p_hilde_pollmann_georgi",
+      "target": "p_karin_pollmann_georgi",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "primary_verified"
+    },
+    {
+      "id": "p_johannes_konrad_georgi--parent_child--p_klaus_pollmann_georgi",
+      "source": "p_johannes_konrad_georgi",
+      "target": "p_klaus_pollmann_georgi",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "primary_verified"
+    },
+    {
+      "id": "p_hilde_pollmann_georgi--parent_child--p_klaus_pollmann_georgi",
+      "source": "p_hilde_pollmann_georgi",
+      "target": "p_klaus_pollmann_georgi",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "primary_verified"
+    },
+    {
+      "id": "p_johannes_konrad_georgi--parent_child--p_werner_pollmann_georgi",
+      "source": "p_johannes_konrad_georgi",
+      "target": "p_werner_pollmann_georgi",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "primary_verified"
+    },
+    {
+      "id": "p_hilde_pollmann_georgi--parent_child--p_werner_pollmann_georgi",
+      "source": "p_hilde_pollmann_georgi",
+      "target": "p_werner_pollmann_georgi",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "primary_verified"
     }
   ]
 }

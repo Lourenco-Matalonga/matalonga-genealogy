@@ -1,6 +1,6 @@
 # Arquivo Matalonga · Malha Genealógica
 
-An interactive genealogy of 221 people and 303 links, from 747 to 2025. The interface is in European Portuguese.
+An interactive genealogy of 254 people and 343 links, from 580 to 2025. The interface is in European Portuguese.
 
     pnpm install
     pnpm dev         # local development
@@ -20,7 +20,8 @@ What the app will not claim:
 
 - **Heritage context** (two people, two links) is never drawn or described as parentage.
 - **Royal crowns** appear only where a recorded chain reaches a sovereign. The dataset flags
-  12 more people as royal without holding a chain; their dossier says so.
+  10 more people as royal without holding a chain; their dossier says so. Ancestors of sovereigns with no sovereign
+  above them (Santo Arnulfo, the counts of Barcelona, the dukes of Normandy) belong to the line but are not crowned.
 - **Homepage sources** are labelled. Sixteen people cite an institution with no public link to the record.
 - **Missing birth years** are shown as "ano não registado". Chronos estimates a position for them only for layout.
 - **Kinship terms** are named up to tetravô, then numbered as generations minus two (37 generations: 35.º avô),
@@ -31,6 +32,16 @@ What the app will not claim:
 
 Living people are shown by year only, and the page asks not to be indexed. It is still readable by
 anyone who has the address, so put it behind a login before hosting it.
+
+- **Origins** on the map come from the title or location of each record. A record that says no more than "Portugal" is
+  drawn at its house's seat, and the list says how many are.
+
+## Export
+
+The Atlas downloads the archive as GEDCOM 5.5.1 (`src/domain/gedcom.ts`) and prints it as a monograph. Both follow
+"Apenas verificados". The file carries years only, never a day or month, and gives a location as a residence (`RESI`)
+because the records do not say it is the birthplace. Where no sex is recorded the file says `SEX U`, and the given
+name decides only between the `HUSB` and `WIFE` slots the format requires.
 
 ## Layout
 

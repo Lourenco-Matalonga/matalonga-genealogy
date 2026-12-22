@@ -18,9 +18,12 @@ function preset(label: string, a: string, b: string, detail?: string): Preset {
 
 export const PRESETS: readonly Preset[] = [
   preset('Lourenço ⟷ Carlos Magno', ID.lourenco, ID.charlemagne),
+  preset('Lourenço ⟷ Santo Arnulfo de Metz', ID.lourenco, ID.arnulf),
   preset('Lourenço ⟷ Maria Rita', ID.lourenco, ID.mariaRita, 'por D. João Afonso de Albuquerque'),
   preset('Lourenço ⟷ Guilherme I', ID.lourenco, ID.guilhermeI, 'Rei de Inglaterra'),
   preset('Lourenço ⟷ Jaime II de Aragão', ID.lourenco, ID.jaimeII, 'Coroa de Aragão'),
+  preset('Lourenço ⟷ Wifredo, o Cabeludo', ID.lourenco, ID.wifredo, 'Condes de Barcelona'),
+  preset('Lourenço ⟷ Rollo', ID.lourenco, ID.rollo, '1.º duque da Normandia'),
   preset('Lourenço ⟷ Marcelo Caetano', ID.lourenco, ID.marceloCaetano),
   preset('Benedita ⟷ D. Afonso Henriques', ID.benedita, ID.afonsoHenriques),
 ];

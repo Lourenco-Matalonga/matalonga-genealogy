@@ -7,8 +7,9 @@ export interface Era {
   width: number;
 }
 
-/** Nine contiguous eras. Recent ones are wider because most recorded people live there. */
+/** Ten contiguous eras. Recent ones are wider because most recorded people live there. */
 export const ERAS: readonly Era[] = [
+  { id: 'merovingian', name: 'Alta Idade Média e Carolíngios', from: 580, to: 747, width: 540 },
   { id: 'carolingian', name: 'Império Carolíngio', from: 747, to: 888, width: 620 },
   { id: 'capetian', name: 'Ascensão dos Capetos', from: 888, to: 1035, width: 620 },
   { id: 'county', name: 'Condado Portucalense', from: 1035, to: 1139, width: 560 },
@@ -25,7 +26,10 @@ export interface Milestone {
   title: string;
 }
 export const MILESTONES: readonly Milestone[] = [
+  { year: 732, title: 'Batalha de Poitiers (Carlos Martel)' },
   { year: 800, title: 'Coroação imperial de Carlos Magno' },
+  { year: 878, title: 'Condado de Barcelona (Wifredo)' },
+  { year: 911, title: 'Ducado da Normandia (Rollo)' },
   { year: 987, title: 'Eleição de Hugo Capeto' },
   { year: 1066, title: 'Batalha de Hastings' },
   { year: 1139, title: 'Batalha de Ourique' },

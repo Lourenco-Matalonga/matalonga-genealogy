@@ -21,7 +21,7 @@ export type Tier = z.infer<typeof tierSchema>;
 
 const linkTypeSchema = z.enum(['parent_child', 'marriage', 'sibling', 'heritage_branch']);
 
-const year = z.number().int().min(700).max(2100).nullable();
+const year = z.number().int().min(500).max(2100).nullable();
 
 const personSchema = z.object({
   id: z.string().min(1),

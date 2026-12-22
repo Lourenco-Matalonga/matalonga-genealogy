@@ -8,9 +8,9 @@ import { IGNITE_MS, igniteState, IMPACT_MS, isLit, SPLIT_INDEX, travellers } fro
 describe('ignite sequence', () => {
   const ms = fc.integer({ min: 0, max: IGNITE_MS });
 
-  it('runs 18 seconds from Charlemagne in 747 to Benedita in 2025', () => {
-    expect(IGNITE_MS).toBe(18_000);
-    expect(igniteState(0)).toMatchObject({ gold: 0, rose: null, year: 747, bloom: 0, card: { title: 'Carlos Magno' } });
+  it('runs 20 seconds from Santo Arnulfo in 580 to Benedita in 2025', () => {
+    expect(IGNITE_MS).toBe(20_000);
+    expect(igniteState(0)).toMatchObject({ gold: 0, rose: null, year: 580, bloom: 0, card: { title: 'Santo Arnulfo de Metz' } });
     expect(igniteState(IGNITE_MS)).toMatchObject({ year: 2025, bloom: 1, card: { title: 'Benedita' } });
   });
   it('splits at D. Afonso III and lands both comets together', () => {
@@ -29,12 +29,12 @@ describe('ignite sequence', () => {
     const end = igniteState(IGNITE_MS);
     expect([...highwayNodes].filter((id) => !isLit(end, id))).toEqual([]);
     expect(isLit(end, 'g_32340')).toBe(false);
-    expect([...highwayNodes].filter((id) => isLit(igniteState(0), id))).toEqual([ID.charlemagne]);
+    expect([...highwayNodes].filter((id) => isLit(igniteState(0), id))).toEqual([ID.arnulf]);
     expect(isLit(igniteState(IMPACT_MS - 1500), ID.benedita)).toBe(false);
   });
-  it('announces Guilherme I and the nearest shared ancestor on the way', () => {
+  it('announces the founders, Guilherme I and the nearest shared ancestor on the way', () => {
     const titles = new Set(Array.from({ length: IGNITE_MS / 50 }, (_, i) => igniteState(i * 50).card.title));
-    expect(titles).toContain('Guilherme I, o Conquistador');
+    for (const title of ['Carlos Martel', 'Carlos Magno', 'Wifredo e Rollo', 'Guilherme I, o Conquistador']) expect(titles).toContain(title);
     expect(titles).toContain('D. João Afonso de Albuquerque');
   });
   it('never runs backwards', async () => {

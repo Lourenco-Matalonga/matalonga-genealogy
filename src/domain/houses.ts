@@ -45,8 +45,9 @@ export const HOUSES: Record<HouseId, House> = {
     shape: 'sun',
     seat: 'Arganil, Beira',
     summary:
-      'O braço longo da malha. De Carlos Magno, por Hugo Capeto e pelos primeiros reis de Portugal, segue por D. Afonso Sanches, filho de D. Dinis, até ao Coronel Álvaro Duarte da Silva Sanches, presidente da Câmara de Arganil. Pelos condes de Prades junta-se-lhe a Coroa de Aragão, com Jaime II, e por Urraca de Castela a de Inglaterra, com Guilherme I, o Conquistador. Arminda, mulher do Coronel, era a irmã mais velha de Marcelo Caetano.',
+      'O braço longo da malha. De Santo Arnulfo de Metz, por Carlos Martel, Carlos Magno, Hugo Capeto e os primeiros reis de Portugal, segue por D. Afonso Sanches, filho de D. Dinis, até ao Coronel Álvaro Duarte da Silva Sanches, presidente da Câmara de Arganil. Pelos condes de Prades junta-se-lhe a Coroa de Aragão, com Jaime II e os condes de Barcelona até Wifredo, o Cabeludo. Por Urraca de Castela vem a de Inglaterra, com Guilherme I, o Conquistador, e os duques da Normandia até Rollo. Arminda, mulher do Coronel, era a irmã mais velha de Marcelo Caetano.',
     trail: [
+      { place: 'Metz' },
       { place: 'Aquisgrão' },
       { place: 'Paris' },
       { place: 'Dijon' },
@@ -84,10 +85,10 @@ export const HOUSES: Record<HouseId, House> = {
     shape: 'diamond',
     seat: 'Alemanha e Norte de Portugal',
     summary:
-      'A linha germano-portuguesa, com três irmãos registados: Karin, Klaus e Werner. Karin casou com Manuel Francisco Nogueira de Sousa Lopes e consta da escritura da Sociedade Agrícola da Casa do Cruzeiro, em 1971. Boletins de alojamento de Cascais, de meados do século XX, referem uma família Pollmann Georgi e ficam aqui apenas como contexto.',
+      'A linha germano-portuguesa: Johannes Konrad Georgi e Hilde Pollmann Georgi (registados no Hotel Atlântico, Monte Estoril, em 1942) e os seus três filhos Karin (* 1940), Klaus e Werner. Karin casou com Manuel Francisco Nogueira de Sousa Lopes (* 1937) e consta da escritura da Sociedade Agrícola da Casa do Cruzeiro, em 1971.',
     trail: [
       { place: 'Alemanha' },
-      { place: 'Cascais / Estoril', context: true },
+      { place: 'Cascais / Estoril' },
       { place: 'Famalicão' },
       { place: 'Porto' },
     ],
@@ -103,7 +104,7 @@ export const HOUSES: Record<HouseId, House> = {
     shape: 'shield',
     seat: 'Minho e Douro',
     summary:
-      'A casa de Maria Rita. Três dos seus quatro avós têm ascendência real registada: João de Abreu Coutinho, pelos senhores de Mafra e Ericeira, pelos Sousa Chichorro e pelos Albuquerque; Maria Judite Lobo Bandeira, por Sancho IV de Castela; e Isabel Cerveira Pinto, de novo pelos senhores de Mafra. Só Gustavo Correia Bastos não tem, nesta base de dados, uma linha até um monarca.',
+      'A casa de Maria Rita. Três dos seus quatro avós têm ascendência real registada: João de Abreu Coutinho, pelos senhores de Mafra e Ericeira, pelos Sousa Chichorro e pelos Albuquerque; Maria Judite Lobo Bandeira, por Sancho IV de Castela e Afonso X, o Sábio; e Isabel Cerveira Pinto, de novo pelos senhores de Mafra. Só Gustavo Correia Bastos não tem, nesta base de dados, uma linha até um monarca.',
     trail: [
       { place: 'Coimbra' },
       { place: 'Mafra e Ericeira' },
