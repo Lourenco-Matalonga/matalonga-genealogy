@@ -1,0 +1,4708 @@
+{
+  "meta": {
+    "subject": "Lourenço Sousa Lopes Matalonga",
+    "timeSpanYears": 1278,
+    "earliestYear": 747,
+    "latestYear": 2025,
+    "totalPeople": 131,
+    "totalLinks": 177,
+    "convergenceAncestorId": "g_221",
+    "anchorId": "g_4140463",
+    "spouseId": "g_371951",
+    "daughterId": "g_4943085",
+    "charlemagneId": "g_33165",
+    "afonsoHenriquesId": "g_1",
+    "lourencoToAfonsoIIIGens": 22,
+    "mariaRitaToAfonsoIIIGens": 23,
+    "lourencoToAfonsoHenriquesGens": 25,
+    "lourencoToCharlemagneGens": 37,
+    "cousinRelationship": "21st cousins once removed (via King D. Afonso III, * 1210)"
+  },
+  "people": [
+    {
+      "id": "g_4140463",
+      "name": "Lourenço Sousa Lopes Matalonga",
+      "birthYear": 1993,
+      "deathYear": null,
+      "house": "matalonga",
+      "generation": 0,
+      "role": "Lineage Anchor · Builder & Former Portugal U20 Rugby International",
+      "bio": "Born 1993 in Portugal. Unites four historic European lineages: Catalan-Portuguese Matalonga y Planas (Terrassa/Egara & Lisbon), Portuguese Royal & Statesman Silva Sanches / Alves Caetano (Arganil), Minho winemaking Nogueira de Sousa Lopes (Vila Nova de Famalicão), and German-Portuguese Pollmann Georgi. Represented Portugal in the U20 World Rugby Trophy (2013) and played for CDUP & CDUL.",
+      "location": "Portugal (Porto / Lisbon)",
+      "verification": "primary_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": true,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/4140463/lourenco-de-sousa-lopes-matalonga/"
+        },
+        {
+          "label": "Família Matalonga (Geneall)",
+          "url": "https://geneall.net/pt/familia/2639/matalonga/"
+        }
+      ],
+      "tags": [
+        "Anchor",
+        "Royal Descent",
+        "Portugal U20 Rugby"
+      ]
+    },
+    {
+      "id": "g_371951",
+      "name": "Maria Rita de Magalhães e Bastos de Abreu Coutinho",
+      "birthYear": 1993,
+      "deathYear": null,
+      "house": "abreu_coutinho",
+      "generation": 0,
+      "role": "Spouse · House of Abreu Coutinho & Telles de Faria Cerveira Bastos",
+      "bio": "Born 1993. Descendant of historic Portuguese noble houses (Abreu Coutinho, Magalhães e Menezes, Lobo Bandeira, Telles de Faria, Correia Bastos, Reymão Nogueira, Cerveira Pinto). Documented descendant of King D. Afonso III (* 1210) in 23 generations via the royal Casa de Sousa Chichorro—making her and Lourenço (22 generations via King D. Dinis) verified 21st cousins once removed.",
+      "location": "Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": true,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/371951/maria-rita-de-magalhaes-e-bastos-de-abreu-coutinho/"
+        },
+        {
+          "label": "Família Abreu Coutinho",
+          "url": "https://geneall.net/pt/familia/20815/abreu-coutinho/"
+        }
+      ],
+      "tags": [
+        "Spouse",
+        "Royal Descent",
+        "Abreu Coutinho"
+      ]
+    },
+    {
+      "id": "g_4943085",
+      "name": "Benedita de Abreu Coutinho Matalonga",
+      "birthYear": 2025,
+      "deathYear": null,
+      "house": "matalonga",
+      "generation": 1,
+      "role": "Daughter · Convergence of Five European Houses & Double Royal Bloodline",
+      "bio": "Born 2025. Reunites two distinct royal Portuguese lineages descended from King D. Afonso III (* 1210) 815 years after King D. Afonso III (* 1210): the paternal Silva Sanches line (23 gens via King D. Dinis & D. Afonso Sanches) and the maternal Abreu Coutinho line (24 gens via D. Martim Afonso Chichorro & Casa de Sousa Chichorro), alongside Catalan Matalonga y Planas, Minho Sousa Lopes, and German Pollmann Georgi.",
+      "location": "Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": true,
+      "isAnchor": true,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/4943085/benedita-de-abreu-coutinho-matalonga/"
+        }
+      ],
+      "tags": [
+        "Next Generation",
+        "Double Royal Convergence"
+      ]
+    },
+    {
+      "id": "p_jose_maria_matalonga",
+      "name": "José Maria Sanches Matalonga y Planas",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "matalonga",
+      "generation": -1,
+      "role": "Father · Paternal Matalonga y Planas & Silva Sanches Bridge",
+      "bio": "Father of Lourenço Sousa Lopes Matalonga. Connects the Catalan-Portuguese Matalonga y Planas industrial family with the Silva Sanches & Alves Caetano lineage of Arganil. Documented in Portuguese commercial registries and the Associação Comercial do Porto.",
+      "location": "Portugal (Porto / Lisbon)",
+      "verification": "primary_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Portuguese Civil Registry (Primary Filiação)",
+          "url": "https://justica.gov.pt/Servicos/Pedir-certidao-de-nascimento"
+        },
+        {
+          "label": "Diário da República / Public Registries",
+          "url": "https://diariodarepublica.pt/"
+        }
+      ],
+      "tags": [
+        "Father",
+        "Royal Descent",
+        "Matalonga y Planas"
+      ]
+    },
+    {
+      "id": "p_joana_georgi_sousa_lopes",
+      "name": "Joana Francisca Georgi de Sousa Lopes Matalonga",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -1,
+      "role": "Mother · Georgi de Sousa Lopes Lineage",
+      "bio": "Mother of Lourenço Sousa Lopes Matalonga (née Joana Francisca Georgi de Sousa Lopes). Unites the northern Portuguese Nogueira de Sousa Lopes industrial & winemaking dynasty of Vila Nova de Famalicão (Quinta do Cruzeiro / Adega Casa da Torre) with the German-Portuguese Pollmann Georgi lineage.",
+      "location": "Portugal (Porto / Vila Nova de Famalicão)",
+      "verification": "primary_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Portuguese Civil Registry (Primary Filiação)",
+          "url": "https://justica.gov.pt/Servicos/Pedir-certidao-de-nascimento"
+        }
+      ],
+      "tags": [
+        "Mother",
+        "Sousa Lopes",
+        "Pollmann Georgi"
+      ]
+    },
+    {
+      "id": "p_maria_isabel_matalonga",
+      "name": "Maria Isabel Sanches Matalonga y Planas",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "matalonga",
+      "generation": -1,
+      "role": "Paternal Aunt · Economist & Senior Portuguese Public Official",
+      "bio": "Economist registered with the Ordem dos Economistas. Served as Executive Board Member (Vogal Executiva) of the COMPETE / QREN Operational Programme, Inspector at the Inspecção-Geral dos Serviços de Justiça, and Ministerial Advisor (Ministry of Science, Technology & Higher Education).",
+      "location": "Lisbon, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Diário da República (Official Gazette)",
+          "url": "https://diariodarepublica.pt/"
+        }
+      ],
+      "tags": [
+        "Paternal Aunt",
+        "Economist",
+        "Public Service"
+      ]
+    },
+    {
+      "id": "g_32348",
+      "name": "Luís Francisco João de Matalonga y Planas",
+      "birthYear": 1920,
+      "deathYear": null,
+      "house": "matalonga",
+      "generation": -2,
+      "role": "Paternal Grandfather · Catalan-Portuguese Textile Industrialist",
+      "bio": "Born 1920. Member of the Catalan-origin Matalonga y Planas family who expanded textile and dyeing operations into Portugal. Co-founder and shareholder of FIAR — Fiandeira de Avelar, S.A.R.L. (April 1959) and Tinturaria Egara, L.da (Vila Nova de Famalicão — named after 'Egara', the ancient Roman name of Terrassa, Catalonia).",
+      "location": "Terrassa (Catalonia) → Lisbon / Avelar / Vila Nova de Famalicão",
+      "verification": "geneall_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/32348/luis-francisco-joao-de-matalonga-y-planas/"
+        },
+        {
+          "label": "Diário do Governo / DRE Corporate Records",
+          "url": "https://diariodarepublica.pt/"
+        }
+      ],
+      "tags": [
+        "Paternal Grandfather",
+        "Catalan Roots",
+        "Textile Industry"
+      ]
+    },
+    {
+      "id": "g_32345",
+      "name": "Fernanda Isabel Alves da Silva Sanches",
+      "birthYear": 1920,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -2,
+      "role": "Paternal Grandmother · Pharmacist & Royal Bloodline Heir",
+      "bio": "Born 1920. Pharmacist recorded in the Sindicato Nacional dos Farmacêuticos. Daughter of Infantry Colonel & Arganil Mayor Álvaro Duarte da Silva Sanches and Arminda das Neves Alves Caetano (older sister of Prime Minister Marcelo Caetano). Carries the verified unbroken royal descent traced in this graph to D. Afonso Henriques, Hugh Capet, Ferdinand I, and Charlemagne (also indexed on Geneall for William I).",
+      "location": "Arganil / Lisbon, Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/32345/fernanda-isabel-alves-da-silva-sanches/"
+        }
+      ],
+      "tags": [
+        "Paternal Grandmother",
+        "Pharmacist",
+        "Royal Descent",
+        "Silva Sanches"
+      ]
+    },
+    {
+      "id": "p_pelegrin_matalonga",
+      "name": "Pelegrín José Jorge Matalonga Planas",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "matalonga",
+      "generation": -2,
+      "role": "Paternal Great-Uncle / Great-Aunt · Matalonga Planas Branch",
+      "bio": "Co-founder & Managing Partner (sócio-gerente) of FIAR — Fiandeira de Avelar, S.A.R.L. (1959) and Tinturaria Egara, L.da in Vila Nova de Famalicão.",
+      "location": "Catalonia / Avelar / Vila Nova de Famalicão",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Diário do Governo / DRE Archives",
+          "url": "https://diariodarepublica.pt/"
+        }
+      ],
+      "tags": [
+        "Catalan Branch",
+        "Tinturaria Egara"
+      ]
+    },
+    {
+      "id": "p_nuria_matalonga",
+      "name": "Núria Matalonga Planas",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "matalonga",
+      "generation": -2,
+      "role": "Paternal Great-Uncle / Great-Aunt · Matalonga Planas Branch",
+      "bio": "Catalan-Portuguese sister of the Matalonga Planas branch, noted in the founding community of Externato Infante de Sagres in Avelar.",
+      "location": "Catalonia / Avelar / Vila Nova de Famalicão",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Diário do Governo / DRE Archives",
+          "url": "https://diariodarepublica.pt/"
+        }
+      ],
+      "tags": [
+        "Catalan Branch",
+        "Tinturaria Egara"
+      ]
+    },
+    {
+      "id": "p_josefa_matalonga",
+      "name": "Josefa Matalonga Planas",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "matalonga",
+      "generation": -2,
+      "role": "Paternal Great-Uncle / Great-Aunt · Matalonga Planas Branch",
+      "bio": "Shareholder in Matalonga Planas textile enterprises in Portugal (Tinturaria Egara / FIAR, Diário do Governo).",
+      "location": "Catalonia / Avelar / Vila Nova de Famalicão",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Diário do Governo / DRE Archives",
+          "url": "https://diariodarepublica.pt/"
+        }
+      ],
+      "tags": [
+        "Catalan Branch",
+        "Tinturaria Egara"
+      ]
+    },
+    {
+      "id": "p_sofia_matalonga",
+      "name": "Sofia Matalonga Planas",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "matalonga",
+      "generation": -2,
+      "role": "Paternal Great-Uncle / Great-Aunt · Matalonga Planas Branch",
+      "bio": "Shareholder in Matalonga Planas textile enterprises in Portugal (Tinturaria Egara / FIAR, Diário do Governo).",
+      "location": "Catalonia / Avelar / Vila Nova de Famalicão",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Diário do Governo / DRE Archives",
+          "url": "https://diariodarepublica.pt/"
+        }
+      ],
+      "tags": [
+        "Catalan Branch",
+        "Tinturaria Egara"
+      ]
+    },
+    {
+      "id": "ctx_terrassa_matalonga",
+      "name": "House of Matalonga of Terrassa (Egara)",
+      "birthYear": 1870,
+      "deathYear": null,
+      "house": "matalonga",
+      "generation": -3,
+      "role": "Catalan Ancestral Origin · Modernist Textile Dynasty",
+      "bio": "Historic Catalan textile and master-builder dynasty of Terrassa (ancient Roman Egara, Vallès Occidental, Barcelona). Commissioned iconic Catalan Modernist landmarks by architect Lluís Muncunill i Parellada: Casa Emili Matalonga (1904, C/ Sant Pau 11), Magatzem Emili Matalonga (1911, C/ Sant Pau 9), and Casa Ramon Matalonga (1870s / remodeled 1914, C/ Topete 68), alongside master builder Pelegrín Matalonga Payeras. The Portuguese branch explicitly honored this origin by naming their Famalicão dyeing company 'Tinturaria Egara'.",
+      "location": "Terrassa (Egara), Catalonia, Spain",
+      "verification": "heritage_context",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Magatzem Emili Matalonga (Viquipèdia)",
+          "url": "https://ca.wikipedia.org/wiki/Magatzem_Emili_Matalonga"
+        },
+        {
+          "label": "Magatzem Emili Matalonga (Arquitectura Modernista)",
+          "url": "https://www.arquitecturamodernista.cat/"
+        }
+      ],
+      "tags": [
+        "Catalan Heritage",
+        "Modernist Architecture",
+        "Terrassa / Egara"
+      ]
+    },
+    {
+      "id": "g_32341",
+      "name": "Álvaro Duarte da Silva Sanches",
+      "birthYear": 1895,
+      "deathYear": 1972,
+      "house": "silva_sanches",
+      "generation": -3,
+      "role": "Paternal Great-Grandfather · Infantry Colonel & Mayor of Arganil (1956–1966)",
+      "bio": "Born 1895, died 1972. Portuguese Army Infantry Colonel, civic philanthropist, and President of the Municipal Chamber of Arganil (1956–1966). Brother-in-law of Prime Minister Marcelo Caetano and father of Minister Rui Sanches and Fernanda Isabel Alves da Silva Sanches.",
+      "location": "Arganil, Coimbra, Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/32341/alvaro-duarte-da-silva-sanches/"
+        },
+        {
+          "label": "Wikipedia (PT)",
+          "url": "https://pt.wikipedia.org/wiki/%C3%81lvaro_Duarte_da_Silva_Sanches"
+        }
+      ],
+      "tags": [
+        "Mayor of Arganil",
+        "Infantry Colonel",
+        "Royal Descent"
+      ]
+    },
+    {
+      "id": "g_32340",
+      "name": "Arminda das Neves Alves Caetano",
+      "birthYear": 1891,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -3,
+      "role": "Paternal Great-Grandmother · Older Sister of Prime Minister Marcelo Caetano",
+      "bio": "Born 1891 (Arminda da Conceição das Neves Alves Caetano). Eldest sister of Marcelo Caetano (1906–1980), Prime Minister of Portugal (1968–1974). Married Colonel Álvaro Duarte da Silva Sanches.",
+      "location": "Lisbon / Arganil, Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/32340/arminda-das-neves-alves-caetano/"
+        },
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/32340/arminda-das-neves-alves-caetano/"
+        }
+      ],
+      "tags": [
+        "Sister of Marcelo Caetano",
+        "Alves Caetano"
+      ]
+    },
+    {
+      "id": "g_32383",
+      "name": "Manuel Joaquim Duarte",
+      "birthYear": 1870,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -4,
+      "role": "Generation 4 Ancestor · Silva Sanches / Alves Caetano",
+      "bio": "Documented ancestor in Lourenço's paternal grandmother lineage (Geneall verified). Carries a Geneall royal-lineage badge (full intermediate royal chain not expanded in this dataset).",
+      "location": "Beira / Arganil / Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/32383/manuel-joaquim-duarte/"
+        }
+      ],
+      "tags": [
+        "Silva Sanches"
+      ]
+    },
+    {
+      "id": "g_32382",
+      "name": "Maria dos Prazeres da Silva Sanches",
+      "birthYear": 1870,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -4,
+      "role": "Generation 4 Ancestor · Silva Sanches / Alves Caetano",
+      "bio": "Documented ancestor in Lourenço's paternal grandmother lineage (Geneall verified). Verified royal descendant.",
+      "location": "Beira / Arganil / Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/32382/maria-dos-prazeres-da-silva-sanches/"
+        }
+      ],
+      "tags": [
+        "Silva Sanches"
+      ]
+    },
+    {
+      "id": "g_32343",
+      "name": "José Maria Alves Caetano",
+      "birthYear": 1863,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -4,
+      "role": "Generation 4 Ancestor · Silva Sanches / Alves Caetano",
+      "bio": "Documented ancestor in Lourenço's paternal grandmother lineage (Geneall verified).",
+      "location": "Beira / Arganil / Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/32343/jose-maria-alves-caetano/"
+        }
+      ],
+      "tags": [
+        "Alves Caetano"
+      ]
+    },
+    {
+      "id": "g_32344",
+      "name": "Josefa Maria das Neves",
+      "birthYear": 1859,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -4,
+      "role": "Generation 4 Ancestor · Silva Sanches / Alves Caetano",
+      "bio": "Documented ancestor in Lourenço's paternal grandmother lineage (Geneall verified).",
+      "location": "Beira / Arganil / Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/32344/josefa-maria-das-neves/"
+        }
+      ],
+      "tags": [
+        "Alves Caetano"
+      ]
+    },
+    {
+      "id": "g_32380",
+      "name": "Júlio Gomes da Silva Sanches",
+      "birthYear": 1840,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -5,
+      "role": "Generation 5 Ancestor · Silva Sanches / Alves Caetano",
+      "bio": "Documented ancestor in Lourenço's paternal grandmother lineage (Geneall verified). Verified royal descendant.",
+      "location": "Beira / Arganil / Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/32380/julio-gomes-da-silva-sanches/"
+        }
+      ],
+      "tags": [
+        "Silva Sanches"
+      ]
+    },
+    {
+      "id": "g_32381",
+      "name": "Maria Rita de Jesus",
+      "birthYear": 1840,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -5,
+      "role": "Generation 5 Ancestor · Silva Sanches / Alves Caetano",
+      "bio": "Documented ancestor in Lourenço's paternal grandmother lineage (Geneall verified). Carries a Geneall royal-lineage badge (full intermediate royal chain not expanded in this dataset).",
+      "location": "Beira / Arganil / Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/32381/maria-rita-de-jesus/"
+        }
+      ],
+      "tags": [
+        "Alves Caetano"
+      ]
+    },
+    {
+      "id": "g_63934",
+      "name": "Albino Alves Caetano",
+      "birthYear": 1825,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -5,
+      "role": "Generation 5 Ancestor · Silva Sanches / Alves Caetano",
+      "bio": "Documented ancestor in Lourenço's paternal grandmother lineage (Geneall verified).",
+      "location": "Beira / Arganil / Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/63934/albino-alves-caetano/"
+        }
+      ],
+      "tags": [
+        "Alves Caetano"
+      ]
+    },
+    {
+      "id": "g_63935",
+      "name": "Ana Rita de Almeida",
+      "birthYear": 1831,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -5,
+      "role": "Generation 5 Ancestor · Silva Sanches / Alves Caetano",
+      "bio": "Documented ancestor in Lourenço's paternal grandmother lineage (Geneall verified).",
+      "location": "Beira / Arganil / Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/63935/ana-rita-de-almeida/"
+        }
+      ],
+      "tags": [
+        "Alves Caetano"
+      ]
+    },
+    {
+      "id": "g_216953",
+      "name": "Joaquim das Neves",
+      "birthYear": 1831,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -5,
+      "role": "Generation 5 Ancestor · Silva Sanches / Alves Caetano",
+      "bio": "Documented ancestor in Lourenço's paternal grandmother lineage (Geneall verified).",
+      "location": "Beira / Arganil / Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/216953/joaquim-das-neves/"
+        }
+      ],
+      "tags": [
+        "Alves Caetano"
+      ]
+    },
+    {
+      "id": "g_216954",
+      "name": "Ana Maria da Conceição",
+      "birthYear": 1830,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -5,
+      "role": "Generation 5 Ancestor · Silva Sanches / Alves Caetano",
+      "bio": "Documented ancestor in Lourenço's paternal grandmother lineage (Geneall verified).",
+      "location": "Beira / Arganil / Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/216954/ana-maria-da-conceicao/"
+        }
+      ],
+      "tags": [
+        "Alves Caetano"
+      ]
+    },
+    {
+      "id": "g_32379",
+      "name": "Manuel Gomes da Silva",
+      "birthYear": 1820,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -6,
+      "role": "Generation 6 Ancestor · Silva Sanches / Alves Caetano",
+      "bio": "Documented ancestor in Lourenço's paternal grandmother lineage (Geneall verified). Carries a Geneall royal-lineage badge (full intermediate royal chain not expanded in this dataset).",
+      "location": "Beira / Arganil / Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/32379/manuel-gomes-da-silva/"
+        }
+      ],
+      "tags": [
+        "Silva Sanches"
+      ]
+    },
+    {
+      "id": "g_32378",
+      "name": "Maria José Sanches da Rocha",
+      "birthYear": 1820,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -6,
+      "role": "Generation 6 Ancestor · Silva Sanches / Alves Caetano",
+      "bio": "Verified ancestor in the unbroken Geneall bloodline connecting Lourenço's Silva Sanches branch to the founding Kings of Portugal.",
+      "location": "Beira / Arganil / Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/32378/maria-jose-sanches-da-rocha/"
+        }
+      ],
+      "tags": [
+        "Silva Sanches",
+        "Royal Bloodline"
+      ]
+    },
+    {
+      "id": "g_63932",
+      "name": "Manuel Alves Caetano",
+      "birthYear": 1800,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -6,
+      "role": "Generation 6 Ancestor · Silva Sanches / Alves Caetano",
+      "bio": "Documented ancestor in Lourenço's paternal grandmother lineage (Geneall verified).",
+      "location": "Beira / Arganil / Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/63932/manuel-alves-caetano/"
+        }
+      ],
+      "tags": [
+        "Alves Caetano"
+      ]
+    },
+    {
+      "id": "g_63933",
+      "name": "Joaquina Barata",
+      "birthYear": 1805,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -6,
+      "role": "Generation 6 Ancestor · Silva Sanches / Alves Caetano",
+      "bio": "Documented ancestor in Lourenço's paternal grandmother lineage (Geneall verified).",
+      "location": "Beira / Arganil / Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/63933/joaquina-barata/"
+        }
+      ],
+      "tags": [
+        "Alves Caetano"
+      ]
+    },
+    {
+      "id": "g_216955",
+      "name": "Manuel de Almeida",
+      "birthYear": 1803,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -6,
+      "role": "Generation 6 Ancestor · Silva Sanches / Alves Caetano",
+      "bio": "Documented ancestor in Lourenço's paternal grandmother lineage (Geneall verified).",
+      "location": "Beira / Arganil / Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/216955/manuel-de-almeida/"
+        }
+      ],
+      "tags": [
+        "Alves Caetano"
+      ]
+    },
+    {
+      "id": "g_216956",
+      "name": "Joaquina Maria",
+      "birthYear": 1805,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -6,
+      "role": "Generation 6 Ancestor · Silva Sanches / Alves Caetano",
+      "bio": "Documented ancestor in Lourenço's paternal grandmother lineage (Geneall verified).",
+      "location": "Beira / Arganil / Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/216956/joaquina-maria/"
+        }
+      ],
+      "tags": [
+        "Alves Caetano"
+      ]
+    },
+    {
+      "id": "g_216957",
+      "name": "Pedro Gomes",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -6,
+      "role": "Generation 6 Ancestor · Silva Sanches / Alves Caetano",
+      "bio": "Documented ancestor in Lourenço's paternal grandmother lineage (Geneall verified).",
+      "location": "Beira / Arganil / Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/216957/pedro-gomes/"
+        }
+      ],
+      "tags": [
+        "Alves Caetano"
+      ]
+    },
+    {
+      "id": "g_216958",
+      "name": "Maria das Neves",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -6,
+      "role": "Generation 6 Ancestor · Silva Sanches / Alves Caetano",
+      "bio": "Documented ancestor in Lourenço's paternal grandmother lineage (Geneall verified).",
+      "location": "Beira / Arganil / Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/216958/maria-das-neves/"
+        }
+      ],
+      "tags": [
+        "Alves Caetano"
+      ]
+    },
+    {
+      "id": "g_216959",
+      "name": "António Estevão",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -6,
+      "role": "Generation 6 Ancestor · Silva Sanches / Alves Caetano",
+      "bio": "Documented ancestor in Lourenço's paternal grandmother lineage (Geneall verified).",
+      "location": "Beira / Arganil / Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/216959/antonio-estevao/"
+        }
+      ],
+      "tags": [
+        "Alves Caetano"
+      ]
+    },
+    {
+      "id": "g_216960",
+      "name": "Josefa Maria",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -6,
+      "role": "Generation 6 Ancestor · Silva Sanches / Alves Caetano",
+      "bio": "Documented ancestor in Lourenço's paternal grandmother lineage (Geneall verified).",
+      "location": "Beira / Arganil / Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/216960/josefa-maria/"
+        }
+      ],
+      "tags": [
+        "Alves Caetano"
+      ]
+    },
+    {
+      "id": "g_12287",
+      "name": "Rui Alves da Silva Sanches",
+      "birthYear": 1919,
+      "deathYear": 2009,
+      "house": "silva_sanches",
+      "generation": -2,
+      "role": "Paternal Great-Uncle · Minister of Public Works of Portugal (1968–1974)",
+      "bio": "Civil engineer and Portuguese statesman (1919–2009). Older brother of Fernanda Isabel Alves da Silva Sanches and nephew of Marcelo Caetano. Served as Portugal's Minister of Public Works (Ministro das Obras Públicas) and Minister of Communications.",
+      "location": "Lisbon, Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/12287/rui-sanches/"
+        },
+        {
+          "label": "Wikipedia (PT)",
+          "url": "https://pt.wikipedia.org/wiki/Rui_Sanches"
+        }
+      ],
+      "tags": [
+        "Minister of Public Works",
+        "Paternal Great-Uncle",
+        "Historical Statesman"
+      ]
+    },
+    {
+      "id": "g_32342",
+      "name": "Marcelo José das Neves Alves Caetano",
+      "birthYear": 1906,
+      "deathYear": 1980,
+      "house": "silva_sanches",
+      "generation": -3,
+      "role": "Paternal Great-Great-Uncle · Prime Minister of Portugal (1968–1974)",
+      "bio": "Born 1906 in Lisbon, died 1980 in Rio de Janeiro. Jurist, professor of law, rector of the University of Lisbon, and Prime Minister of Portugal (Presidente do Conselho de Ministros, 1968–1974). Younger brother of Lourenço's paternal great-grandmother Arminda das Neves Alves Caetano.",
+      "location": "Lisbon, Portugal → Rio de Janeiro, Brazil",
+      "verification": "geneall_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/32342/marcelo-caetano/"
+        },
+        {
+          "label": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Marcelo_Caetano"
+        }
+      ],
+      "tags": [
+        "Prime Minister of Portugal",
+        "Great-Great-Uncle",
+        "Historical Figure"
+      ]
+    },
+    {
+      "id": "p_julio_liberal_minister",
+      "name": "Júlio Gomes da Silva Sanches (1802–1866)",
+      "birthYear": 1802,
+      "deathYear": 1866,
+      "house": "silva_sanches",
+      "generation": -7,
+      "role": "Collateral Ancestor (6x Great-Uncle) · Liberal Minister of the Kingdom & Pair of the Realm",
+      "bio": "Born 1802 in Gumiei (Viseu), died 1866 in Lisbon. Hero of the Liberal Wars (Ilha Terceira), President of the Chamber of Deputies, Minister of the Kingdom under Sá da Bandeira, Counselor of State, President of the Lisbon Court of Appeal, and Pair of the Realm (1853). His widow was created 1st Condessa de Silva Sanches in 1871.",
+      "location": "Viseu / Lisbon, Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/32374/julio-gomes-da-silva-sanches/"
+        },
+        {
+          "label": "Wikipedia (PT)",
+          "url": "https://pt.wikipedia.org/wiki/J%C3%BAlio_Gomes_da_Silva_Sanches"
+        }
+      ],
+      "tags": [
+        "Minister of the Kingdom",
+        "Pair of the Realm",
+        "Liberal Wars"
+      ]
+    },
+    {
+      "id": "g_32376",
+      "name": "Maria Rosa Machado Sanches da Rocha",
+      "birthYear": 1800,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -7,
+      "role": "Generation 7 Royal Lineage Ancestor",
+      "bio": "Verified ancestor in the unbroken Geneall bloodline connecting Lourenço's Silva Sanches branch to the founding Kings of Portugal.",
+      "location": "Portugal / Iberia",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/32376/maria-rosa-machado-sanches-da-rocha/"
+        }
+      ],
+      "tags": [
+        "Royal Bloodline"
+      ]
+    },
+    {
+      "id": "g_32372",
+      "name": "Manuel Gomes da Silva Sanches",
+      "birthYear": 1762,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -8,
+      "role": "Generation 8 Royal Lineage Ancestor",
+      "bio": "Verified ancestor in the unbroken Geneall bloodline connecting Lourenço's Silva Sanches branch to the founding Kings of Portugal.",
+      "location": "Portugal / Iberia",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/32372/manuel-gomes-da-silva-sanches/"
+        }
+      ],
+      "tags": [
+        "Royal Bloodline"
+      ]
+    },
+    {
+      "id": "g_32370",
+      "name": "José Gomes da Silva Sanches",
+      "birthYear": 1700,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -9,
+      "role": "Generation 9 Royal Lineage Ancestor",
+      "bio": "Verified ancestor in the unbroken Geneall bloodline connecting Lourenço's Silva Sanches branch to the founding Kings of Portugal.",
+      "location": "Portugal / Iberia",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/32370/jose-gomes-da-silva-sanches/"
+        }
+      ],
+      "tags": [
+        "Royal Bloodline"
+      ]
+    },
+    {
+      "id": "g_32368",
+      "name": "Maria Gomes Sanches",
+      "birthYear": 1670,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -10,
+      "role": "Generation 10 Royal Lineage Ancestor",
+      "bio": "Verified ancestor in the unbroken Geneall bloodline connecting Lourenço's Silva Sanches branch to the founding Kings of Portugal.",
+      "location": "Portugal / Iberia",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/32368/maria-gomes-sanches/"
+        }
+      ],
+      "tags": [
+        "Royal Bloodline"
+      ]
+    },
+    {
+      "id": "g_32366",
+      "name": "Manuel Sanches",
+      "birthYear": 1640,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -11,
+      "role": "Generation 11 Royal Lineage Ancestor",
+      "bio": "Verified ancestor in the unbroken Geneall bloodline connecting Lourenço's Silva Sanches branch to the founding Kings of Portugal.",
+      "location": "Portugal / Iberia",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/32366/manuel-sanches/"
+        }
+      ],
+      "tags": [
+        "Royal Bloodline"
+      ]
+    },
+    {
+      "id": "g_32364",
+      "name": "António Sanches da Veiga",
+      "birthYear": 1605,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -12,
+      "role": "Generation 12 Royal Lineage Ancestor",
+      "bio": "Verified ancestor in the unbroken Geneall bloodline connecting Lourenço's Silva Sanches branch to the founding Kings of Portugal.",
+      "location": "Portugal / Iberia",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/32364/antonio-sanches-da-veiga/"
+        }
+      ],
+      "tags": [
+        "Royal Bloodline"
+      ]
+    },
+    {
+      "id": "g_32362",
+      "name": "António Sanches",
+      "birthYear": 1580,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -13,
+      "role": "Generation 13 Royal Lineage Ancestor",
+      "bio": "Verified ancestor in the unbroken Geneall bloodline connecting Lourenço's Silva Sanches branch to the founding Kings of Portugal.",
+      "location": "Portugal / Iberia",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/32362/antonio-sanches/"
+        }
+      ],
+      "tags": [
+        "Royal Bloodline"
+      ]
+    },
+    {
+      "id": "g_32360",
+      "name": "Francisco Sanches",
+      "birthYear": 1545,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -14,
+      "role": "Generation 14 Royal Lineage Ancestor",
+      "bio": "Verified ancestor in the unbroken Geneall bloodline connecting Lourenço's Silva Sanches branch to the founding Kings of Portugal.",
+      "location": "Portugal / Iberia",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/32360/francisco-sanches/"
+        }
+      ],
+      "tags": [
+        "Royal Bloodline"
+      ]
+    },
+    {
+      "id": "g_31817",
+      "name": "Catarina Álvares Sanches",
+      "birthYear": 1525,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -15,
+      "role": "Generation 15 Royal Lineage Ancestor",
+      "bio": "Verified ancestor in the unbroken Geneall bloodline connecting Lourenço's Silva Sanches branch to the founding Kings of Portugal.",
+      "location": "Portugal / Iberia",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/31817/catarina-alvares-sanches/"
+        }
+      ],
+      "tags": [
+        "Royal Bloodline"
+      ]
+    },
+    {
+      "id": "g_31813",
+      "name": "D. Gil Alvarez Sanchez",
+      "birthYear": 1460,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -16,
+      "role": "Generation 16 Royal Lineage Ancestor",
+      "bio": "Verified ancestor in the unbroken Geneall bloodline connecting Lourenço's Silva Sanches branch to the founding Kings of Portugal.",
+      "location": "Portugal / Iberia",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/31813/d-gil-alvarez-sanchez/"
+        }
+      ],
+      "tags": [
+        "Royal Bloodline"
+      ]
+    },
+    {
+      "id": "g_31810",
+      "name": "D. Maria Gil de Prades",
+      "birthYear": 1420,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -17,
+      "role": "Generation 17 Royal Lineage Ancestor",
+      "bio": "Verified ancestor in the unbroken Geneall bloodline connecting Lourenço's Silva Sanches branch to the founding Kings of Portugal.",
+      "location": "Portugal / Iberia",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/31810/d-maria-gil-de-prades/"
+        }
+      ],
+      "tags": [
+        "Royal Bloodline"
+      ]
+    },
+    {
+      "id": "g_19337",
+      "name": "D. Pedro Gil de Albuquerque",
+      "birthYear": 1350,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -18,
+      "role": "Generation 18 Royal Lineage Ancestor",
+      "bio": "Verified ancestor in the unbroken Geneall bloodline connecting Lourenço's Silva Sanches branch to the founding Kings of Portugal.",
+      "location": "Portugal / Iberia",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/19337/d-pedro-gil-de-albuquerque/"
+        }
+      ],
+      "tags": [
+        "Royal Bloodline"
+      ]
+    },
+    {
+      "id": "g_689",
+      "name": "D. João Afonso de Albuquerque, o do Ataúde, 6º senhor de Albuquerque",
+      "birthYear": 1310,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -19,
+      "role": "6º Senhor de Albuquerque · Chancellor & Tutor of King Pedro I of Castile",
+      "bio": "Known as 'o do Ataúde' (c. 1310–1354). One of the most powerful Iberian magnates of the 14th century, Grand Chancellor of Castile and mentor to King Pedro I.",
+      "location": "Portugal / Castile",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/689/d-joao-afonso-de-albuquerque-o-do-ataude-6o-senhor-de-albuquerque/"
+        }
+      ],
+      "tags": [
+        "Royal Bloodline"
+      ]
+    },
+    {
+      "id": "g_482",
+      "name": "D. Afonso Sanches",
+      "birthYear": 1289,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -20,
+      "role": "Lord of Albuquerque · Royal Troubadour & Eldest Son of King D. Dinis",
+      "bio": "Born 1289, died 1329. Favorite eldest son of King D. Dinis of Portugal, renowned medieval Galician-Portuguese troubadour, founder of the Monastery of Santa Clara in Vila do Conde.",
+      "location": "Portugal / Albuquerque",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/482/d-afonso-sanches/"
+        }
+      ],
+      "tags": [
+        "Royal Bloodline"
+      ]
+    },
+    {
+      "id": "g_409",
+      "name": "D. Dinis, rei de Portugal",
+      "birthYear": 1261,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -21,
+      "role": "6th King of Portugal ('O Lavrador', r. 1279–1325)",
+      "bio": "Born 1261, died 1325. Poet-King, founder of the University of Coimbra (1290), creator of the Portuguese Navy and Order of Christ, and architect of the Leiria Pine Forest.",
+      "location": "Coimbra / Lisbon, Kingdom of Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/409/d-dinis-rei-de-portugal/"
+        }
+      ],
+      "tags": [
+        "Royal Bloodline",
+        "King of Portugal"
+      ]
+    },
+    {
+      "id": "g_221",
+      "name": "D. Afonso III, rei de Portugal",
+      "birthYear": 1210,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -22,
+      "role": "5th King of Portugal ('O Bolonhês', r. 1248–1279) · CONVERGENCE ANCESTOR",
+      "bio": "Born 1210, died 1279. Completed the Portuguese Reconquista by taking the Algarve (1249) and moved the capital to Lisbon. EXACT CONVERGENCE POINT of Lourenço (22 generations via King D. Dinis & Silva Sanches) and Maria Rita (23 generations via D. Martim Afonso Chichorro & Abreu Coutinho) — verified 21st cousins once removed!",
+      "location": "Coimbra / Lisbon, Kingdom of Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": true,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/221/d-afonso-iii-rei-de-portugal/"
+        }
+      ],
+      "tags": [
+        "Royal Bloodline",
+        "King of Portugal",
+        "Royal Convergence Hub"
+      ]
+    },
+    {
+      "id": "g_168",
+      "name": "D. Afonso II, rei de Portugal",
+      "birthYear": 1185,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -23,
+      "role": "3rd King of Portugal ('O Gordo', r. 1211–1223)",
+      "bio": "Born 1185, died 1223. Convened the first Portuguese Cortes (1211) and issued the earliest written general laws of the Portuguese Kingdom.",
+      "location": "Coimbra, Kingdom of Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/168/d-afonso-ii-rei-de-portugal/"
+        }
+      ],
+      "tags": [
+        "Royal Bloodline",
+        "King of Portugal"
+      ]
+    },
+    {
+      "id": "g_136",
+      "name": "D. Sancho I, rei de Portugal",
+      "birthYear": 1154,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -24,
+      "role": "2nd King of Portugal ('O Povoador', r. 1185–1211)",
+      "bio": "Born 1154, died 1211. Known as 'The Populator' for chartering towns across the newly founded Portuguese kingdom and expanding southward.",
+      "location": "Coimbra, Kingdom of Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/136/d-sancho-i-rei-de-portugal/"
+        }
+      ],
+      "tags": [
+        "Royal Bloodline",
+        "King of Portugal"
+      ]
+    },
+    {
+      "id": "g_1",
+      "name": "D. Afonso Henriques, rei de Portugal",
+      "birthYear": 1109,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -25,
+      "role": "1st King & Founder of Portugal ('O Conquistador', r. 1139–1185)",
+      "bio": "Born 1109, died 1185. Victor of São Mamede (1128) and Ourique (1139), conqueror of Santarém and Lisbon (1147), and founding monarch of the Kingdom of Portugal.",
+      "location": "Guimarães / Coimbra, Kingdom of Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/1/d-afonso-henriques-rei-de-portugal/"
+        }
+      ],
+      "tags": [
+        "Royal Bloodline",
+        "King of Portugal"
+      ]
+    },
+    {
+      "id": "g_40",
+      "name": "Henrique de Borgonha, conde de Portugal",
+      "birthYear": 1069,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -26,
+      "role": "Count of Portugal (1069–1112)",
+      "bio": "Burgundian Capetian nobleman who received the County of Portugal from King Afonso VI of León and fathered D. Afonso Henriques.",
+      "location": "Dijon (Burgundy) → Guimarães (Portugal)",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/40/henrique-de-borgonha-conde-de-portugal/"
+        }
+      ],
+      "tags": [
+        "Medieval Royalty"
+      ]
+    },
+    {
+      "id": "g_29",
+      "name": "Henri, duque da Borgonha",
+      "birthYear": 1035,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -27,
+      "role": "Generation 27 Medieval European Ancestor",
+      "bio": "Verified medieval European royal/ducal ancestor linking the Portuguese House of Burgundy to the Capetian and Carolingian empires.",
+      "location": "Burgundy / Francia / Iberia",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/29/henri-duque-da-borgonha/"
+        }
+      ],
+      "tags": [
+        "Medieval Royalty"
+      ]
+    },
+    {
+      "id": "g_17",
+      "name": "Roberto I o Velho, duque de Borgonha",
+      "birthYear": 1011,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -28,
+      "role": "Generation 28 Medieval European Ancestor",
+      "bio": "Verified medieval European royal/ducal ancestor linking the Portuguese House of Burgundy to the Capetian and Carolingian empires.",
+      "location": "Burgundy / Francia / Iberia",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/17/roberto-i-o-velho-duque-de-borgonha/"
+        }
+      ],
+      "tags": [
+        "Medieval Royalty"
+      ]
+    },
+    {
+      "id": "g_7",
+      "name": "Roberto II o Piedoso, rei dos Francos",
+      "birthYear": 972,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -29,
+      "role": "Generation 29 Medieval European Ancestor",
+      "bio": "Verified medieval European royal/ducal ancestor linking the Portuguese House of Burgundy to the Capetian and Carolingian empires.",
+      "location": "Burgundy / Francia / Iberia",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/7/roberto-ii-o-piedoso-rei-dos-francos/"
+        }
+      ],
+      "tags": [
+        "Medieval Royalty"
+      ]
+    },
+    {
+      "id": "g_5",
+      "name": "Hugo I Capeto, rei de França",
+      "birthYear": 941,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -30,
+      "role": "King of France (r. 987–996) · Founder of the Capetian Dynasty",
+      "bio": "Born 941, died 996. Elected King of the Franks in 987, establishing the Capetian dynasty that ruled France and Portugal's House of Burgundy for centuries.",
+      "location": "Paris, Kingdom of France",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/5/hugo-i-capeto-rei-de-franca/"
+        }
+      ],
+      "tags": [
+        "Medieval Royalty",
+        "King of France"
+      ]
+    },
+    {
+      "id": "g_7678",
+      "name": "Hugues le Grand, marquês de Neustrie, duque de França",
+      "birthYear": 895,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -31,
+      "role": "Generation 31 Medieval European Ancestor",
+      "bio": "Verified medieval European royal/ducal ancestor linking the Portuguese House of Burgundy to the Capetian and Carolingian empires.",
+      "location": "Burgundy / Francia / Iberia",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/7678/hugues-le-grand-marques-de-neustrie-duque-de-franca/"
+        }
+      ],
+      "tags": [
+        "Medieval Royalty"
+      ]
+    },
+    {
+      "id": "g_11621",
+      "name": "Beatrice de Vermandois",
+      "birthYear": 880,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -32,
+      "role": "Generation 32 Medieval European Ancestor",
+      "bio": "Verified medieval European royal/ducal ancestor linking the Portuguese House of Burgundy to the Capetian and Carolingian empires.",
+      "location": "Burgundy / Francia / Iberia",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/11621/beatrice-de-vermandois/"
+        }
+      ],
+      "tags": [
+        "Medieval Royalty"
+      ]
+    },
+    {
+      "id": "g_42244",
+      "name": "Herbert I, conde de Vermandois",
+      "birthYear": 840,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -33,
+      "role": "Generation 33 Medieval European Ancestor",
+      "bio": "Verified medieval European royal/ducal ancestor linking the Portuguese House of Burgundy to the Capetian and Carolingian empires.",
+      "location": "Burgundy / Francia / Iberia",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/42244/herbert-i-conde-de-vermandois/"
+        }
+      ],
+      "tags": [
+        "Medieval Royalty"
+      ]
+    },
+    {
+      "id": "g_42243",
+      "name": "Pépin II, comte de Vermandois",
+      "birthYear": 818,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -34,
+      "role": "Generation 34 Medieval European Ancestor",
+      "bio": "Verified medieval European royal/ducal ancestor linking the Portuguese House of Burgundy to the Capetian and Carolingian empires.",
+      "location": "Burgundy / Francia / Iberia",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/42243/pepin-ii-comte-de-vermandois/"
+        }
+      ],
+      "tags": [
+        "Medieval Royalty"
+      ]
+    },
+    {
+      "id": "g_42241",
+      "name": "Bernardo, rei de Itália",
+      "birthYear": 795,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -35,
+      "role": "Generation 35 Medieval European Ancestor",
+      "bio": "Verified medieval European royal/ducal ancestor linking the Portuguese House of Burgundy to the Capetian and Carolingian empires.",
+      "location": "Burgundy / Francia / Iberia",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/42241/bernardo-rei-de-italia/"
+        }
+      ],
+      "tags": [
+        "Medieval Royalty"
+      ]
+    },
+    {
+      "id": "g_33166",
+      "name": "Pepino I, rei de Itália",
+      "birthYear": 773,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -36,
+      "role": "Generation 36 Medieval European Ancestor",
+      "bio": "Verified medieval European royal/ducal ancestor linking the Portuguese House of Burgundy to the Capetian and Carolingian empires.",
+      "location": "Burgundy / Francia / Iberia",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/33166/pepino-i-rei-de-italia/"
+        }
+      ],
+      "tags": [
+        "Medieval Royalty"
+      ]
+    },
+    {
+      "id": "g_33165",
+      "name": "Carlos Magno, Imperador Romano-Germânico",
+      "birthYear": 747,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -37,
+      "role": "Charlemagne · King of the Franks & First Holy Roman Emperor (747–814)",
+      "bio": "Born c. 747, died 814 in Aachen. United Western and Central Europe for the first time since the fall of Rome, sparking the Carolingian Renaissance. Verified 37 generations above Lourenço!",
+      "location": "Aachen, Carolingian Empire",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/33165/carlos-magno-imperador-romano-germanico/"
+        }
+      ],
+      "tags": [
+        "Medieval Royalty",
+        "Holy Roman Emperor"
+      ]
+    },
+    {
+      "id": "g_42",
+      "name": "Teresa de Leão, condessa de Portugal",
+      "birthYear": 1080,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -26,
+      "role": "Countess & Queen-Regent of Portugal (1080–1130)",
+      "bio": "Daughter of King Afonso VI of León & Castile and mother of D. Afonso Henriques, ruling Portugal after Count Henrique's death.",
+      "location": "León → Guimarães (Portugal)",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/42/teresa-de-leao-condessa-de-portugal/"
+        }
+      ],
+      "tags": [
+        "Medieval Royalty"
+      ]
+    },
+    {
+      "id": "g_30",
+      "name": "Afonso VI, rei de Leão e Castela",
+      "birthYear": 1039,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -27,
+      "role": "Generation 27 Medieval European Ancestor",
+      "bio": "Verified medieval European royal/ducal ancestor linking the Portuguese House of Burgundy to the Capetian and Carolingian empires.",
+      "location": "Burgundy / Francia / Iberia",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/30/afonso-vi-rei-de-leao-e-castela/"
+        }
+      ],
+      "tags": [
+        "Medieval Royalty"
+      ]
+    },
+    {
+      "id": "g_16",
+      "name": "Fernando I o Magno, rei de Leão e Castela",
+      "birthYear": 1016,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -28,
+      "role": "King of León & Castile ('The Great', 1016–1065)",
+      "bio": "First monarch to unite León and Castile and expand Christian Iberia southward toward Coimbra.",
+      "location": "León / Castile, Spain",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/16/fernando-i-o-magno-rei-de-leao-e-castela/"
+        }
+      ],
+      "tags": [
+        "Medieval Royalty",
+        "King of León & Castile"
+      ]
+    },
+    {
+      "id": "p_karin_pollmann_georgi",
+      "name": "Karin Pollmann Georgi de Sousa Lopes",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "pollmann_georgi",
+      "generation": -2,
+      "role": "Maternal Grandmother · Co-Founder, Sociedade Agrícola da Casa do Cruzeiro (1971)",
+      "bio": "German-Portuguese matriarch of the Georgi de Sousa Lopes branch. Listed in the Diário da República (May 11, 1971) among the founding shareholders of Sociedade Agrícola da Casa do Cruzeiro, S.A.R.L. (established April 12, 1971 in Vila Nova de Famalicão & Lisbon) alongside the Nogueira de Sousa Lopes family.",
+      "location": "Germany → Vila Nova de Famalicão / Porto / Lisbon",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Diário da República (11 May 1971, p. 110)",
+          "url": "https://files.diariodarepublica.pt/gratuitos/3s/1971/05/1971d110s000.pdf"
+        }
+      ],
+      "tags": [
+        "Maternal Grandmother",
+        "Pollmann Georgi",
+        "Casa do Cruzeiro"
+      ]
+    },
+    {
+      "id": "p_sousa_lopes_grandfather",
+      "name": "Nogueira de Sousa Lopes (Maternal Grandfather · Casa do Cruzeiro Branch)",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -2,
+      "role": "Maternal Grandfather · Nogueira de Sousa Lopes Dynasty (Vila Nova de Famalicão)",
+      "bio": "Son of industrialist & winegrower Manuel de Sousa Lopes and Elvira Melo Nogueira de Sousa Lopes, belonging to the generation of brothers (Manuel Artur, Manuel Francisco, and Manuel José Nogueira de Sousa Lopes) who incorporated Sociedade Agrícola da Casa do Cruzeiro, S.A.R.L. on April 12, 1971 together with Karin Pollmann Georgi de Sousa Lopes.",
+      "location": "Louro, Vila Nova de Famalicão / Porto, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Diário da República (11 May 1971)",
+          "url": "https://files.diariodarepublica.pt/gratuitos/3s/1971/05/1971d110s000.pdf"
+        },
+        {
+          "label": "Adega Casa da Torre — Family History",
+          "url": "https://www.adegacasadatorre.com/"
+        }
+      ],
+      "tags": [
+        "Maternal Grandfather",
+        "Sousa Lopes",
+        "Vinho Verde Estate"
+      ]
+    },
+    {
+      "id": "p_catarina_georgi_sousa_lopes",
+      "name": "Catarina Georgi de Sousa Lopes Carmona",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -1,
+      "role": "Maternal Aunt · Georgi de Sousa Lopes Branch",
+      "bio": "Recorded in Portuguese official records (Diário da República) bearing the distinctive compound maternal surname Georgi de Sousa Lopes.",
+      "location": "Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Diário da República",
+          "url": "https://diariodarepublica.pt/"
+        }
+      ],
+      "tags": [
+        "Maternal Branch",
+        "Georgi de Sousa Lopes"
+      ]
+    },
+    {
+      "id": "p_dinis_georgi_sousa_lopes",
+      "name": "Dinis Georgi de Sousa Lopes",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -1,
+      "role": "Maternal Uncle · Associação Comercial do Porto",
+      "bio": "Recorded in institutional records of the Associação Comercial do Porto bearing the distinctive compound surname Georgi de Sousa Lopes.",
+      "location": "Porto, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Associação Comercial do Porto",
+          "url": "https://www.cciporto.com/"
+        }
+      ],
+      "tags": [
+        "Maternal Branch",
+        "Associação Comercial do Porto"
+      ]
+    },
+    {
+      "id": "p_manuel_sousa_lopes",
+      "name": "Manuel de Sousa Lopes",
+      "birthYear": 1900,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -3,
+      "role": "Maternal Great-Grandfather · Northern Industrialist & Patriarch of Quinta do Cruzeiro",
+      "bio": "Northern Portuguese industrialist active since the 1920s who cultivated a lasting agricultural and viticultural legacy in Vila Nova de Famalicão (Louro), acquiring Quinta do Cruzeiro and Quinta da Senra—foundations of the acclaimed Sousa Lopes / Quinta do Cruzeiro Vinho Verde estates.",
+      "location": "Vila Nova de Famalicão (Minho), Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Adega Casa da Torre — History",
+          "url": "https://www.adegacasadatorre.com/"
+        },
+        {
+          "label": "Diário da República (1971)",
+          "url": "https://files.diariodarepublica.pt/gratuitos/3s/1971/05/1971d110s000.pdf"
+        }
+      ],
+      "tags": [
+        "Maternal Great-Grandfather",
+        "Quinta do Cruzeiro",
+        "Minho Winemaking"
+      ]
+    },
+    {
+      "id": "p_elvira_nogueira_sousa_lopes",
+      "name": "Elvira Melo Nogueira de Sousa Lopes",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -3,
+      "role": "Maternal Great-Grandmother · Matriarch of Sociedade Agrícola da Casa do Cruzeiro",
+      "bio": "Matriarch of the Nogueira de Sousa Lopes family and lead founding shareholder in the April 1971 incorporation of Sociedade Agrícola da Casa do Cruzeiro, S.A.R.L. in Vila Nova de Famalicão.",
+      "location": "Vila Nova de Famalicão, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Diário da República (11 May 1971)",
+          "url": "https://files.diariodarepublica.pt/gratuitos/3s/1971/05/1971d110s000.pdf"
+        }
+      ],
+      "tags": [
+        "Maternal Great-Grandmother",
+        "Nogueira de Sousa Lopes"
+      ]
+    },
+    {
+      "id": "p_manuel_artur_sousa_lopes",
+      "name": "Manuel Artur Nogueira de Sousa Lopes",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -2,
+      "role": "Sousa Lopes Dynasty · Founder of Adega Casa da Torre (1977)",
+      "bio": "Son of Manuel de Sousa Lopes & Elvira Melo Nogueira de Sousa Lopes. Expanded the family viticultural estate in 1977 by acquiring Casa da Torre in Louro (Vila Nova de Famalicão) to centralize vinification of Quinta do Cruzeiro and Quinta da Senra wines.",
+      "location": "Louro, Vila Nova de Famalicão, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Adega Casa da Torre",
+          "url": "https://www.adegacasadatorre.com/"
+        }
+      ],
+      "tags": [
+        "Adega Casa da Torre",
+        "Vinho Verde"
+      ]
+    },
+    {
+      "id": "ctx_johannes_pollmann_georgi",
+      "name": "Johannes & Hilde Pollmann Georgi",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "pollmann_georgi",
+      "generation": -3,
+      "role": "German-Portuguese Archival Context · Pollmann Georgi Line",
+      "bio": "Documented in mid-20th-century Cascais Municipal Archives (Boletins Individuais de Alojamento, Hotel Atlântico, Estoril/Cascais), reflecting the German-Portuguese Pollmann Georgi family presence in Portugal.",
+      "location": "Germany → Cascais / Estoril, Portugal",
+      "verification": "heritage_context",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Municipal de Cascais",
+          "url": "https://www.cascais.pt/"
+        }
+      ],
+      "tags": [
+        "German-Portuguese Heritage",
+        "Cascais Archives"
+      ]
+    },
+    {
+      "id": "g_34459",
+      "name": "João de Magalhães e Morais de Abreu Coutinho",
+      "birthYear": 1960,
+      "deathYear": null,
+      "house": "abreu_coutinho",
+      "generation": -1,
+      "role": "Maria Rita's Ancestor (G1) · Abreu Coutinho / Bastos Lineage",
+      "bio": "Verified ancestor of Maria Rita de Magalhães e Bastos de Abreu Coutinho (Geneall.net). Documented royal descendant.",
+      "location": "Northern Portugal / Minho / Douro",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/34459/joao-de-magalhaes-e-morais-de-abreu-coutinho/"
+        }
+      ],
+      "tags": [
+        "Abreu Coutinho / Bastos"
+      ]
+    },
+    {
+      "id": "g_34460",
+      "name": "Mafalda Telles de Faria Cerveira Bastos",
+      "birthYear": 1963,
+      "deathYear": null,
+      "house": "abreu_coutinho",
+      "generation": -1,
+      "role": "Maria Rita's Ancestor (G1) · Abreu Coutinho / Bastos Lineage",
+      "bio": "Verified ancestor of Maria Rita de Magalhães e Bastos de Abreu Coutinho (Geneall.net). Carries a Geneall royal-lineage badge (full intermediate royal chain not expanded in this dataset).",
+      "location": "Northern Portugal / Minho / Douro",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/34460/mafalda-telles-de-faria-cerveira-bastos/"
+        }
+      ],
+      "tags": [
+        "Abreu Coutinho / Bastos"
+      ]
+    },
+    {
+      "id": "g_21604",
+      "name": "João de Magalhães e Menezes de Abreu Coutinho",
+      "birthYear": 1931,
+      "deathYear": null,
+      "house": "abreu_coutinho",
+      "generation": -2,
+      "role": "Maria Rita's Ancestor (G2) · Abreu Coutinho / Bastos Lineage",
+      "bio": "Verified ancestor of Maria Rita de Magalhães e Bastos de Abreu Coutinho (Geneall.net). Documented royal descendant.",
+      "location": "Northern Portugal / Minho / Douro",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/21604/joao-de-magalhaes-e-menezes-de-abreu-coutinho/"
+        }
+      ],
+      "tags": [
+        "Abreu Coutinho / Bastos"
+      ]
+    },
+    {
+      "id": "g_21605",
+      "name": "Maria Judite Lobo Bandeira Claudino de Morais",
+      "birthYear": 1935,
+      "deathYear": null,
+      "house": "abreu_coutinho",
+      "generation": -2,
+      "role": "Maria Rita's Ancestor (G2) · Abreu Coutinho / Bastos Lineage",
+      "bio": "Verified ancestor of Maria Rita de Magalhães e Bastos de Abreu Coutinho (Geneall.net). Carries a Geneall royal-lineage badge (full intermediate royal chain not expanded in this dataset).",
+      "location": "Northern Portugal / Minho / Douro",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/21605/maria-judite-lobo-bandeira-claudino-de-morais/"
+        }
+      ],
+      "tags": [
+        "Abreu Coutinho / Bastos"
+      ]
+    },
+    {
+      "id": "g_35281",
+      "name": "Gustavo Telles de Faria Correia Bastos",
+      "birthYear": 1928,
+      "deathYear": null,
+      "house": "abreu_coutinho",
+      "generation": -2,
+      "role": "Maria Rita's Ancestor (G2) · Abreu Coutinho / Bastos Lineage",
+      "bio": "Verified ancestor of Maria Rita de Magalhães e Bastos de Abreu Coutinho (Geneall.net). Carries a Geneall royal-lineage badge (full intermediate royal chain not expanded in this dataset).",
+      "location": "Northern Portugal / Minho / Douro",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/35281/gustavo-telles-de-faria-correia-bastos/"
+        }
+      ],
+      "tags": [
+        "Abreu Coutinho / Bastos"
+      ]
+    },
+    {
+      "id": "g_35282",
+      "name": "Isabel Maria Reymão Nogueira Cerveira Pinto",
+      "birthYear": 1942,
+      "deathYear": null,
+      "house": "abreu_coutinho",
+      "generation": -2,
+      "role": "Maria Rita's Ancestor (G2) · Abreu Coutinho / Bastos Lineage",
+      "bio": "Verified ancestor of Maria Rita de Magalhães e Bastos de Abreu Coutinho (Geneall.net). Carries a Geneall royal-lineage badge (full intermediate royal chain not expanded in this dataset).",
+      "location": "Northern Portugal / Minho / Douro",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/35282/isabel-maria-reymao-nogueira-cerveira-pinto/"
+        }
+      ],
+      "tags": [
+        "Abreu Coutinho / Bastos"
+      ]
+    },
+    {
+      "id": "g_34457",
+      "name": "José de Magalhães Queiroz de Abreu Coutinho",
+      "birthYear": 1885,
+      "deathYear": null,
+      "house": "abreu_coutinho",
+      "generation": -3,
+      "role": "Maria Rita's Ancestor (G3) · Abreu Coutinho / Bastos Lineage",
+      "bio": "Verified ancestor of Maria Rita de Magalhães e Bastos de Abreu Coutinho (Geneall.net). Documented royal descendant.",
+      "location": "Northern Portugal / Minho / Douro",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/34457/jose-de-magalhaes-queiroz-de-abreu-coutinho/"
+        }
+      ],
+      "tags": [
+        "Abreu Coutinho / Bastos"
+      ]
+    },
+    {
+      "id": "g_34458",
+      "name": "Maria Madalena Malheiro Pereira de Castro",
+      "birthYear": 1899,
+      "deathYear": null,
+      "house": "abreu_coutinho",
+      "generation": -3,
+      "role": "Maria Rita's Ancestor (G3) · Abreu Coutinho / Bastos Lineage",
+      "bio": "Verified ancestor of Maria Rita de Magalhães e Bastos de Abreu Coutinho (Geneall.net). Carries a Geneall royal-lineage badge (full intermediate royal chain not expanded in this dataset).",
+      "location": "Northern Portugal / Minho / Douro",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/34458/maria-madalena-malheiro-pereira-de-castro/"
+        }
+      ],
+      "tags": [
+        "Abreu Coutinho / Bastos"
+      ]
+    },
+    {
+      "id": "g_35176",
+      "name": "António Claudino de Morais",
+      "birthYear": 1910,
+      "deathYear": null,
+      "house": "abreu_coutinho",
+      "generation": -3,
+      "role": "Maria Rita's Ancestor (G3) · Abreu Coutinho / Bastos Lineage",
+      "bio": "Verified ancestor of Maria Rita de Magalhães e Bastos de Abreu Coutinho (Geneall.net). Carries a Geneall royal-lineage badge (full intermediate royal chain not expanded in this dataset).",
+      "location": "Northern Portugal / Minho / Douro",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/35176/antonio-claudino-de-morais/"
+        }
+      ],
+      "tags": [
+        "Abreu Coutinho / Bastos"
+      ]
+    },
+    {
+      "id": "g_35177",
+      "name": "Maria Judite Lobo Bandeira",
+      "birthYear": 1914,
+      "deathYear": null,
+      "house": "abreu_coutinho",
+      "generation": -3,
+      "role": "Maria Rita's Ancestor (G3) · Abreu Coutinho / Bastos Lineage",
+      "bio": "Verified ancestor of Maria Rita de Magalhães e Bastos de Abreu Coutinho (Geneall.net). Carries a Geneall royal-lineage badge (full intermediate royal chain not expanded in this dataset).",
+      "location": "Northern Portugal / Minho / Douro",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/35177/maria-judite-lobo-bandeira/"
+        }
+      ],
+      "tags": [
+        "Abreu Coutinho / Bastos"
+      ]
+    },
+    {
+      "id": "g_125497",
+      "name": "Alberto Bastos da Costa e Silva",
+      "birthYear": 1878,
+      "deathYear": null,
+      "house": "abreu_coutinho",
+      "generation": -3,
+      "role": "Maria Rita's Ancestor (G3) · Abreu Coutinho / Bastos Lineage",
+      "bio": "Verified ancestor of Maria Rita de Magalhães e Bastos de Abreu Coutinho (Geneall.net).",
+      "location": "Northern Portugal / Minho / Douro",
+      "verification": "geneall_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/125497/alberto-bastos-da-costa-e-silva/"
+        }
+      ],
+      "tags": [
+        "Abreu Coutinho / Bastos"
+      ]
+    },
+    {
+      "id": "g_127826",
+      "name": "Teresa Cândida de Faria Correia Cardoso Monteiro",
+      "birthYear": 1896,
+      "deathYear": null,
+      "house": "abreu_coutinho",
+      "generation": -3,
+      "role": "Maria Rita's Ancestor (G3) · Abreu Coutinho / Bastos Lineage",
+      "bio": "Verified ancestor of Maria Rita de Magalhães e Bastos de Abreu Coutinho (Geneall.net).",
+      "location": "Northern Portugal / Minho / Douro",
+      "verification": "geneall_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/127826/teresa-candida-de-faria-correia-cardoso-monteiro/"
+        }
+      ],
+      "tags": [
+        "Abreu Coutinho / Bastos"
+      ]
+    },
+    {
+      "id": "g_44887",
+      "name": "João Cerveira Pinto",
+      "birthYear": 1908,
+      "deathYear": null,
+      "house": "abreu_coutinho",
+      "generation": -3,
+      "role": "Maria Rita's Ancestor (G3) · Abreu Coutinho / Bastos Lineage",
+      "bio": "Verified ancestor of Maria Rita de Magalhães e Bastos de Abreu Coutinho (Geneall.net). Carries a Geneall royal-lineage badge (full intermediate royal chain not expanded in this dataset).",
+      "location": "Northern Portugal / Minho / Douro",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/44887/joao-cerveira-pinto/"
+        }
+      ],
+      "tags": [
+        "Abreu Coutinho / Bastos"
+      ]
+    },
+    {
+      "id": "g_44886",
+      "name": "Maria Adelaide Malheiro Reymão Nogueira",
+      "birthYear": 1912,
+      "deathYear": null,
+      "house": "abreu_coutinho",
+      "generation": -3,
+      "role": "Maria Rita's Ancestor (G3) · Abreu Coutinho / Bastos Lineage",
+      "bio": "Verified ancestor of Maria Rita de Magalhães e Bastos de Abreu Coutinho (Geneall.net). Carries a Geneall royal-lineage badge (full intermediate royal chain not expanded in this dataset).",
+      "location": "Northern Portugal / Minho / Douro",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/44886/maria-adelaide-malheiro-reymao-nogueira/"
+        }
+      ],
+      "tags": [
+        "Abreu Coutinho / Bastos"
+      ]
+    },
+    {
+      "id": "g_34710",
+      "name": "António de Magalhães Barros de Araújo Queirós",
+      "birthYear": 1838,
+      "deathYear": null,
+      "house": "abreu_coutinho",
+      "generation": -4,
+      "role": "Maria Rita's Ancestor (G4) · Abreu Coutinho / Bastos Lineage",
+      "bio": "Verified ancestor of Maria Rita de Magalhães e Bastos de Abreu Coutinho (Geneall.net). Carries a Geneall royal-lineage badge (full intermediate royal chain not expanded in this dataset).",
+      "location": "Northern Portugal / Minho / Douro",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/34710/antonio-de-magalhaes-barros-de-araujo-queiros/"
+        }
+      ],
+      "tags": [
+        "Abreu Coutinho / Bastos"
+      ]
+    },
+    {
+      "id": "g_35196",
+      "name": "Maria José de Abreu de Lima Pereira Coutinho",
+      "birthYear": 1856,
+      "deathYear": null,
+      "house": "abreu_coutinho",
+      "generation": -4,
+      "role": "Maria Rita's Ancestor (G4) · Abreu Coutinho / Bastos Lineage",
+      "bio": "Verified ancestor of Maria Rita de Magalhães e Bastos de Abreu Coutinho (Geneall.net). Documented royal descendant.",
+      "location": "Northern Portugal / Minho / Douro",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/35196/maria-jose-de-abreu-de-lima-pereira-coutinho/"
+        }
+      ],
+      "tags": [
+        "Abreu Coutinho / Bastos",
+        "Abreu Lima / Silva",
+        "Royal Path"
+      ]
+    },
+    {
+      "id": "g_44813",
+      "name": "Gaspar Pereira de Castro",
+      "birthYear": 1865,
+      "deathYear": null,
+      "house": "abreu_coutinho",
+      "generation": -4,
+      "role": "Maria Rita's Ancestor (G4) · Abreu Coutinho / Bastos Lineage",
+      "bio": "Verified ancestor of Maria Rita de Magalhães e Bastos de Abreu Coutinho (Geneall.net). Carries a Geneall royal-lineage badge (full intermediate royal chain not expanded in this dataset).",
+      "location": "Northern Portugal / Minho / Douro",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/44813/gaspar-pereira-de-castro/"
+        }
+      ],
+      "tags": [
+        "Abreu Coutinho / Bastos"
+      ]
+    },
+    {
+      "id": "g_44812",
+      "name": "Clara Carolina Malheiro Reymão Pereira de Castro",
+      "birthYear": 1863,
+      "deathYear": null,
+      "house": "abreu_coutinho",
+      "generation": -4,
+      "role": "Maria Rita's Ancestor (G4) · Abreu Coutinho / Bastos Lineage",
+      "bio": "Verified ancestor of Maria Rita de Magalhães e Bastos de Abreu Coutinho (Geneall.net). Carries a Geneall royal-lineage badge (full intermediate royal chain not expanded in this dataset).",
+      "location": "Northern Portugal / Minho / Douro",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/44812/clara-carolina-malheiro-reymao-pereira-de-castro/"
+        }
+      ],
+      "tags": [
+        "Abreu Coutinho / Bastos"
+      ]
+    },
+    {
+      "id": "g_139719",
+      "name": "António Claudino de Morais",
+      "birthYear": 1888,
+      "deathYear": null,
+      "house": "abreu_coutinho",
+      "generation": -4,
+      "role": "Maria Rita's Ancestor (G4) · Abreu Coutinho / Bastos Lineage",
+      "bio": "Verified ancestor of Maria Rita de Magalhães e Bastos de Abreu Coutinho (Geneall.net). Carries a Geneall royal-lineage badge (full intermediate royal chain not expanded in this dataset).",
+      "location": "Northern Portugal / Minho / Douro",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/139719/antonio-claudino-de-morais/"
+        }
+      ],
+      "tags": [
+        "Abreu Coutinho / Bastos"
+      ]
+    },
+    {
+      "id": "g_139720",
+      "name": "Maria José Pedreira de Melo Dias de Freitas",
+      "birthYear": 1884,
+      "deathYear": null,
+      "house": "abreu_coutinho",
+      "generation": -4,
+      "role": "Maria Rita's Ancestor (G4) · Abreu Coutinho / Bastos Lineage",
+      "bio": "Verified ancestor of Maria Rita de Magalhães e Bastos de Abreu Coutinho (Geneall.net). Carries a Geneall royal-lineage badge (full intermediate royal chain not expanded in this dataset).",
+      "location": "Northern Portugal / Minho / Douro",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/139720/maria-jose-pedreira-de-melo-dias-de-freitas/"
+        }
+      ],
+      "tags": [
+        "Abreu Coutinho / Bastos"
+      ]
+    },
+    {
+      "id": "g_139726",
+      "name": "José Domingues Bandeira",
+      "birthYear": 1871,
+      "deathYear": null,
+      "house": "abreu_coutinho",
+      "generation": -4,
+      "role": "Maria Rita's Ancestor (G4) · Abreu Coutinho / Bastos Lineage",
+      "bio": "Verified ancestor of Maria Rita de Magalhães e Bastos de Abreu Coutinho (Geneall.net). Carries a Geneall royal-lineage badge (full intermediate royal chain not expanded in this dataset).",
+      "location": "Northern Portugal / Minho / Douro",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/139726/jose-domingues-bandeira/"
+        }
+      ],
+      "tags": [
+        "Abreu Coutinho / Bastos"
+      ]
+    },
+    {
+      "id": "g_139727",
+      "name": "Balbina Rosa da Felicidade de Oliveira Machado Barbosa Lobo",
+      "birthYear": 1877,
+      "deathYear": null,
+      "house": "abreu_coutinho",
+      "generation": -4,
+      "role": "Maria Rita's Ancestor (G4) · Abreu Coutinho / Bastos Lineage",
+      "bio": "Verified ancestor of Maria Rita de Magalhães e Bastos de Abreu Coutinho (Geneall.net). Carries a Geneall royal-lineage badge (full intermediate royal chain not expanded in this dataset).",
+      "location": "Northern Portugal / Minho / Douro",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/139727/balbina-rosa-da-felicidade-de-oliveira-machado-barbosa-lobo/"
+        }
+      ],
+      "tags": [
+        "Abreu Coutinho / Bastos"
+      ]
+    },
+    {
+      "id": "g_139734",
+      "name": "Licínio Alfredo da Silva",
+      "birthYear": 1842,
+      "deathYear": null,
+      "house": "abreu_coutinho",
+      "generation": -4,
+      "role": "Maria Rita's Ancestor (G4) · Abreu Coutinho / Bastos Lineage",
+      "bio": "Verified ancestor of Maria Rita de Magalhães e Bastos de Abreu Coutinho (Geneall.net).",
+      "location": "Northern Portugal / Minho / Douro",
+      "verification": "geneall_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/139734/licinio-alfredo-da-silva/"
+        }
+      ],
+      "tags": [
+        "Abreu Coutinho / Bastos"
+      ]
+    },
+    {
+      "id": "g_139735",
+      "name": "Dulce Bastos da Costa",
+      "birthYear": 1850,
+      "deathYear": null,
+      "house": "abreu_coutinho",
+      "generation": -4,
+      "role": "Maria Rita's Ancestor (G4) · Abreu Coutinho / Bastos Lineage",
+      "bio": "Verified ancestor of Maria Rita de Magalhães e Bastos de Abreu Coutinho (Geneall.net).",
+      "location": "Northern Portugal / Minho / Douro",
+      "verification": "geneall_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/139735/dulce-bastos-da-costa/"
+        }
+      ],
+      "tags": [
+        "Abreu Coutinho / Bastos"
+      ]
+    },
+    {
+      "id": "g_139736",
+      "name": "Joaquim Correia Cardoso Monteiro",
+      "birthYear": 1856,
+      "deathYear": null,
+      "house": "abreu_coutinho",
+      "generation": -4,
+      "role": "Maria Rita's Ancestor (G4) · Abreu Coutinho / Bastos Lineage",
+      "bio": "Verified ancestor of Maria Rita de Magalhães e Bastos de Abreu Coutinho (Geneall.net).",
+      "location": "Northern Portugal / Minho / Douro",
+      "verification": "geneall_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/139736/joaquim-correia-cardoso-monteiro/"
+        }
+      ],
+      "tags": [
+        "Abreu Coutinho / Bastos"
+      ]
+    },
+    {
+      "id": "g_139737",
+      "name": "Albertina Cândida da Costa Telles de Faria",
+      "birthYear": 1860,
+      "deathYear": null,
+      "house": "abreu_coutinho",
+      "generation": -4,
+      "role": "Maria Rita's Ancestor (G4) · Abreu Coutinho / Bastos Lineage",
+      "bio": "Verified ancestor of Maria Rita de Magalhães e Bastos de Abreu Coutinho (Geneall.net).",
+      "location": "Northern Portugal / Minho / Douro",
+      "verification": "geneall_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/139737/albertina-candida-da-costa-telles-de-faria/"
+        }
+      ],
+      "tags": [
+        "Abreu Coutinho / Bastos"
+      ]
+    },
+    {
+      "id": "g_139738",
+      "name": "Manuel de Jesus Cerveira Pinto",
+      "birthYear": 1885,
+      "deathYear": null,
+      "house": "abreu_coutinho",
+      "generation": -4,
+      "role": "Maria Rita's Ancestor (G4) · Abreu Coutinho / Bastos Lineage",
+      "bio": "Verified ancestor of Maria Rita de Magalhães e Bastos de Abreu Coutinho (Geneall.net).",
+      "location": "Northern Portugal / Minho / Douro",
+      "verification": "geneall_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/139738/manuel-de-jesus-cerveira-pinto/"
+        }
+      ],
+      "tags": [
+        "Abreu Coutinho / Bastos"
+      ]
+    },
+    {
+      "id": "g_139739",
+      "name": "Maria Quitéria de Jesus Pinto",
+      "birthYear": 1890,
+      "deathYear": null,
+      "house": "abreu_coutinho",
+      "generation": -4,
+      "role": "Maria Rita's Ancestor (G4) · Abreu Coutinho / Bastos Lineage",
+      "bio": "Verified ancestor of Maria Rita de Magalhães e Bastos de Abreu Coutinho (Geneall.net).",
+      "location": "Northern Portugal / Minho / Douro",
+      "verification": "geneall_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/139739/maria-quiteria-de-jesus-pinto/"
+        }
+      ],
+      "tags": [
+        "Abreu Coutinho / Bastos"
+      ]
+    },
+    {
+      "id": "g_44885",
+      "name": "António Cândido Nogueira",
+      "birthYear": 1865,
+      "deathYear": null,
+      "house": "abreu_coutinho",
+      "generation": -4,
+      "role": "Maria Rita's Ancestor (G4) · Abreu Coutinho / Bastos Lineage",
+      "bio": "Verified ancestor of Maria Rita de Magalhães e Bastos de Abreu Coutinho (Geneall.net). Carries a Geneall royal-lineage badge (full intermediate royal chain not expanded in this dataset).",
+      "location": "Northern Portugal / Minho / Douro",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/44885/antonio-candido-nogueira/"
+        }
+      ],
+      "tags": [
+        "Abreu Coutinho / Bastos"
+      ]
+    },
+    {
+      "id": "g_44884",
+      "name": "Maria Filomena Espregueira Malheiro Reymão",
+      "birthYear": 1887,
+      "deathYear": null,
+      "house": "abreu_coutinho",
+      "generation": -4,
+      "role": "Maria Rita's Ancestor (G4) · Abreu Coutinho / Bastos Lineage",
+      "bio": "Verified ancestor of Maria Rita de Magalhães e Bastos de Abreu Coutinho (Geneall.net). Carries a Geneall royal-lineage badge (full intermediate royal chain not expanded in this dataset).",
+      "location": "Northern Portugal / Minho / Douro",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/44884/maria-filomena-espregueira-malheiro-reymao/"
+        }
+      ],
+      "tags": [
+        "Abreu Coutinho / Bastos"
+      ]
+    },
+    {
+      "id": "g_366535",
+      "name": "João de Magalhães e Bastos de Abreu Coutinho",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "abreu_coutinho",
+      "generation": 0,
+      "role": "Sibling of Maria Rita · Abreu Coutinho & Bastos",
+      "bio": "Sibling of Maria Rita de Magalhães e Bastos de Abreu Coutinho (brother/sister-in-law of Lourenço).",
+      "location": "Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/366535/joao-de-magalhaes-e-bastos-de-abreu-coutinho/"
+        }
+      ],
+      "tags": [
+        "In-Law",
+        "Abreu Coutinho"
+      ]
+    },
+    {
+      "id": "g_359937",
+      "name": "António de Magalhães e Bastos de Abreu Coutinho",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "abreu_coutinho",
+      "generation": 0,
+      "role": "Sibling of Maria Rita · Abreu Coutinho & Bastos",
+      "bio": "Sibling of Maria Rita de Magalhães e Bastos de Abreu Coutinho (brother/sister-in-law of Lourenço).",
+      "location": "Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/359937/antonio-de-magalhaes-e-bastos-de-abreu-coutinho/"
+        }
+      ],
+      "tags": [
+        "In-Law",
+        "Abreu Coutinho"
+      ]
+    },
+    {
+      "id": "g_371459",
+      "name": "Maria Leonor de Magalhães e Bastos de Abreu Coutinho",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "abreu_coutinho",
+      "generation": 0,
+      "role": "Sibling of Maria Rita · Abreu Coutinho & Bastos",
+      "bio": "Sibling of Maria Rita de Magalhães e Bastos de Abreu Coutinho (brother/sister-in-law of Lourenço).",
+      "location": "Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/371459/maria-leonor-de-magalhaes-e-bastos-de-abreu-coutinho/"
+        }
+      ],
+      "tags": [
+        "In-Law",
+        "Abreu Coutinho"
+      ]
+    },
+    {
+      "id": "g_35819",
+      "name": "Francisco António de Abreu Pereira Coutinho",
+      "birthYear": 1802,
+      "deathYear": null,
+      "house": "abreu_coutinho",
+      "generation": -5,
+      "role": "Maria Rita's Medieval Lineage (G5) · Abreu Lima / Silva",
+      "bio": "Verified noble ancestor on Maria Rita's Abreu Coutinho → Abreu Lima → Gomes da Silva path to Portuguese royalty.",
+      "location": "Minho / Kingdom of Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/35819/francisco-antonio-de-abreu-pereira-coutinho/"
+        }
+      ],
+      "tags": [
+        "Abreu Lima / Silva",
+        "Royal Path"
+      ]
+    },
+    {
+      "id": "g_35818",
+      "name": "António de Abreu Coutinho",
+      "birthYear": 1777,
+      "deathYear": null,
+      "house": "abreu_coutinho",
+      "generation": -6,
+      "role": "Maria Rita's Medieval Lineage (G6) · Abreu Lima / Silva",
+      "bio": "Verified noble ancestor on Maria Rita's Abreu Coutinho → Abreu Lima → Gomes da Silva path to Portuguese royalty.",
+      "location": "Minho / Kingdom of Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/35818/antonio-de-abreu-coutinho/"
+        }
+      ],
+      "tags": [
+        "Abreu Lima / Silva",
+        "Royal Path"
+      ]
+    },
+    {
+      "id": "g_35785",
+      "name": "Gonçalo de Abreu Coutinho",
+      "birthYear": 1750,
+      "deathYear": null,
+      "house": "abreu_coutinho",
+      "generation": -7,
+      "role": "Maria Rita's Medieval Lineage (G7) · Abreu Lima / Silva",
+      "bio": "Verified noble ancestor on Maria Rita's Abreu Coutinho → Abreu Lima → Gomes da Silva path to Portuguese royalty.",
+      "location": "Minho / Kingdom of Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/35785/goncalo-de-abreu-coutinho/"
+        }
+      ],
+      "tags": [
+        "Abreu Lima / Silva",
+        "Royal Path"
+      ]
+    },
+    {
+      "id": "g_35766",
+      "name": "Francisco de Abreu Pereira Coutinho",
+      "birthYear": 1720,
+      "deathYear": null,
+      "house": "abreu_coutinho",
+      "generation": -8,
+      "role": "Maria Rita's Medieval Lineage (G8) · Abreu Lima / Silva",
+      "bio": "Verified noble ancestor on Maria Rita's Abreu Coutinho → Abreu Lima → Gomes da Silva path to Portuguese royalty.",
+      "location": "Minho / Kingdom of Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/35766/francisco-de-abreu-pereira-coutinho/"
+        }
+      ],
+      "tags": [
+        "Abreu Lima / Silva",
+        "Royal Path"
+      ]
+    },
+    {
+      "id": "g_35748",
+      "name": "Manuel Coutinho de Abreu e Lima",
+      "birthYear": 1690,
+      "deathYear": null,
+      "house": "abreu_coutinho",
+      "generation": -9,
+      "role": "Maria Rita's Medieval Lineage (G9) · Abreu Lima / Silva",
+      "bio": "Verified noble ancestor on Maria Rita's Abreu Coutinho → Abreu Lima → Gomes da Silva path to Portuguese royalty.",
+      "location": "Minho / Kingdom of Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/35748/manuel-coutinho-de-abreu-e-lima/"
+        }
+      ],
+      "tags": [
+        "Abreu Lima / Silva",
+        "Royal Path"
+      ]
+    },
+    {
+      "id": "g_42552",
+      "name": "João de Abreu de Lima Logier",
+      "birthYear": 1660,
+      "deathYear": null,
+      "house": "abreu_coutinho",
+      "generation": -10,
+      "role": "Maria Rita's Medieval Lineage (G10) · Abreu Lima / Silva",
+      "bio": "Verified noble ancestor on Maria Rita's Abreu Coutinho → Abreu Lima → Gomes da Silva path to Portuguese royalty.",
+      "location": "Minho / Kingdom of Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/42552/joao-de-abreu-de-lima-logier/"
+        }
+      ],
+      "tags": [
+        "Abreu Lima / Silva",
+        "Royal Path"
+      ]
+    },
+    {
+      "id": "g_42557",
+      "name": "Francisca de Abreu Lima",
+      "birthYear": 1618,
+      "deathYear": null,
+      "house": "abreu_coutinho",
+      "generation": -11,
+      "role": "Maria Rita's Medieval Lineage (G11) · Abreu Lima / Silva",
+      "bio": "Verified noble ancestor on Maria Rita's Abreu Coutinho → Abreu Lima → Gomes da Silva path to Portuguese royalty.",
+      "location": "Minho / Kingdom of Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/42557/francisca-de-abreu-lima/"
+        }
+      ],
+      "tags": [
+        "Abreu Lima / Silva",
+        "Royal Path"
+      ]
+    },
+    {
+      "id": "g_42558",
+      "name": "Manuel de Abreu Lima",
+      "birthYear": 1590,
+      "deathYear": null,
+      "house": "abreu_coutinho",
+      "generation": -12,
+      "role": "Maria Rita's Medieval Lineage (G12) · Abreu Lima / Silva",
+      "bio": "Verified noble ancestor on Maria Rita's Abreu Coutinho → Abreu Lima → Gomes da Silva path to Portuguese royalty.",
+      "location": "Minho / Kingdom of Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/42558/manuel-de-abreu-lima/"
+        }
+      ],
+      "tags": [
+        "Abreu Lima / Silva",
+        "Royal Path"
+      ]
+    },
+    {
+      "id": "g_42574",
+      "name": "Álvaro de Abreu Lima",
+      "birthYear": 1550,
+      "deathYear": null,
+      "house": "abreu_coutinho",
+      "generation": -13,
+      "role": "Maria Rita's Medieval Lineage (G13) · Abreu Lima / Silva",
+      "bio": "Verified noble ancestor on Maria Rita's Abreu Coutinho → Abreu Lima → Gomes da Silva path to Portuguese royalty.",
+      "location": "Minho / Kingdom of Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/42574/alvaro-de-abreu-lima/"
+        }
+      ],
+      "tags": [
+        "Abreu Lima / Silva",
+        "Royal Path"
+      ]
+    },
+    {
+      "id": "g_42576",
+      "name": "Manuel de Abreu Pereira",
+      "birthYear": 1510,
+      "deathYear": null,
+      "house": "abreu_coutinho",
+      "generation": -14,
+      "role": "Maria Rita's Medieval Lineage (G14) · Abreu Lima / Silva",
+      "bio": "Verified noble ancestor on Maria Rita's Abreu Coutinho → Abreu Lima → Gomes da Silva path to Portuguese royalty.",
+      "location": "Minho / Kingdom of Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/42576/manuel-de-abreu-pereira/"
+        }
+      ],
+      "tags": [
+        "Abreu Lima / Silva",
+        "Royal Path"
+      ]
+    },
+    {
+      "id": "g_42579",
+      "name": "Senhorinha Gomes Pereira",
+      "birthYear": 1475,
+      "deathYear": null,
+      "house": "abreu_coutinho",
+      "generation": -15,
+      "role": "Maria Rita's Medieval Lineage (G15) · Abreu Lima / Silva",
+      "bio": "Verified noble ancestor on Maria Rita's Abreu Coutinho → Abreu Lima → Gomes da Silva path to Portuguese royalty.",
+      "location": "Minho / Kingdom of Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/42579/senhorinha-gomes-pereira/"
+        }
+      ],
+      "tags": [
+        "Abreu Lima / Silva",
+        "Royal Path"
+      ]
+    },
+    {
+      "id": "g_42581",
+      "name": "Inês de Brito",
+      "birthYear": 1450,
+      "deathYear": null,
+      "house": "abreu_coutinho",
+      "generation": -16,
+      "role": "Maria Rita's Medieval Lineage (G16) · Abreu Lima / Silva",
+      "bio": "Verified noble ancestor on Maria Rita's Abreu Coutinho → Abreu Lima → Gomes da Silva path to Portuguese royalty.",
+      "location": "Minho / Kingdom of Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/42581/ines-de-brito/"
+        }
+      ],
+      "tags": [
+        "Abreu Lima / Silva",
+        "Royal Path"
+      ]
+    },
+    {
+      "id": "g_447405",
+      "name": "Beatriz da Silva",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "abreu_coutinho",
+      "generation": -17,
+      "role": "Maria Rita's Medieval Lineage (G17) · Abreu Lima / Silva",
+      "bio": "Verified noble ancestor on Maria Rita's Abreu Coutinho → Abreu Lima → Gomes da Silva path to Portuguese royalty.",
+      "location": "Minho / Kingdom of Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/447405/beatriz-da-silva/"
+        }
+      ],
+      "tags": [
+        "Abreu Lima / Silva",
+        "Royal Path"
+      ]
+    },
+    {
+      "id": "g_1261",
+      "name": "João Gomes da Silva",
+      "birthYear": 1400,
+      "deathYear": null,
+      "house": "abreu_coutinho",
+      "generation": -18,
+      "role": "Maria Rita's Medieval Lineage (G18) · Abreu Lima / Silva",
+      "bio": "Verified noble ancestor on Maria Rita's Abreu Coutinho → Abreu Lima → Gomes da Silva path to Portuguese royalty.",
+      "location": "Minho / Kingdom of Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/1261/joao-gomes-da-silva/"
+        }
+      ],
+      "tags": [
+        "Abreu Lima / Silva",
+        "Royal Path"
+      ]
+    },
+    {
+      "id": "g_1052",
+      "name": "D. Isabel Vasques de Sousa",
+      "birthYear": 1360,
+      "deathYear": null,
+      "house": "abreu_coutinho",
+      "generation": -19,
+      "role": "Medieval Noblewoman · Royal House of Sousa Chichorro",
+      "bio": "Born c. 1360. Daughter of D. Vasco Martins de Sousa Chichorro (1st Lord of Mortágua), bridging the royal Sousa Chichorro lineage into the Silva and Abreu Coutinho houses.",
+      "location": "Kingdom of Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/1052/d-isabel-vasques-de-sousa/"
+        }
+      ],
+      "tags": [
+        "Casa de Sousa Chichorro",
+        "Royal Convergence Path"
+      ]
+    },
+    {
+      "id": "g_1472",
+      "name": "D. Vasco Martins de Sousa Chichorro, 1º senhor de Mortágua",
+      "birthYear": 1320,
+      "deathYear": null,
+      "house": "abreu_coutinho",
+      "generation": -20,
+      "role": "1st Lord of Mortágua · Casa de Sousa Chichorro",
+      "bio": "Born c. 1320. First Senhor de Mortágua, great-grandson of King D. Afonso III of Portugal.",
+      "location": "Kingdom of Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/1472/d-vasco-martins-de-sousa-chichorro-1o-senhor-de-mortagua/"
+        }
+      ],
+      "tags": [
+        "Casa de Sousa Chichorro",
+        "Royal Convergence Path"
+      ]
+    },
+    {
+      "id": "g_486",
+      "name": "D. Martim Afonso Chichorro",
+      "birthYear": 1280,
+      "deathYear": null,
+      "house": "abreu_coutinho",
+      "generation": -21,
+      "role": "Royal Bastard of Portugal · Founder of Casa de Sousa Chichorro",
+      "bio": "Son of King D. Afonso III of Portugal and Madragana Ben Aloandro (daughter of the last Moorish Alcaide of Faro), founding the famed royal Sousa Chichorro noble house!",
+      "location": "Kingdom of Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/486/d-martim-afonso-chichorro/"
+        }
+      ],
+      "tags": [
+        "Casa de Sousa Chichorro",
+        "Royal Convergence Path"
+      ]
+    },
+    {
+      "id": "g_373",
+      "name": "D. Martim Afonso Chichorro",
+      "birthYear": 1250,
+      "deathYear": null,
+      "house": "abreu_coutinho",
+      "generation": -22,
+      "role": "Royal Bastard of Portugal · Founder of Casa de Sousa Chichorro",
+      "bio": "Son of King D. Afonso III of Portugal and Madragana Ben Aloandro (daughter of the last Moorish Alcaide of Faro), founding the famed royal Sousa Chichorro noble house!",
+      "location": "Kingdom of Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall.net Profile",
+          "url": "https://geneall.net/pt/nome/373/d-martim-afonso-chichorro/"
+        }
+      ],
+      "tags": [
+        "Casa de Sousa Chichorro",
+        "Royal Convergence Path"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "id": "g_4140463--marriage--g_371951",
+      "source": "g_4140463",
+      "target": "g_371951",
+      "type": "marriage",
+      "label": "Married",
+      "verification": "verified"
+    },
+    {
+      "id": "g_4140463--parent_child--g_4943085",
+      "source": "g_4140463",
+      "target": "g_4943085",
+      "type": "parent_child",
+      "label": "Father",
+      "verification": "verified"
+    },
+    {
+      "id": "g_371951--parent_child--g_4943085",
+      "source": "g_371951",
+      "target": "g_4943085",
+      "type": "parent_child",
+      "label": "Mother",
+      "verification": "verified"
+    },
+    {
+      "id": "p_jose_maria_matalonga--marriage--p_joana_georgi_sousa_lopes",
+      "source": "p_jose_maria_matalonga",
+      "target": "p_joana_georgi_sousa_lopes",
+      "type": "marriage",
+      "label": "Married",
+      "verification": "primary_verified"
+    },
+    {
+      "id": "p_jose_maria_matalonga--parent_child--g_4140463",
+      "source": "p_jose_maria_matalonga",
+      "target": "g_4140463",
+      "type": "parent_child",
+      "label": "Father",
+      "verification": "primary_verified"
+    },
+    {
+      "id": "p_joana_georgi_sousa_lopes--parent_child--g_4140463",
+      "source": "p_joana_georgi_sousa_lopes",
+      "target": "g_4140463",
+      "type": "parent_child",
+      "label": "Mother",
+      "verification": "primary_verified"
+    },
+    {
+      "id": "p_jose_maria_matalonga--sibling--p_maria_isabel_matalonga",
+      "source": "p_jose_maria_matalonga",
+      "target": "p_maria_isabel_matalonga",
+      "type": "sibling",
+      "label": "Siblings",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "g_32348--marriage--g_32345",
+      "source": "g_32348",
+      "target": "g_32345",
+      "type": "marriage",
+      "label": "Married",
+      "verification": "verified"
+    },
+    {
+      "id": "g_32348--parent_child--p_jose_maria_matalonga",
+      "source": "g_32348",
+      "target": "p_jose_maria_matalonga",
+      "type": "parent_child",
+      "label": "Father",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "g_32345--parent_child--p_jose_maria_matalonga",
+      "source": "g_32345",
+      "target": "p_jose_maria_matalonga",
+      "type": "parent_child",
+      "label": "Mother",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "g_32348--parent_child--p_maria_isabel_matalonga",
+      "source": "g_32348",
+      "target": "p_maria_isabel_matalonga",
+      "type": "parent_child",
+      "label": "Father",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "g_32345--parent_child--p_maria_isabel_matalonga",
+      "source": "g_32345",
+      "target": "p_maria_isabel_matalonga",
+      "type": "parent_child",
+      "label": "Mother",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "g_32348--sibling--p_pelegrin_matalonga",
+      "source": "g_32348",
+      "target": "p_pelegrin_matalonga",
+      "type": "sibling",
+      "label": "Siblings (Matalonga Planas)",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "g_32348--sibling--p_nuria_matalonga",
+      "source": "g_32348",
+      "target": "p_nuria_matalonga",
+      "type": "sibling",
+      "label": "Siblings (Matalonga Planas)",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "g_32348--sibling--p_josefa_matalonga",
+      "source": "g_32348",
+      "target": "p_josefa_matalonga",
+      "type": "sibling",
+      "label": "Siblings (Matalonga Planas)",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "g_32348--sibling--p_sofia_matalonga",
+      "source": "g_32348",
+      "target": "p_sofia_matalonga",
+      "type": "sibling",
+      "label": "Siblings (Matalonga Planas)",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "ctx_terrassa_matalonga--heritage_branch--g_32348",
+      "source": "ctx_terrassa_matalonga",
+      "target": "g_32348",
+      "type": "heritage_branch",
+      "label": "Catalan Origin (Terrassa / Egara)",
+      "verification": "heritage_context"
+    },
+    {
+      "id": "g_32341--parent_child--g_32345",
+      "source": "g_32341",
+      "target": "g_32345",
+      "type": "parent_child",
+      "label": "Parent",
+      "verification": "verified"
+    },
+    {
+      "id": "g_32340--parent_child--g_32345",
+      "source": "g_32340",
+      "target": "g_32345",
+      "type": "parent_child",
+      "label": "Parent",
+      "verification": "verified"
+    },
+    {
+      "id": "g_32341--marriage--g_32340",
+      "source": "g_32341",
+      "target": "g_32340",
+      "type": "marriage",
+      "label": "Married",
+      "verification": "verified"
+    },
+    {
+      "id": "g_32383--parent_child--g_32341",
+      "source": "g_32383",
+      "target": "g_32341",
+      "type": "parent_child",
+      "label": "Parent",
+      "verification": "verified"
+    },
+    {
+      "id": "g_32382--parent_child--g_32341",
+      "source": "g_32382",
+      "target": "g_32341",
+      "type": "parent_child",
+      "label": "Parent",
+      "verification": "verified"
+    },
+    {
+      "id": "g_32383--marriage--g_32382",
+      "source": "g_32383",
+      "target": "g_32382",
+      "type": "marriage",
+      "label": "Married",
+      "verification": "verified"
+    },
+    {
+      "id": "g_32343--parent_child--g_32340",
+      "source": "g_32343",
+      "target": "g_32340",
+      "type": "parent_child",
+      "label": "Parent",
+      "verification": "verified"
+    },
+    {
+      "id": "g_32344--parent_child--g_32340",
+      "source": "g_32344",
+      "target": "g_32340",
+      "type": "parent_child",
+      "label": "Parent",
+      "verification": "verified"
+    },
+    {
+      "id": "g_32343--marriage--g_32344",
+      "source": "g_32343",
+      "target": "g_32344",
+      "type": "marriage",
+      "label": "Married",
+      "verification": "verified"
+    },
+    {
+      "id": "g_32380--parent_child--g_32382",
+      "source": "g_32380",
+      "target": "g_32382",
+      "type": "parent_child",
+      "label": "Parent",
+      "verification": "verified"
+    },
+    {
+      "id": "g_32381--parent_child--g_32382",
+      "source": "g_32381",
+      "target": "g_32382",
+      "type": "parent_child",
+      "label": "Parent",
+      "verification": "verified"
+    },
+    {
+      "id": "g_32380--marriage--g_32381",
+      "source": "g_32380",
+      "target": "g_32381",
+      "type": "marriage",
+      "label": "Married",
+      "verification": "verified"
+    },
+    {
+      "id": "g_63934--parent_child--g_32343",
+      "source": "g_63934",
+      "target": "g_32343",
+      "type": "parent_child",
+      "label": "Parent",
+      "verification": "verified"
+    },
+    {
+      "id": "g_63935--parent_child--g_32343",
+      "source": "g_63935",
+      "target": "g_32343",
+      "type": "parent_child",
+      "label": "Parent",
+      "verification": "verified"
+    },
+    {
+      "id": "g_63934--marriage--g_63935",
+      "source": "g_63934",
+      "target": "g_63935",
+      "type": "marriage",
+      "label": "Married",
+      "verification": "verified"
+    },
+    {
+      "id": "g_216953--parent_child--g_32344",
+      "source": "g_216953",
+      "target": "g_32344",
+      "type": "parent_child",
+      "label": "Parent",
+      "verification": "verified"
+    },
+    {
+      "id": "g_216954--parent_child--g_32344",
+      "source": "g_216954",
+      "target": "g_32344",
+      "type": "parent_child",
+      "label": "Parent",
+      "verification": "verified"
+    },
+    {
+      "id": "g_216953--marriage--g_216954",
+      "source": "g_216953",
+      "target": "g_216954",
+      "type": "marriage",
+      "label": "Married",
+      "verification": "verified"
+    },
+    {
+      "id": "g_32379--parent_child--g_32380",
+      "source": "g_32379",
+      "target": "g_32380",
+      "type": "parent_child",
+      "label": "Parent",
+      "verification": "verified"
+    },
+    {
+      "id": "g_32378--parent_child--g_32380",
+      "source": "g_32378",
+      "target": "g_32380",
+      "type": "parent_child",
+      "label": "Parent",
+      "verification": "verified"
+    },
+    {
+      "id": "g_32379--marriage--g_32378",
+      "source": "g_32379",
+      "target": "g_32378",
+      "type": "marriage",
+      "label": "Married",
+      "verification": "verified"
+    },
+    {
+      "id": "g_63932--parent_child--g_63934",
+      "source": "g_63932",
+      "target": "g_63934",
+      "type": "parent_child",
+      "label": "Parent",
+      "verification": "verified"
+    },
+    {
+      "id": "g_63933--parent_child--g_63934",
+      "source": "g_63933",
+      "target": "g_63934",
+      "type": "parent_child",
+      "label": "Parent",
+      "verification": "verified"
+    },
+    {
+      "id": "g_63932--marriage--g_63933",
+      "source": "g_63932",
+      "target": "g_63933",
+      "type": "marriage",
+      "label": "Married",
+      "verification": "verified"
+    },
+    {
+      "id": "g_216955--parent_child--g_63935",
+      "source": "g_216955",
+      "target": "g_63935",
+      "type": "parent_child",
+      "label": "Parent",
+      "verification": "verified"
+    },
+    {
+      "id": "g_216956--parent_child--g_63935",
+      "source": "g_216956",
+      "target": "g_63935",
+      "type": "parent_child",
+      "label": "Parent",
+      "verification": "verified"
+    },
+    {
+      "id": "g_216955--marriage--g_216956",
+      "source": "g_216955",
+      "target": "g_216956",
+      "type": "marriage",
+      "label": "Married",
+      "verification": "verified"
+    },
+    {
+      "id": "g_216957--parent_child--g_216953",
+      "source": "g_216957",
+      "target": "g_216953",
+      "type": "parent_child",
+      "label": "Parent",
+      "verification": "verified"
+    },
+    {
+      "id": "g_216958--parent_child--g_216953",
+      "source": "g_216958",
+      "target": "g_216953",
+      "type": "parent_child",
+      "label": "Parent",
+      "verification": "verified"
+    },
+    {
+      "id": "g_216957--marriage--g_216958",
+      "source": "g_216957",
+      "target": "g_216958",
+      "type": "marriage",
+      "label": "Married",
+      "verification": "verified"
+    },
+    {
+      "id": "g_216959--parent_child--g_216954",
+      "source": "g_216959",
+      "target": "g_216954",
+      "type": "parent_child",
+      "label": "Parent",
+      "verification": "verified"
+    },
+    {
+      "id": "g_216960--parent_child--g_216954",
+      "source": "g_216960",
+      "target": "g_216954",
+      "type": "parent_child",
+      "label": "Parent",
+      "verification": "verified"
+    },
+    {
+      "id": "g_216959--marriage--g_216960",
+      "source": "g_216959",
+      "target": "g_216960",
+      "type": "marriage",
+      "label": "Married",
+      "verification": "verified"
+    },
+    {
+      "id": "g_32341--parent_child--g_12287",
+      "source": "g_32341",
+      "target": "g_12287",
+      "type": "parent_child",
+      "label": "Father",
+      "verification": "verified"
+    },
+    {
+      "id": "g_32340--parent_child--g_12287",
+      "source": "g_32340",
+      "target": "g_12287",
+      "type": "parent_child",
+      "label": "Mother",
+      "verification": "verified"
+    },
+    {
+      "id": "g_32345--sibling--g_12287",
+      "source": "g_32345",
+      "target": "g_12287",
+      "type": "sibling",
+      "label": "Siblings",
+      "verification": "verified"
+    },
+    {
+      "id": "g_32343--parent_child--g_32342",
+      "source": "g_32343",
+      "target": "g_32342",
+      "type": "parent_child",
+      "label": "Father",
+      "verification": "verified"
+    },
+    {
+      "id": "g_32344--parent_child--g_32342",
+      "source": "g_32344",
+      "target": "g_32342",
+      "type": "parent_child",
+      "label": "Mother",
+      "verification": "verified"
+    },
+    {
+      "id": "g_32340--sibling--g_32342",
+      "source": "g_32340",
+      "target": "g_32342",
+      "type": "sibling",
+      "label": "Siblings",
+      "verification": "verified"
+    },
+    {
+      "id": "g_32372--parent_child--p_julio_liberal_minister",
+      "source": "g_32372",
+      "target": "p_julio_liberal_minister",
+      "type": "parent_child",
+      "label": "Father",
+      "verification": "verified"
+    },
+    {
+      "id": "g_32376--sibling--p_julio_liberal_minister",
+      "source": "g_32376",
+      "target": "p_julio_liberal_minister",
+      "type": "sibling",
+      "label": "Siblings",
+      "verification": "verified"
+    },
+    {
+      "id": "g_32376--parent_child--g_32378",
+      "source": "g_32376",
+      "target": "g_32378",
+      "type": "parent_child",
+      "label": "Direct Royal Line",
+      "verification": "verified"
+    },
+    {
+      "id": "g_32372--parent_child--g_32376",
+      "source": "g_32372",
+      "target": "g_32376",
+      "type": "parent_child",
+      "label": "Direct Royal Line",
+      "verification": "verified"
+    },
+    {
+      "id": "g_32370--parent_child--g_32372",
+      "source": "g_32370",
+      "target": "g_32372",
+      "type": "parent_child",
+      "label": "Direct Royal Line",
+      "verification": "verified"
+    },
+    {
+      "id": "g_32368--parent_child--g_32370",
+      "source": "g_32368",
+      "target": "g_32370",
+      "type": "parent_child",
+      "label": "Direct Royal Line",
+      "verification": "verified"
+    },
+    {
+      "id": "g_32366--parent_child--g_32368",
+      "source": "g_32366",
+      "target": "g_32368",
+      "type": "parent_child",
+      "label": "Direct Royal Line",
+      "verification": "verified"
+    },
+    {
+      "id": "g_32364--parent_child--g_32366",
+      "source": "g_32364",
+      "target": "g_32366",
+      "type": "parent_child",
+      "label": "Direct Royal Line",
+      "verification": "verified"
+    },
+    {
+      "id": "g_32362--parent_child--g_32364",
+      "source": "g_32362",
+      "target": "g_32364",
+      "type": "parent_child",
+      "label": "Direct Royal Line",
+      "verification": "verified"
+    },
+    {
+      "id": "g_32360--parent_child--g_32362",
+      "source": "g_32360",
+      "target": "g_32362",
+      "type": "parent_child",
+      "label": "Direct Royal Line",
+      "verification": "verified"
+    },
+    {
+      "id": "g_31817--parent_child--g_32360",
+      "source": "g_31817",
+      "target": "g_32360",
+      "type": "parent_child",
+      "label": "Direct Royal Line",
+      "verification": "verified"
+    },
+    {
+      "id": "g_31813--parent_child--g_31817",
+      "source": "g_31813",
+      "target": "g_31817",
+      "type": "parent_child",
+      "label": "Direct Royal Line",
+      "verification": "verified"
+    },
+    {
+      "id": "g_31810--parent_child--g_31813",
+      "source": "g_31810",
+      "target": "g_31813",
+      "type": "parent_child",
+      "label": "Direct Royal Line",
+      "verification": "verified"
+    },
+    {
+      "id": "g_19337--parent_child--g_31810",
+      "source": "g_19337",
+      "target": "g_31810",
+      "type": "parent_child",
+      "label": "Direct Royal Line",
+      "verification": "verified"
+    },
+    {
+      "id": "g_689--parent_child--g_19337",
+      "source": "g_689",
+      "target": "g_19337",
+      "type": "parent_child",
+      "label": "Direct Royal Line",
+      "verification": "verified"
+    },
+    {
+      "id": "g_482--parent_child--g_689",
+      "source": "g_482",
+      "target": "g_689",
+      "type": "parent_child",
+      "label": "Direct Royal Line",
+      "verification": "verified"
+    },
+    {
+      "id": "g_409--parent_child--g_482",
+      "source": "g_409",
+      "target": "g_482",
+      "type": "parent_child",
+      "label": "Direct Royal Line",
+      "verification": "verified"
+    },
+    {
+      "id": "g_221--parent_child--g_409",
+      "source": "g_221",
+      "target": "g_409",
+      "type": "parent_child",
+      "label": "Direct Royal Line",
+      "verification": "verified"
+    },
+    {
+      "id": "g_168--parent_child--g_221",
+      "source": "g_168",
+      "target": "g_221",
+      "type": "parent_child",
+      "label": "Direct Royal Line",
+      "verification": "verified"
+    },
+    {
+      "id": "g_136--parent_child--g_168",
+      "source": "g_136",
+      "target": "g_168",
+      "type": "parent_child",
+      "label": "Direct Royal Line",
+      "verification": "verified"
+    },
+    {
+      "id": "g_1--parent_child--g_136",
+      "source": "g_1",
+      "target": "g_136",
+      "type": "parent_child",
+      "label": "Direct Royal Line",
+      "verification": "verified"
+    },
+    {
+      "id": "g_40--parent_child--g_1",
+      "source": "g_40",
+      "target": "g_1",
+      "type": "parent_child",
+      "label": "Parent of First King",
+      "verification": "verified"
+    },
+    {
+      "id": "g_29--parent_child--g_40",
+      "source": "g_29",
+      "target": "g_40",
+      "type": "parent_child",
+      "label": "Direct Imperial/Royal Line",
+      "verification": "verified"
+    },
+    {
+      "id": "g_17--parent_child--g_29",
+      "source": "g_17",
+      "target": "g_29",
+      "type": "parent_child",
+      "label": "Direct Imperial/Royal Line",
+      "verification": "verified"
+    },
+    {
+      "id": "g_7--parent_child--g_17",
+      "source": "g_7",
+      "target": "g_17",
+      "type": "parent_child",
+      "label": "Direct Imperial/Royal Line",
+      "verification": "verified"
+    },
+    {
+      "id": "g_5--parent_child--g_7",
+      "source": "g_5",
+      "target": "g_7",
+      "type": "parent_child",
+      "label": "Direct Imperial/Royal Line",
+      "verification": "verified"
+    },
+    {
+      "id": "g_7678--parent_child--g_5",
+      "source": "g_7678",
+      "target": "g_5",
+      "type": "parent_child",
+      "label": "Direct Imperial/Royal Line",
+      "verification": "verified"
+    },
+    {
+      "id": "g_11621--parent_child--g_7678",
+      "source": "g_11621",
+      "target": "g_7678",
+      "type": "parent_child",
+      "label": "Direct Imperial/Royal Line",
+      "verification": "verified"
+    },
+    {
+      "id": "g_42244--parent_child--g_11621",
+      "source": "g_42244",
+      "target": "g_11621",
+      "type": "parent_child",
+      "label": "Direct Imperial/Royal Line",
+      "verification": "verified"
+    },
+    {
+      "id": "g_42243--parent_child--g_42244",
+      "source": "g_42243",
+      "target": "g_42244",
+      "type": "parent_child",
+      "label": "Direct Imperial/Royal Line",
+      "verification": "verified"
+    },
+    {
+      "id": "g_42241--parent_child--g_42243",
+      "source": "g_42241",
+      "target": "g_42243",
+      "type": "parent_child",
+      "label": "Direct Imperial/Royal Line",
+      "verification": "verified"
+    },
+    {
+      "id": "g_33166--parent_child--g_42241",
+      "source": "g_33166",
+      "target": "g_42241",
+      "type": "parent_child",
+      "label": "Direct Imperial/Royal Line",
+      "verification": "verified"
+    },
+    {
+      "id": "g_33165--parent_child--g_33166",
+      "source": "g_33165",
+      "target": "g_33166",
+      "type": "parent_child",
+      "label": "Direct Imperial/Royal Line",
+      "verification": "verified"
+    },
+    {
+      "id": "g_42--parent_child--g_1",
+      "source": "g_42",
+      "target": "g_1",
+      "type": "parent_child",
+      "label": "Parent of First King",
+      "verification": "verified"
+    },
+    {
+      "id": "g_30--parent_child--g_42",
+      "source": "g_30",
+      "target": "g_42",
+      "type": "parent_child",
+      "label": "Direct Imperial/Royal Line",
+      "verification": "verified"
+    },
+    {
+      "id": "g_16--parent_child--g_30",
+      "source": "g_16",
+      "target": "g_30",
+      "type": "parent_child",
+      "label": "Direct Imperial/Royal Line",
+      "verification": "verified"
+    },
+    {
+      "id": "g_40--marriage--g_42",
+      "source": "g_40",
+      "target": "g_42",
+      "type": "marriage",
+      "label": "Count & Countess of Portugal",
+      "verification": "verified"
+    },
+    {
+      "id": "p_sousa_lopes_grandfather--marriage--p_karin_pollmann_georgi",
+      "source": "p_sousa_lopes_grandfather",
+      "target": "p_karin_pollmann_georgi",
+      "type": "marriage",
+      "label": "Married",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_sousa_lopes_grandfather--parent_child--p_joana_georgi_sousa_lopes",
+      "source": "p_sousa_lopes_grandfather",
+      "target": "p_joana_georgi_sousa_lopes",
+      "type": "parent_child",
+      "label": "Father",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_karin_pollmann_georgi--parent_child--p_joana_georgi_sousa_lopes",
+      "source": "p_karin_pollmann_georgi",
+      "target": "p_joana_georgi_sousa_lopes",
+      "type": "parent_child",
+      "label": "Mother",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_joana_georgi_sousa_lopes--sibling--p_catarina_georgi_sousa_lopes",
+      "source": "p_joana_georgi_sousa_lopes",
+      "target": "p_catarina_georgi_sousa_lopes",
+      "type": "sibling",
+      "label": "Georgi de Sousa Lopes Siblings",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_joana_georgi_sousa_lopes--sibling--p_dinis_georgi_sousa_lopes",
+      "source": "p_joana_georgi_sousa_lopes",
+      "target": "p_dinis_georgi_sousa_lopes",
+      "type": "sibling",
+      "label": "Georgi de Sousa Lopes Siblings",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_manuel_sousa_lopes--marriage--p_elvira_nogueira_sousa_lopes",
+      "source": "p_manuel_sousa_lopes",
+      "target": "p_elvira_nogueira_sousa_lopes",
+      "type": "marriage",
+      "label": "Married",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_manuel_sousa_lopes--parent_child--p_sousa_lopes_grandfather",
+      "source": "p_manuel_sousa_lopes",
+      "target": "p_sousa_lopes_grandfather",
+      "type": "parent_child",
+      "label": "Father",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_elvira_nogueira_sousa_lopes--parent_child--p_sousa_lopes_grandfather",
+      "source": "p_elvira_nogueira_sousa_lopes",
+      "target": "p_sousa_lopes_grandfather",
+      "type": "parent_child",
+      "label": "Mother",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_manuel_sousa_lopes--parent_child--p_manuel_artur_sousa_lopes",
+      "source": "p_manuel_sousa_lopes",
+      "target": "p_manuel_artur_sousa_lopes",
+      "type": "parent_child",
+      "label": "Father",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_elvira_nogueira_sousa_lopes--parent_child--p_manuel_artur_sousa_lopes",
+      "source": "p_elvira_nogueira_sousa_lopes",
+      "target": "p_manuel_artur_sousa_lopes",
+      "type": "parent_child",
+      "label": "Mother",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "ctx_johannes_pollmann_georgi--heritage_branch--p_karin_pollmann_georgi",
+      "source": "ctx_johannes_pollmann_georgi",
+      "target": "p_karin_pollmann_georgi",
+      "type": "heritage_branch",
+      "label": "Pollmann Georgi Archival Context",
+      "verification": "heritage_context"
+    },
+    {
+      "id": "g_34459--parent_child--g_371951",
+      "source": "g_34459",
+      "target": "g_371951",
+      "type": "parent_child",
+      "label": "Parent",
+      "verification": "verified"
+    },
+    {
+      "id": "g_34460--parent_child--g_371951",
+      "source": "g_34460",
+      "target": "g_371951",
+      "type": "parent_child",
+      "label": "Parent",
+      "verification": "verified"
+    },
+    {
+      "id": "g_34459--marriage--g_34460",
+      "source": "g_34459",
+      "target": "g_34460",
+      "type": "marriage",
+      "label": "Married",
+      "verification": "verified"
+    },
+    {
+      "id": "g_21604--parent_child--g_34459",
+      "source": "g_21604",
+      "target": "g_34459",
+      "type": "parent_child",
+      "label": "Parent",
+      "verification": "verified"
+    },
+    {
+      "id": "g_21605--parent_child--g_34459",
+      "source": "g_21605",
+      "target": "g_34459",
+      "type": "parent_child",
+      "label": "Parent",
+      "verification": "verified"
+    },
+    {
+      "id": "g_21604--marriage--g_21605",
+      "source": "g_21604",
+      "target": "g_21605",
+      "type": "marriage",
+      "label": "Married",
+      "verification": "verified"
+    },
+    {
+      "id": "g_35281--parent_child--g_34460",
+      "source": "g_35281",
+      "target": "g_34460",
+      "type": "parent_child",
+      "label": "Parent",
+      "verification": "verified"
+    },
+    {
+      "id": "g_35282--parent_child--g_34460",
+      "source": "g_35282",
+      "target": "g_34460",
+      "type": "parent_child",
+      "label": "Parent",
+      "verification": "verified"
+    },
+    {
+      "id": "g_35281--marriage--g_35282",
+      "source": "g_35281",
+      "target": "g_35282",
+      "type": "marriage",
+      "label": "Married",
+      "verification": "verified"
+    },
+    {
+      "id": "g_34457--parent_child--g_21604",
+      "source": "g_34457",
+      "target": "g_21604",
+      "type": "parent_child",
+      "label": "Parent",
+      "verification": "verified"
+    },
+    {
+      "id": "g_34458--parent_child--g_21604",
+      "source": "g_34458",
+      "target": "g_21604",
+      "type": "parent_child",
+      "label": "Parent",
+      "verification": "verified"
+    },
+    {
+      "id": "g_34457--marriage--g_34458",
+      "source": "g_34457",
+      "target": "g_34458",
+      "type": "marriage",
+      "label": "Married",
+      "verification": "verified"
+    },
+    {
+      "id": "g_35176--parent_child--g_21605",
+      "source": "g_35176",
+      "target": "g_21605",
+      "type": "parent_child",
+      "label": "Parent",
+      "verification": "verified"
+    },
+    {
+      "id": "g_35177--parent_child--g_21605",
+      "source": "g_35177",
+      "target": "g_21605",
+      "type": "parent_child",
+      "label": "Parent",
+      "verification": "verified"
+    },
+    {
+      "id": "g_35176--marriage--g_35177",
+      "source": "g_35176",
+      "target": "g_35177",
+      "type": "marriage",
+      "label": "Married",
+      "verification": "verified"
+    },
+    {
+      "id": "g_125497--parent_child--g_35281",
+      "source": "g_125497",
+      "target": "g_35281",
+      "type": "parent_child",
+      "label": "Parent",
+      "verification": "verified"
+    },
+    {
+      "id": "g_127826--parent_child--g_35281",
+      "source": "g_127826",
+      "target": "g_35281",
+      "type": "parent_child",
+      "label": "Parent",
+      "verification": "verified"
+    },
+    {
+      "id": "g_125497--marriage--g_127826",
+      "source": "g_125497",
+      "target": "g_127826",
+      "type": "marriage",
+      "label": "Married",
+      "verification": "verified"
+    },
+    {
+      "id": "g_44887--parent_child--g_35282",
+      "source": "g_44887",
+      "target": "g_35282",
+      "type": "parent_child",
+      "label": "Parent",
+      "verification": "verified"
+    },
+    {
+      "id": "g_44886--parent_child--g_35282",
+      "source": "g_44886",
+      "target": "g_35282",
+      "type": "parent_child",
+      "label": "Parent",
+      "verification": "verified"
+    },
+    {
+      "id": "g_44887--marriage--g_44886",
+      "source": "g_44887",
+      "target": "g_44886",
+      "type": "marriage",
+      "label": "Married",
+      "verification": "verified"
+    },
+    {
+      "id": "g_34710--parent_child--g_34457",
+      "source": "g_34710",
+      "target": "g_34457",
+      "type": "parent_child",
+      "label": "Parent",
+      "verification": "verified"
+    },
+    {
+      "id": "g_35196--parent_child--g_34457",
+      "source": "g_35196",
+      "target": "g_34457",
+      "type": "parent_child",
+      "label": "Parent",
+      "verification": "verified"
+    },
+    {
+      "id": "g_34710--marriage--g_35196",
+      "source": "g_34710",
+      "target": "g_35196",
+      "type": "marriage",
+      "label": "Married",
+      "verification": "verified"
+    },
+    {
+      "id": "g_44813--parent_child--g_34458",
+      "source": "g_44813",
+      "target": "g_34458",
+      "type": "parent_child",
+      "label": "Parent",
+      "verification": "verified"
+    },
+    {
+      "id": "g_44812--parent_child--g_34458",
+      "source": "g_44812",
+      "target": "g_34458",
+      "type": "parent_child",
+      "label": "Parent",
+      "verification": "verified"
+    },
+    {
+      "id": "g_44813--marriage--g_44812",
+      "source": "g_44813",
+      "target": "g_44812",
+      "type": "marriage",
+      "label": "Married",
+      "verification": "verified"
+    },
+    {
+      "id": "g_139719--parent_child--g_35176",
+      "source": "g_139719",
+      "target": "g_35176",
+      "type": "parent_child",
+      "label": "Parent",
+      "verification": "verified"
+    },
+    {
+      "id": "g_139720--parent_child--g_35176",
+      "source": "g_139720",
+      "target": "g_35176",
+      "type": "parent_child",
+      "label": "Parent",
+      "verification": "verified"
+    },
+    {
+      "id": "g_139719--marriage--g_139720",
+      "source": "g_139719",
+      "target": "g_139720",
+      "type": "marriage",
+      "label": "Married",
+      "verification": "verified"
+    },
+    {
+      "id": "g_139726--parent_child--g_35177",
+      "source": "g_139726",
+      "target": "g_35177",
+      "type": "parent_child",
+      "label": "Parent",
+      "verification": "verified"
+    },
+    {
+      "id": "g_139727--parent_child--g_35177",
+      "source": "g_139727",
+      "target": "g_35177",
+      "type": "parent_child",
+      "label": "Parent",
+      "verification": "verified"
+    },
+    {
+      "id": "g_139726--marriage--g_139727",
+      "source": "g_139726",
+      "target": "g_139727",
+      "type": "marriage",
+      "label": "Married",
+      "verification": "verified"
+    },
+    {
+      "id": "g_139734--parent_child--g_125497",
+      "source": "g_139734",
+      "target": "g_125497",
+      "type": "parent_child",
+      "label": "Parent",
+      "verification": "verified"
+    },
+    {
+      "id": "g_139735--parent_child--g_125497",
+      "source": "g_139735",
+      "target": "g_125497",
+      "type": "parent_child",
+      "label": "Parent",
+      "verification": "verified"
+    },
+    {
+      "id": "g_139734--marriage--g_139735",
+      "source": "g_139734",
+      "target": "g_139735",
+      "type": "marriage",
+      "label": "Married",
+      "verification": "verified"
+    },
+    {
+      "id": "g_139736--parent_child--g_127826",
+      "source": "g_139736",
+      "target": "g_127826",
+      "type": "parent_child",
+      "label": "Parent",
+      "verification": "verified"
+    },
+    {
+      "id": "g_139737--parent_child--g_127826",
+      "source": "g_139737",
+      "target": "g_127826",
+      "type": "parent_child",
+      "label": "Parent",
+      "verification": "verified"
+    },
+    {
+      "id": "g_139736--marriage--g_139737",
+      "source": "g_139736",
+      "target": "g_139737",
+      "type": "marriage",
+      "label": "Married",
+      "verification": "verified"
+    },
+    {
+      "id": "g_139738--parent_child--g_44887",
+      "source": "g_139738",
+      "target": "g_44887",
+      "type": "parent_child",
+      "label": "Parent",
+      "verification": "verified"
+    },
+    {
+      "id": "g_139739--parent_child--g_44887",
+      "source": "g_139739",
+      "target": "g_44887",
+      "type": "parent_child",
+      "label": "Parent",
+      "verification": "verified"
+    },
+    {
+      "id": "g_139738--marriage--g_139739",
+      "source": "g_139738",
+      "target": "g_139739",
+      "type": "marriage",
+      "label": "Married",
+      "verification": "verified"
+    },
+    {
+      "id": "g_44885--parent_child--g_44886",
+      "source": "g_44885",
+      "target": "g_44886",
+      "type": "parent_child",
+      "label": "Parent",
+      "verification": "verified"
+    },
+    {
+      "id": "g_44884--parent_child--g_44886",
+      "source": "g_44884",
+      "target": "g_44886",
+      "type": "parent_child",
+      "label": "Parent",
+      "verification": "verified"
+    },
+    {
+      "id": "g_44885--marriage--g_44884",
+      "source": "g_44885",
+      "target": "g_44884",
+      "type": "marriage",
+      "label": "Married",
+      "verification": "verified"
+    },
+    {
+      "id": "g_34459--parent_child--g_366535",
+      "source": "g_34459",
+      "target": "g_366535",
+      "type": "parent_child",
+      "label": "Father",
+      "verification": "verified"
+    },
+    {
+      "id": "g_34460--parent_child--g_366535",
+      "source": "g_34460",
+      "target": "g_366535",
+      "type": "parent_child",
+      "label": "Mother",
+      "verification": "verified"
+    },
+    {
+      "id": "g_371951--sibling--g_366535",
+      "source": "g_371951",
+      "target": "g_366535",
+      "type": "sibling",
+      "label": "Siblings",
+      "verification": "verified"
+    },
+    {
+      "id": "g_34459--parent_child--g_359937",
+      "source": "g_34459",
+      "target": "g_359937",
+      "type": "parent_child",
+      "label": "Father",
+      "verification": "verified"
+    },
+    {
+      "id": "g_34460--parent_child--g_359937",
+      "source": "g_34460",
+      "target": "g_359937",
+      "type": "parent_child",
+      "label": "Mother",
+      "verification": "verified"
+    },
+    {
+      "id": "g_371951--sibling--g_359937",
+      "source": "g_371951",
+      "target": "g_359937",
+      "type": "sibling",
+      "label": "Siblings",
+      "verification": "verified"
+    },
+    {
+      "id": "g_34459--parent_child--g_371459",
+      "source": "g_34459",
+      "target": "g_371459",
+      "type": "parent_child",
+      "label": "Father",
+      "verification": "verified"
+    },
+    {
+      "id": "g_34460--parent_child--g_371459",
+      "source": "g_34460",
+      "target": "g_371459",
+      "type": "parent_child",
+      "label": "Mother",
+      "verification": "verified"
+    },
+    {
+      "id": "g_371951--sibling--g_371459",
+      "source": "g_371951",
+      "target": "g_371459",
+      "type": "sibling",
+      "label": "Siblings",
+      "verification": "verified"
+    },
+    {
+      "id": "g_35819--parent_child--g_35196",
+      "source": "g_35819",
+      "target": "g_35196",
+      "type": "parent_child",
+      "label": "Abreu Coutinho Royal Line",
+      "verification": "verified"
+    },
+    {
+      "id": "g_35818--parent_child--g_35819",
+      "source": "g_35818",
+      "target": "g_35819",
+      "type": "parent_child",
+      "label": "Abreu Coutinho Royal Line",
+      "verification": "verified"
+    },
+    {
+      "id": "g_35785--parent_child--g_35818",
+      "source": "g_35785",
+      "target": "g_35818",
+      "type": "parent_child",
+      "label": "Abreu Coutinho Royal Line",
+      "verification": "verified"
+    },
+    {
+      "id": "g_35766--parent_child--g_35785",
+      "source": "g_35766",
+      "target": "g_35785",
+      "type": "parent_child",
+      "label": "Abreu Coutinho Royal Line",
+      "verification": "verified"
+    },
+    {
+      "id": "g_35748--parent_child--g_35766",
+      "source": "g_35748",
+      "target": "g_35766",
+      "type": "parent_child",
+      "label": "Abreu Coutinho Royal Line",
+      "verification": "verified"
+    },
+    {
+      "id": "g_42552--parent_child--g_35748",
+      "source": "g_42552",
+      "target": "g_35748",
+      "type": "parent_child",
+      "label": "Abreu Coutinho Royal Line",
+      "verification": "verified"
+    },
+    {
+      "id": "g_42557--parent_child--g_42552",
+      "source": "g_42557",
+      "target": "g_42552",
+      "type": "parent_child",
+      "label": "Abreu Coutinho Royal Line",
+      "verification": "verified"
+    },
+    {
+      "id": "g_42558--parent_child--g_42557",
+      "source": "g_42558",
+      "target": "g_42557",
+      "type": "parent_child",
+      "label": "Abreu Coutinho Royal Line",
+      "verification": "verified"
+    },
+    {
+      "id": "g_42574--parent_child--g_42558",
+      "source": "g_42574",
+      "target": "g_42558",
+      "type": "parent_child",
+      "label": "Abreu Coutinho Royal Line",
+      "verification": "verified"
+    },
+    {
+      "id": "g_42576--parent_child--g_42574",
+      "source": "g_42576",
+      "target": "g_42574",
+      "type": "parent_child",
+      "label": "Abreu Coutinho Royal Line",
+      "verification": "verified"
+    },
+    {
+      "id": "g_42579--parent_child--g_42576",
+      "source": "g_42579",
+      "target": "g_42576",
+      "type": "parent_child",
+      "label": "Abreu Coutinho Royal Line",
+      "verification": "verified"
+    },
+    {
+      "id": "g_42581--parent_child--g_42579",
+      "source": "g_42581",
+      "target": "g_42579",
+      "type": "parent_child",
+      "label": "Abreu Coutinho Royal Line",
+      "verification": "verified"
+    },
+    {
+      "id": "g_447405--parent_child--g_42581",
+      "source": "g_447405",
+      "target": "g_42581",
+      "type": "parent_child",
+      "label": "Abreu Coutinho Royal Line",
+      "verification": "verified"
+    },
+    {
+      "id": "g_1261--parent_child--g_447405",
+      "source": "g_1261",
+      "target": "g_447405",
+      "type": "parent_child",
+      "label": "Abreu Coutinho Royal Line",
+      "verification": "verified"
+    },
+    {
+      "id": "g_1052--parent_child--g_1261",
+      "source": "g_1052",
+      "target": "g_1261",
+      "type": "parent_child",
+      "label": "Mother (Royal Sousa Chichorro)",
+      "verification": "verified"
+    },
+    {
+      "id": "g_1472--parent_child--g_1052",
+      "source": "g_1472",
+      "target": "g_1052",
+      "type": "parent_child",
+      "label": "Royal Sousa Chichorro Line",
+      "verification": "verified"
+    },
+    {
+      "id": "g_486--parent_child--g_1472",
+      "source": "g_486",
+      "target": "g_1472",
+      "type": "parent_child",
+      "label": "Royal Sousa Chichorro Line",
+      "verification": "verified"
+    },
+    {
+      "id": "g_373--parent_child--g_486",
+      "source": "g_373",
+      "target": "g_486",
+      "type": "parent_child",
+      "label": "Royal Sousa Chichorro Line",
+      "verification": "verified"
+    },
+    {
+      "id": "g_221--parent_child--g_373",
+      "source": "g_221",
+      "target": "g_373",
+      "type": "parent_child",
+      "label": "Royal Sousa Chichorro Line",
+      "verification": "verified"
+    }
+  ]
+}

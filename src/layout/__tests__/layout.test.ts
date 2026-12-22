@@ -1,0 +1,120 @@
+import * as fc from 'fast-check';
+import { describe, expect, it, vi } from 'vitest';
+import { ERAS } from '../../domain/eras';
+import { ID, people } from '../../domain/graph';
+import { depthsFromLourenco, depthsFromMariaRita } from '../../domain/generation';
+import { astrolabe, depthAtRadius, ringRadius } from '../astrolabe';
+import { chronos, placementYear, type Point } from '../chronos';
+import { FIRST_YEAR, LAST_YEAR, TIMELINE_WIDTH, xToYear, yearToX } from '../eraScale';
+
+function closest(positions: ReadonlyMap<string, Point>) {
+  const all = [...positions];
+  let best = { d: Infinity, pair: '' };
+  for (let i = 0; i < all.length; i++)
+    for (let j = i + 1; j < all.length; j++) {
+      const [a, p] = all[i]!;
+      const [b, q] = all[j]!;
+      const d = Math.hypot(p.x - q.x, p.y - q.y);
+      if (d < best.d) best = { d, pair: `${a} / ${b}` };
+    }
+  return best;
+}
+
+describe('eraScale', () => {
+  const year = fc.double({ min: 700, max: 2100, noNaN: true });
+
+  it('is contiguous across nine eras from 747 to 2025', () => {
+    expect(ERAS).toHaveLength(9);
+    ERAS.slice(1).forEach((e, i) => expect(e.from).toBe(ERAS[i]!.to));
+    expect([FIRST_YEAR, LAST_YEAR]).toEqual([747, 2025]);
+    expect(yearToX(747)).toBe(0);
+    expect(yearToX(2025)).toBeCloseTo(TIMELINE_WIDTH, 6);
+  });
+  it('is strictly monotonic', async () => {
+    await fc.assert(
+      fc.property(year, year, (a, b) => {
+        fc.pre(Math.abs(a - b) > 1e-6);
+        expect(Math.sign(yearToX(a) - yearToX(b))).toBe(Math.sign(a - b));
+      }),
+      { numRuns: 1000 },
+    );
+  });
+  it('round-trips in both directions', async () => {
+    await fc.assert(
+      fc.property(year, (y) => {
+        expect(xToYear(yearToX(y))).toBeCloseTo(y, 6);
+      }),
+      { numRuns: 1000 },
+    );
+    await fc.assert(
+      fc.property(fc.double({ min: -200, max: TIMELINE_WIDTH + 200, noNaN: true }), (x) => {
+        expect(yearToX(xToYear(x))).toBeCloseTo(x, 6);
+      }),
+      { numRuns: 1000 },
+    );
+  });
+});
+
+describe('astrolabe layout', () => {
+  it('places everyone, with the family core where the design fixes it', () => {
+    expect(astrolabe.size).toBe(people.length);
+    const near = (id: string, x: number, y: number) => {
+      expect(astrolabe.get(id)!.x).toBeCloseTo(x, 6);
+      expect(astrolabe.get(id)!.y).toBeCloseTo(y, 6);
+    };
+    near(ID.lourenco, 0, 0);
+    near(ID.benedita, 0, 115);
+  });
+  it('puts every ancestor on the ring of its generation', () => {
+    for (const [id, d] of depthsFromLourenco) {
+      const p = astrolabe.get(id)!;
+      expect(Math.hypot(p.x, p.y)).toBeCloseTo(ringRadius(d), 6);
+    }
+    for (const [id, d] of depthsFromMariaRita) {
+      if (d === 0 || depthsFromLourenco.has(id)) continue;
+      const p = astrolabe.get(id)!;
+      expect(Math.hypot(p.x, p.y)).toBeCloseTo(ringRadius(d), 6);
+    }
+  });
+  it('keeps nodes apart', () => {
+    const c = closest(astrolabe);
+    expect(c.d, c.pair).toBeGreaterThanOrEqual(64);
+  });
+  it('leaves room beside Lourenço and Maria Rita for their names', () => {
+    const { x } = astrolabe.get(ID.mariaRita)!;
+    for (const p of people) {
+      const at = astrolabe.get(p.id)!;
+      if (Math.abs(at.y) >= 44) continue;
+      expect(at.x > -190 && at.x < 0, p.name).toBe(false);
+      expect(at.x > x && at.x < x + 170, p.name).toBe(false);
+    }
+  });
+  it('inverts ring radius to generation depth', () => {
+    for (let d = 0; d <= 40; d++) expect(depthAtRadius(ringRadius(d))).toBeCloseTo(d, 9);
+  });
+});
+
+describe('chronos layout', () => {
+  it('keeps nodes apart', () => {
+    const c = closest(chronos.positions);
+    expect(c.d, c.pair).toBeGreaterThanOrEqual(56);
+  });
+  it('places recorded birth years exactly on the scale and everyone inside their lane', () => {
+    for (const p of people) {
+      const at = chronos.positions.get(p.id)!;
+      if (p.birthYear !== null) expect(at.x).toBeCloseTo(yearToX(p.birthYear), 6);
+      const lane = chronos.lanes.find((l) => l.house === p.house)!;
+      expect(at.y).toBeGreaterThan(lane.top);
+      expect(at.y).toBeLessThan(lane.top + lane.height);
+      expect(Number.isFinite(placementYear(p.id))).toBe(true);
+    }
+  });
+});
+
+it('layouts are deterministic across fresh evaluations', async () => {
+  vi.resetModules();
+  const again = await import('../astrolabe');
+  const againChronos = await import('../chronos');
+  expect([...again.astrolabe]).toEqual([...astrolabe]);
+  expect([...againChronos.chronos.positions]).toEqual([...chronos.positions]);
+});

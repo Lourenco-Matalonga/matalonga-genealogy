@@ -1,0 +1,161 @@
+import { create } from 'zustand';
+import { hasPerson, person } from '../domain/graph';
+import { findKinship } from '../domain/pathfinder';
+import { isVerified } from '../domain/provenance';
+import type { HouseId } from '../domain/schema';
+import { LAST_YEAR } from '../layout/eraScale';
+
+export const VIEWS = ['astrolabe', 'chronos', 'atlas'] as const;
+export type View = (typeof VIEWS)[number];
+
+export interface AppState {
+  view: View;
+  selected: string | null;
+  /** Mobile bottom sheet: peek header or full drawer. */
+  dossierExpanded: boolean;
+  pathOpen: boolean;
+  pathA: string | null;
+  pathB: string | null;
+  royal: boolean;
+  igniting: boolean;
+  verifiedOnly: boolean;
+  motion: boolean;
+  searchOpen: boolean;
+  legendOpen: boolean;
+  soloHouse: HouseId | null;
+  atlasHouse: HouseId;
+  scrubYear: number;
+  /** Phones default to the vertical era feed; `chart` shows the canvas timeline instead. */
+  chronosMode: 'feed' | 'chart';
+}
+
+const visible = (id: string | null, verifiedOnly: boolean): id is string =>
+  id !== null && hasPerson(id) && (!verifiedOnly || isVerified(person(id).verification));
+
+export const initialState: AppState = {
+  view: 'astrolabe',
+  selected: null,
+  dossierExpanded: false,
+  pathOpen: false,
+  pathA: null,
+  pathB: null,
+  royal: false,
+  igniting: false,
+  verifiedOnly: false,
+  motion: true,
+  searchOpen: false,
+  legendOpen: false,
+  soloHouse: null,
+  atlasHouse: 'silva_sanches',
+  scrubYear: LAST_YEAR,
+  chronosMode: 'feed',
+};
+
+export const useStore = create<AppState>()(() => initialState);
+const set = useStore.setState;
+const get = useStore.getState;
+
+export const actions = {
+  setView(view: View) {
+    set({
+      view,
+      igniting: false,
+      legendOpen: false,
+      ...(view === 'atlas' ? { selected: null, pathOpen: false, royal: false } : {}),
+    });
+  },
+  select(id: string | null) {
+    if (id !== null && !visible(id, get().verifiedOnly)) return;
+    set({ selected: id, igniting: false, legendOpen: false, ...(id === null ? { dossierExpanded: false } : {}) });
+  },
+  /** Select from outside the canvas, where the person's node may be on another view. */
+  reveal(id: string) {
+    const { view } = get();
+    set({ searchOpen: false, ...(view === 'atlas' ? { view: 'astrolabe' } : {}) });
+    actions.select(id);
+  },
+  openPath(a?: string | null, b?: string | null) {
+    const s = get();
+    set({
+      pathOpen: true,
+      igniting: false,
+      royal: false,
+      soloHouse: null,
+      legendOpen: false,
+      selected: null,
+      dossierExpanded: false,
+      ...(s.view === 'atlas' ? { view: 'astrolabe' } : {}),
+      ...(s.view === 'chronos' ? { chronosMode: 'chart' } : {}),
+      pathA: a === undefined ? s.pathA : a,
+      pathB: b === undefined ? s.pathB : b,
+    });
+  },
+  setPathEnd(end: 'A' | 'B', id: string | null) {
+    set(end === 'A' ? { pathA: id } : { pathB: id });
+  },
+  swapPath() {
+    set({ pathA: get().pathB, pathB: get().pathA });
+  },
+  closePath() {
+    set({ pathOpen: false });
+  },
+  toggleRoyal() {
+    set({ royal: !get().royal, igniting: false, pathOpen: false, soloHouse: null });
+  },
+  ignite() {
+    set({
+      view: 'astrolabe',
+      igniting: true,
+      royal: true,
+      selected: null,
+      dossierExpanded: false,
+      pathOpen: false,
+      legendOpen: false,
+      searchOpen: false,
+      soloHouse: null,
+      scrubYear: LAST_YEAR,
+    });
+  },
+  endIgnite() {
+    if (get().igniting) set({ igniting: false, royal: true });
+  },
+  toggleVerified() {
+    const verifiedOnly = !get().verifiedOnly;
+    const s = get();
+    set({
+      verifiedOnly,
+      selected: visible(s.selected, verifiedOnly) ? s.selected : null,
+      pathA: visible(s.pathA, verifiedOnly) ? s.pathA : null,
+      pathB: visible(s.pathB, verifiedOnly) ? s.pathB : null,
+    });
+  },
+  toggleMotion() {
+    set({ motion: !get().motion });
+  },
+  setSolo(house: HouseId | null) {
+    set({ soloHouse: get().soloHouse === house ? null : house, royal: false, pathOpen: false });
+  },
+  setSearch(open: boolean) {
+    set({ searchOpen: open, ...(open ? { igniting: false } : {}) });
+  },
+  setLegend(open: boolean) {
+    set({ legendOpen: open });
+  },
+  /** Escape closes the topmost layer. */
+  dismiss() {
+    const s = get();
+    if (s.searchOpen) set({ searchOpen: false });
+    else if (s.igniting) actions.endIgnite();
+    else if (s.legendOpen) set({ legendOpen: false });
+    else if (s.dossierExpanded) set({ dossierExpanded: false });
+    else if (s.selected) actions.select(null);
+    else if (s.pathOpen) set({ pathOpen: false });
+    else if (s.royal) set({ royal: false });
+    else if (s.soloHouse) set({ soloHouse: null });
+  },
+};
+
+export const activeKinship = (s: AppState) =>
+  s.pathOpen && s.pathA && s.pathB && s.pathA !== s.pathB
+    ? findKinship(s.pathA, s.pathB, s.verifiedOnly)
+    : null;
