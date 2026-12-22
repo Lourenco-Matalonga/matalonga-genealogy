@@ -40,6 +40,15 @@ export const ID = {
   rollo: 'g_453',
   leonorAquitania: 'g_103',
   marceloCaetano: 'g_32342',
+  barbarossa: 'g_7703',
+  fredericoII: 'g_7713',
+  alexiosI: 'g_180874',
+  alfredGreat: 'g_294329',
+  duncanI: 'g_9427',
+  elCid: 'g_7950',
+  sanchoIII: 'g_9',
+  guilhermeIX: 'g_14457',
+  fulkV: 'g_8624',
 } as const;
 
 const personIndex = new Map(people.map((p) => [p.id, p]));

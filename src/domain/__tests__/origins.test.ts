@@ -13,8 +13,8 @@ describe('origins', () => {
   it('puts every person in exactly one known region', () => {
     for (const p of people) expect(REGION_IDS, p.name).toContain(originOf(p).region);
     const listed = regionGroups().flatMap((g) => g.people.map((p) => p.id));
-    expect(listed).toHaveLength(254);
-    expect(new Set(listed).size).toBe(254);
+    expect(listed).toHaveLength(346);
+    expect(new Set(listed).size).toBe(346);
     expect(regionGroups().map((g) => g.region.id)).toEqual([...REGION_IDS]);
   });
   it.each([
@@ -30,7 +30,26 @@ describe('origins', () => {
     [ID.guilhermeI, 'inglaterra'],
     [ID.arnulf, 'austrasia'],
     [ID.charlemagne, 'austrasia'],
-    [ID.karin, 'alemanha'],
+    [ID.karin, 'lisboa'],
+    ['p_werner_pollmann_georgi', 'porto'],
+    ['p_johannes_konrad_georgi', 'alemanha'],
+    [ID.barbarossa, 'alemanha'],
+    ['g_210', 'alemanha'],
+    [ID.alexiosI, 'bizancio'],
+    ['g_11756', 'bizancio'],
+    [ID.alfredGreat, 'inglaterra'],
+    [ID.duncanI, 'inglaterra'],
+    [ID.elCid, 'castela_leao'],
+    [ID.guilhermeIX, 'aquitania'],
+    [ID.fulkV, 'franca'],
+    ['g_8582', 'italia'],
+    ['g_4154613', 'coimbra'],
+    // Lourosa is not Louro.
+    ['g_32364', 'coimbra'],
+    ['p_elvira_nogueira_sousa_lopes', 'porto'],
+    ['p_sofia_matalonga', 'barcelona'],
+    ['g_139719', 'minho'],
+    ['g_32362', 'lisboa'],
     ['g_42241', 'italia'],
     ['g_55049', 'minho'],
     ['p_manuel_sousa_lopes', 'famalicao'],
@@ -50,15 +69,16 @@ describe('origins', () => {
   it('counts houses to the size of the region, and follows the verified filter', () => {
     for (const g of regionGroups()) expect(g.houses.reduce((n, h) => n + h.count, 0), g.region.id).toBe(g.people.length);
     const verified = regionGroups(people.filter((p) => isVerified(p.verification)));
-    expect(verified.reduce((n, g) => n + g.people.length, 0)).toBe(253);
+    expect(verified.reduce((n, g) => n + g.people.length, 0)).toBe(345);
   });
 });
 
 describe('origins map', () => {
-  it('has a place in view for every region', () => {
+  it('has a place in view for every region, with a pin at the edge for those off the map', () => {
+    const offMap = new Set<string>(['bahia', 'bizancio']);
     for (const { id, portugal } of REGION_LIST) expect(inside(PINS[id].at, FRAMES[portugal ? 'portugal' : 'europa']), id).toBe(true);
     expect(inside(PORTUGAL_PIN.at, FRAMES.europa)).toBe(true);
-    for (const { id, at } of REGION_LIST) if (id !== 'bahia') expect(inside(at, FRAMES.europa), REGIONS[id].name).toBe(true);
+    for (const { id, at } of REGION_LIST) expect(inside(at, FRAMES.europa), REGIONS[id].name).toBe(!offMap.has(id));
   });
   it('keeps 44-pixel targets from covering each other on a 360-pixel phone', () => {
     for (const view of ['europa', 'portugal'] as const) {

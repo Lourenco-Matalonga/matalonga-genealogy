@@ -76,7 +76,7 @@ function gedcomName({ name, verification }: Person): string {
   const base = baseName(name);
   const title = name.split(',')[1]?.trim() ?? '';
   // Heritage entries are a house and a couple, not one person.
-  if (!isVerified(verification) || REGAL_TITLE.test(title) || ORDINAL.test(base)) return base;
+  if (!isVerified(verification) || REGAL_TITLE.test(title) || ORDINAL.test(base) || base.startsWith('Santa ')) return base;
   const words = base.split(' ');
   let given = words[0] === 'D.' ? 2 : 1;
   while (given < words.length - 1 && MORE_GIVEN.has(words[given]!)) given++;

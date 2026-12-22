@@ -136,15 +136,92 @@ function layoutArm(from: string, fromDepth: number, endBearing: number, out: Pla
   );
 }
 
-/** A second royal line joining the trunk at `child`. It runs beside the trunk, `near` degrees away at first and `far` from its fifth person on. */
-function layoutFeeder(child: string, childDepth: number, near: number, far: number, out: Placed): void {
-  const start = out.get(child)!.bearing;
-  unplacedLine(child, out).forEach((id, i) =>
-    out.set(id, {
-      r: ringRadius(childDepth + i + 1),
-      bearing: start + TRUNK_TWIST * (i + 1) + near + (far - near) * Math.min(i / 4, 1),
-    }),
-  );
+type Feeder = readonly [founder: string, child: string, near: number, far?: number];
+/** Bearing of the trunk where it crosses a ring. */
+type TrunkBearing = (depth: number) => number;
+
+/**
+ * A second royal line, beside the trunk from `founder` down to `child`: `near` degrees away at the person next
+ * to `child` and `far` from the fifth one on. Anyone already placed is skipped.
+ */
+function layoutFeeder([founder, child, near, far = near]: Feeder, trunkAt: TrunkBearing, out: Placed): void {
+  descentLine(founder, child)
+    .reverse()
+    .slice(1)
+    .filter((id) => !out.has(id))
+    .forEach((id, i) => {
+      const depth = depthsFromLourenco.get(id)!;
+      out.set(id, { r: ringRadius(depth), bearing: trunkAt(depth) + near + (far - near) * Math.min(i / 4, 1) });
+    });
+}
+
+/**
+ * Lourenço's other royal lines, by their distance from the trunk. Anticlockwise, from the trunk out: the Cid,
+ * Scotland, Wessex, Normandy, Anjou, Aquitaine, Barcelona and the Hohenstaufen of Sicily. Clockwise: León,
+ * Castile, the Hohenstaufen of Swabia and Byzantium.
+ */
+const FEEDERS: readonly Feeder[] = [
+  [ID.sanchoIII, ID.afonsoHenriques, 4],
+  [ID.urraca, ID.albuquerque, 4, 8],
+  [ID.rollo, ID.afonsoIII, -8],
+  [ID.elCid, 'g_169', -4, -2],
+  [ID.alfredGreat, 'g_88', -6],
+  [ID.duncanI, 'g_47', -4],
+  [ID.fulkV, 'g_112', -10],
+  [ID.guilhermeIX, 'g_144', -12],
+  [ID.wifredo, 'g_31810', -7, -15],
+  ['g_7712', ID.jaimeII, -18],
+  [ID.alexiosI, ID.afonsoX, 12],
+  [ID.barbarossa, 'g_210', 10],
+];
+
+/** Room along a ring between two of the untitled forebears. */
+const SLOT = 104;
+
+/**
+ * Bearings for one ring, nearest to those wanted: anticlockwise from `limit`, in order, never closer than
+ * `gap`. Neighbours that would overlap are pooled and centred on what they wanted (isotonic regression).
+ */
+function spread(wanted: readonly number[], gap: number, limit: number): number[] {
+  const pools: { sum: number; n: number }[] = [];
+  wanted.forEach((bearing, i) => {
+    let pool = { sum: bearing + i * gap, n: 1 };
+    for (let last = pools[pools.length - 1]; last && last.sum / last.n < pool.sum / pool.n; last = pools[pools.length - 1]) {
+      pool = { sum: pool.sum + last.sum, n: pool.n + last.n };
+      pools.pop();
+    }
+    pools.push(pool);
+  });
+  return pools.flatMap(({ sum, n }) => Array<number>(n).fill(sum / n)).map((v, i) => Math.min(v, limit) - i * gap);
+}
+
+/**
+ * The farming families of Viseu, Góis and Arganil: everyone above generation 6 who is on no royal line. Each
+ * ring keeps the order of the one inside it, so no two lines of descent cross, and fills the open sky
+ * anticlockwise of the trunk.
+ */
+function layoutForebears(trunk: readonly string[], trunkAt: TrunkBearing, out: Placed): void {
+  const first = depthsFromLourenco.get(trunk[0]!)!;
+  let inner = [...depthsFromLourenco]
+    .filter(([id, d]) => d === first && out.has(id))
+    .map(([id]) => id)
+    .sort((a, b) => out.get(b)!.bearing - out.get(a)!.bearing);
+  for (let depth = first + 1; inner.length > 0; depth++) {
+    const gap = ((SLOT / ringRadius(depth)) * 180) / Math.PI;
+    const ring: { id: string; wanted: number }[] = [];
+    const own = trunk[depth - first];
+    // A brother of the trunk stands next to it.
+    if (own) for (const s of related(own, 'sibling')) if (!out.has(s.id)) ring.push({ id: s.id, wanted: trunkAt(depth) });
+    for (const child of inner) {
+      const parents = parentsOf(child).filter((id) => !out.has(id));
+      parents.forEach((id, i) =>
+        ring.push({ id, wanted: out.get(child)!.bearing + gap * ((parents.length - 1) / 2 - i) }),
+      );
+    }
+    const bearings = spread(ring.map((p) => p.wanted), gap, trunkAt(depth) - gap);
+    ring.forEach(({ id }, i) => out.set(id, { r: ringRadius(depth), bearing: bearings[i]! }));
+    inner = [...(own ? [own] : []), ...ring.map((p) => p.id)];
+  }
 }
 
 /**
@@ -213,18 +290,10 @@ function computeAstrolabe(): Map<string, Point> {
   // The trunk: Fernanda's line out to Santo Arnulfo.
   const trunk = descentLine(ID.arnulf, 'g_32378').reverse();
   const start = placed.get('g_32378')!.bearing;
-  trunk.forEach((id, i) => placed.set(id, { r: ringRadius(6 + i), bearing: start + TRUNK_TWIST * i }));
-  const depthOnTrunk = (id: string) => 6 + trunk.indexOf(id);
-  // Eleanor of Aquitaine first, between the two lines that pass her, so that England's runs through Henry II.
-  const england = depthOnTrunk(ID.afonsoIII) + 3;
-  placed.set(ID.leonorAquitania, { r: ringRadius(england), bearing: start + TRUNK_TWIST * (england - 6) - 9.5 });
-  for (const [child, near, far] of [
-    [ID.afonsoHenriques, 4, 4], // Ferdinand I of León
-    [ID.albuquerque, 4, 8], // Castile, round to D. Urraca beside her father Afonso VI
-    [ID.afonsoIII, -6, -6], // William the Conqueror and the dukes of Normandy, to Rollo
-    ['g_31810', -7, -13], // The counts of Prades, Aragon and Barcelona, to Wifredo
-  ] as const)
-    layoutFeeder(child, depthOnTrunk(child), near, far, placed);
+  const trunkAt: TrunkBearing = (depth) => start + TRUNK_TWIST * (depth - 6);
+  trunk.forEach((id, i) => placed.set(id, { r: ringRadius(6 + i), bearing: trunkAt(6 + i) }));
+  for (const feeder of FEEDERS) layoutFeeder(feeder, trunkAt, placed);
+  layoutForebears(trunk, trunkAt, placed);
 
   // Maria Rita's five arms, anticlockwise to clockwise. Each ends where it rejoins an earlier one.
   const meeting = placed.get(ID.afonsoIII)!.bearing % 360;
@@ -235,9 +304,6 @@ function computeAstrolabe(): Map<string, Point> {
   // João's and Isabel's lines both reach José Lopes de Calheiros, who takes the ring of the shorter one.
   layoutArm('g_44816', 6, meeting + 14, placed); // João and Isabel → Mafra e Ericeira
   placed.set('g_44880', { r: ringRadius(6), bearing: placed.get('g_44882')!.bearing });
-
-  const sister = placed.get('g_32376')!;
-  placed.set('p_julio_liberal_minister', { r: sister.r, bearing: sister.bearing - 8 });
 
   return new Map(
     people.map((p) => {

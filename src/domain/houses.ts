@@ -24,12 +24,12 @@ export const HOUSES: Record<HouseId, House> = {
     shape: 'hexagon',
     seat: 'Terrassa, Catalunha',
     summary:
-      'Industriais têxteis catalães que trouxeram a fiação e a tinturaria para Portugal. Em 1959 cofundaram a FIAR — Fiandeira de Avelar e, em Famalicão, a Tinturaria Egara, batizada com o nome romano de Terrassa. Como contexto histórico, a Casa Matalonga remonta a Can Matalonga, em Collbató, e deu dois alcaldes a Terrassa: Pelegrí Matalonga i Payeras (1901) e Pere Matalonga i Feliu (1952–1953). Falta ainda o documento que prove a filiação entre essa casa e o ramo português.',
+      'Industriais têxteis catalães que trouxeram a fiação e a tinturaria para Portugal. Cofundaram a FIAR — Fiandeira de Avelar, em 1959, e, em Famalicão, a Tinturaria Egara, batizada com o nome romano de Terrassa e constituída em 1955 na freguesia de Calendário. Como contexto histórico, a Casa Matalonga remonta a Can Matalonga, em Collbató, e deu dois alcaldes a Terrassa: Pelegrí Matalonga i Payeras (1901) e Pere Matalonga i Feliu (1952–1953). Falta ainda o documento que prove a filiação entre essa casa e o ramo português.',
     trail: [
       { place: 'Can Matalonga, Collbató', context: true },
       { place: 'Terrassa (Egara)' },
       { place: 'Avelar' },
-      { place: 'Famalicão' },
+      { place: 'Famalicão (Calendário)' },
       { place: 'Lisboa' },
     ],
     etymology:
@@ -45,7 +45,7 @@ export const HOUSES: Record<HouseId, House> = {
     shape: 'sun',
     seat: 'Arganil, Beira',
     summary:
-      'O braço longo da malha. De Santo Arnulfo de Metz, por Carlos Martel, Carlos Magno, Hugo Capeto e os primeiros reis de Portugal, segue por D. Afonso Sanches, filho de D. Dinis, até ao Coronel Álvaro Duarte da Silva Sanches, presidente da Câmara de Arganil. Pelos condes de Prades junta-se-lhe a Coroa de Aragão, com Jaime II e os condes de Barcelona até Wifredo, o Cabeludo. Por Urraca de Castela vem a de Inglaterra, com Guilherme I, o Conquistador, e os duques da Normandia até Rollo. Arminda, mulher do Coronel, era a irmã mais velha de Marcelo Caetano.',
+      'O braço longo da malha. De Santo Arnulfo de Metz, por Carlos Martel, Carlos Magno, Hugo Capeto e os primeiros reis de Portugal, segue por D. Afonso Sanches, filho de D. Dinis, até ao Coronel Álvaro Duarte da Silva Sanches, presidente da Câmara de Arganil. Pelos condes de Prades junta-se-lhe a Coroa de Aragão, com Jaime II e os condes de Barcelona até Wifredo, o Cabeludo. Por Urraca de Castela vem a de Inglaterra, com Guilherme I, o Conquistador, e os duques da Normandia até Rollo. A malha abre-se ainda à Europa: aos Hohenstaufen de Frederico I Barbarossa, aos imperadores de Bizâncio por Aleixo I Comneno, aos reis da Escócia e de Wessex até Alfredo, o Grande, e a El Cid, pelos reis de Navarra. Em Portugal, as raízes estão nas aldeias de Ribafeita (Viseu) e de Alvares (Góis), seguidas até aos séculos XVI e XVII. Arminda, mulher do Coronel, era a irmã mais velha de Marcelo Caetano.',
     trail: [
       { place: 'Metz' },
       { place: 'Aquisgrão' },
@@ -54,6 +54,8 @@ export const HOUSES: Record<HouseId, House> = {
       { place: 'Guimarães' },
       { place: 'Coimbra' },
       { place: 'Albuquerque' },
+      { place: 'Vila Viçosa' },
+      { place: 'Ribafeita (Viseu)' },
       { place: 'Arganil' },
       { place: 'Lisboa' },
     ],
@@ -70,8 +72,8 @@ export const HOUSES: Record<HouseId, House> = {
     shape: 'circle',
     seat: 'Louro, Vila Nova de Famalicão',
     summary:
-      'Industriais e viticultores do Minho. Em 1927, Manuel de Sousa Lopes fundou no Louro a empresa que deu origem à SEPOL, referência nacional em botões e acessórios têxteis, e adquiriu a Quinta do Cruzeiro e a Quinta da Senra. Com Elvira Melo Nogueira teve nove filhos, que em 1971 constituíram com a mãe a Sociedade Agrícola da Casa do Cruzeiro. Em 1977, Manuel Artur comprou a Casa da Torre, hoje Adega Casa da Torre.',
-    trail: [{ place: 'Louro' }, { place: 'Famalicão' }, { place: 'Porto (Massarelos)' }],
+      'Industriais e viticultores do Minho. Em 1927, Manuel de Sousa Lopes fundou no Louro a empresa que deu origem à SEPOL, referência nacional em botões e acessórios têxteis, e adquiriu a Quinta do Cruzeiro e a Quinta da Senra. Com Elvira Melo Nogueira, natural de Bustelo (Penafiel), teve nove filhos, que em 1971 constituíram com a mãe a Sociedade Agrícola da Casa do Cruzeiro. Em 1977, Manuel Artur comprou a Casa da Torre, hoje Adega Casa da Torre.',
+    trail: [{ place: 'Penafiel (Bustelo)' }, { place: 'Louro' }, { place: 'Famalicão' }, { place: 'Porto (Massarelos)' }],
     etymology:
       'Nogueira é a árvore da noz. Sousa vem do rio Sousa, no Norte. Lopes é patronímico: filho de Lopo, do latim lupus, lobo.',
     heraldry:
@@ -85,12 +87,12 @@ export const HOUSES: Record<HouseId, House> = {
     shape: 'diamond',
     seat: 'Alemanha e Norte de Portugal',
     summary:
-      'A linha germano-portuguesa: Johannes Konrad Georgi e Hilde Pollmann Georgi (registados no Hotel Atlântico, Monte Estoril, em 1942) e os seus três filhos Karin (* 1940), Klaus e Werner. Karin casou com Manuel Francisco Nogueira de Sousa Lopes (* 1937) e consta da escritura da Sociedade Agrícola da Casa do Cruzeiro, em 1971.',
+      'A linha germano-portuguesa: Johannes Konrad Georgi, comerciante, e Hilde Pollmann Georgi viveram na Foz do Porto na década de 1940 e passaram pelos hotéis do Estoril em 1942 e 1946. O Arquivo Municipal do Porto guarda as declarações de nascimento dos três filhos: Karin (* 1940) e Klaus (* 1942), nascidos em Benfica, Lisboa, e Werner (* 1943), em Nevogilde. Karin casou com Manuel Francisco Nogueira de Sousa Lopes (* 1937) e consta da escritura da Sociedade Agrícola da Casa do Cruzeiro, em 1971.',
     trail: [
       { place: 'Alemanha' },
-      { place: 'Cascais / Estoril' },
+      { place: 'Porto (Foz)' },
+      { place: 'Lisboa / Cascais' },
       { place: 'Famalicão' },
-      { place: 'Porto' },
     ],
     etymology:
       'Pollmann é provavelmente um nome toponímico do baixo-alemão, para quem vivia junto a uma lagoa. Georgi é o genitivo latino de Georgius: de Jorge.',

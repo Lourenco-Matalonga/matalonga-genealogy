@@ -2,7 +2,7 @@ import { people } from './graph';
 import type { HouseId, Person } from './schema';
 
 export const REGION_IDS = [
-  'barcelona', 'aragao', 'castela_leao', 'aquitania', 'franca', 'normandia', 'inglaterra', 'austrasia', 'alemanha', 'italia',
+  'barcelona', 'aragao', 'castela_leao', 'aquitania', 'franca', 'normandia', 'inglaterra', 'austrasia', 'alemanha', 'italia', 'bizancio',
   'minho', 'famalicao', 'porto', 'coimbra', 'lisboa', 'bahia',
 ] as const;
 export type RegionId = (typeof REGION_IDS)[number];
@@ -24,20 +24,21 @@ export interface Region {
 
 export const REGIONS: Record<RegionId, Region> = {
   barcelona: { id: 'barcelona', name: 'Terrassa e Barcelona', short: 'Barcelona', at: [2.1, 41.5], places: /Terrassa|Collbató|Barcelona|Catalunha/ },
-  aragao: { id: 'aragao', name: 'Aragão', short: 'Aragão', at: [-1.2, 41.7], places: /Aragão|Aragón|Prades/ },
-  castela_leao: { id: 'castela_leao', name: 'Castela e Leão', short: 'Castela e Leão', at: [-4.6, 41.2], places: /Castela|Leão|(?:\/ |senhora? de )Albuquerque/ },
-  aquitania: { id: 'aquitania', name: 'Aquitânia', short: 'Aquitânia', at: [0.2, 45.4], places: /Aquitânia/ },
-  franca: { id: 'franca', name: 'Paris e Borgonha', short: 'Paris e Borgonha', at: [3.4, 47.9], places: /Paris|Borgonha|Frância|França Carolíngia/ },
-  normandia: { id: 'normandia', name: 'Normandia', short: 'Normandia', at: [0.4, 49.3], places: /Normandia/ },
-  inglaterra: { id: 'inglaterra', name: 'Inglaterra', short: 'Inglaterra', at: [-1.2, 52], places: /Inglaterra/ },
-  austrasia: { id: 'austrasia', name: 'Metz e Austrásia', short: 'Metz', at: [6.2, 49.6], places: /Metz|Austrásia|Aquisgrão/ },
-  alemanha: { id: 'alemanha', name: 'Alemanha', short: 'Alemanha', at: [9.6, 51.6], places: /Alemanha/ },
-  italia: { id: 'italia', name: 'Itália', short: 'Itália', at: [9.2, 45.2], places: /Itália/ },
-  minho: { id: 'minho', name: 'Minho e Ponte de Lima', short: 'Minho', at: [-8.58, 41.77], portugal: true, places: /Minho|Ponte de Lima|Guimarães/ },
-  famalicao: { id: 'famalicao', name: 'Vila Nova de Famalicão', short: 'Famalicão', at: [-8.52, 41.41], portugal: true, places: /Famalicão/ },
-  porto: { id: 'porto', name: 'Porto', short: 'Porto', at: [-8.63, 41.15], portugal: true, places: /Porto/ },
-  coimbra: { id: 'coimbra', name: 'Arganil e Coimbra', short: 'Arganil e Coimbra', at: [-8.05, 40.22], portugal: true, places: /Arganil|Coimbra|Beira|Viseu|Mortágua/ },
-  lisboa: { id: 'lisboa', name: 'Lisboa e Cascais', short: 'Lisboa e Cascais', at: [-9.14, 38.72], portugal: true, places: /Lisboa|Cascais|Mafra/ },
+  aragao: { id: 'aragao', name: 'Aragão', short: 'Aragão', at: [-1.2, 41.7], places: /Aragão|Aragón|Prades|Huesca|Val[eê]ncia/ },
+  castela_leao: { id: 'castela_leao', name: 'Castela e Leão', short: 'Castela e Leão', at: [-4.6, 41.2], places: /Castela|Leão|(?:\/ |senhora? de )Albuquerque|Navarra|Burgos|Vivar|Soria|Zamora|Toledo|Valladolid|Medina del Campo|Lorca/ },
+  aquitania: { id: 'aquitania', name: 'Aquitânia', short: 'Aquitânia', at: [0.2, 45.4], places: /Aquitânia|Bord[eé]us|Bordeaux|Montpellier/ },
+  franca: { id: 'franca', name: 'Paris, Borgonha e Anjou', short: 'Paris e Borgonha', at: [3.4, 47.9], places: /Paris|Borgonha|Frância|França|Anjou|Loire|Orléans|Dijon|Chartres|Le Mans|Chinon/ },
+  normandia: { id: 'normandia', name: 'Normandia', short: 'Normandia', at: [0.4, 49.3], places: /Normandia|Falaise|Domfront/ },
+  inglaterra: { id: 'inglaterra', name: 'Inglaterra e Escócia', short: 'Inglaterra e Escócia', at: [-1.2, 52], places: /Inglaterra|Escócia|Edimburgo|Wessex|Saxões|Londres|Yorkshire/ },
+  austrasia: { id: 'austrasia', name: 'Metz e Austrásia', short: 'Metz', at: [6.2, 49.6], places: /Metz|Austrásia|Aquisgrão|Ingelheim|Jupille|Quierzy/ },
+  alemanha: { id: 'alemanha', name: 'Alemanha', short: 'Alemanha', at: [9.6, 51.6], places: /Alemanha|Sacro Império|Hohenstaufen|Suábia|Baviera|Nuremberga|Bamberga|Nimega|Germânia/ },
+  italia: { id: 'italia', name: 'Itália', short: 'Itália', at: [9.2, 45.2], places: /Itália|Sicília|Ancona|Lucera|Pisa|Turim/ },
+  bizancio: { id: 'bizancio', name: 'Bizâncio e Levante', short: 'Bizâncio', at: [28.97, 41.01], places: /Bizâncio|Bizantin|Constantinopla|Saleph|Anatólia|Jerusalém|Acra/ },
+  minho: { id: 'minho', name: 'Minho, Basto e Douro', short: 'Minho', at: [-8.58, 41.77], portugal: true, places: /Minho|Ponte de Lima|Guimarães|Braga|Barcelos|Paredes de Coura|Mozelos|Viana do Castelo|Lanheses|Felgueiras|Celorico de Basto|Mondim de Basto|Ribeira de Pena|Peso da Régua/ },
+  famalicao: { id: 'famalicao', name: 'Vila Nova de Famalicão', short: 'Famalicão', at: [-8.52, 41.41], portugal: true, places: /Famalicão|Calendário|\bLouro\b/ },
+  porto: { id: 'porto', name: 'Porto', short: 'Porto', at: [-8.63, 41.15], portugal: true, places: /Porto|Penafiel|Bustelo|Espinho|Massarelos|Nevogilde/ },
+  coimbra: { id: 'coimbra', name: 'Beira, Arganil e Coimbra', short: 'Arganil e Coimbra', at: [-8.05, 40.22], portugal: true, places: /Arganil|Coimbra|Beira|Viseu|Mortágua|Pampilhosa|Góis|Alvares|Simantorta|Colmeal|Benfeita|Vouzela|Ribafeita|Gumiei|São Pedro do Sul|Serrazes|Castro Daire|Cinfães|Gouveia|Castelo Rodrigo|Figueira da Foz|Oleiros|Leiria|Batalha,|Pombal/ },
+  lisboa: { id: 'lisboa', name: 'Lisboa, Cascais e Alentejo', short: 'Lisboa e Cascais', at: [-9.14, 38.72], portugal: true, places: /Lisboa|Cascais|Mafra|Tancos|Évora|Vila Viçosa|Estremoz|Beja/ },
   bahia: { id: 'bahia', name: 'Bahia, Brasil', short: 'Bahia', at: [-38.97, -12.27], places: /Bahia/ },
 };
 export const REGION_LIST = REGION_IDS.map((id) => REGIONS[id]);

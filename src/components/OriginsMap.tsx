@@ -14,6 +14,8 @@ const VIEWS: { id: MapView; label: string }[] = [
   { id: 'europa', label: 'Europa' },
   { id: 'portugal', label: 'Portugal' },
 ];
+/** Regions beyond the edge of the map: the arrow says which way they lie. */
+const EDGE_LABEL: Partial<Record<RegionId, string>> = { bahia: '↙ Bahia, Brasil', bizancio: 'Bizâncio →' };
 const pessoas = (n: number) => count(n, 'pessoa', 'pessoas');
 const pinRadius = (n: number) => 9.5 + Math.sqrt(n) * 0.65;
 
@@ -144,7 +146,7 @@ export function OriginsMap() {
               key={region.id}
               pin={PINS[region.id]}
               view={view}
-              label={region.id === 'bahia' ? '↙ Bahia, Brasil' : region.short}
+              label={EDGE_LABEL[region.id] ?? region.short}
               name={region.name}
               n={here.length}
               color={HOUSES[houses[0]!.house].color}

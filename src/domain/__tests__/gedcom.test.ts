@@ -113,8 +113,8 @@ describe('GEDCOM contents', () => {
   const get = (id: string) => all.find((r) => r.xref === xrefOf(id))!;
 
   it('holds everyone, and leaves heritage context out when only verified entries are asked for', () => {
-    expect(count(all, 'INDI')).toBe(254);
-    expect(count(verified, 'INDI')).toBe(253);
+    expect(count(all, 'INDI')).toBe(346);
+    expect(count(verified, 'INDI')).toBe(345);
     expect(count(verified, 'FAM')).toBe(count(all, 'FAM'));
     expect(FILES[0][1]).toContain('\n1 ASSO @');
     expect(FILES[1][1]).not.toContain('ASSO');

@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { ERAS } from '../../domain/eras';
 import { ID, links, people } from '../../domain/graph';
 import { depthsFromLourenco, depthsFromMariaRita } from '../../domain/generation';
+import { royalStatus } from '../../domain/royal';
 import { astrolabe, depthAtRadius, LAST_RING, ringRadius } from '../astrolabe';
 import { chronos, placementYear, type Point } from '../chronos';
 import { FIRST_YEAR, LAST_YEAR, TIMELINE_WIDTH, xToYear, yearToX } from '../eraScale';
@@ -57,7 +58,7 @@ describe('eraScale', () => {
 
 describe('astrolabe layout', () => {
   it('places everyone, with the family core where the design fixes it', () => {
-    expect(astrolabe.size).toBe(254);
+    expect(astrolabe.size).toBe(346);
     expect(astrolabe.size).toBe(people.length);
     const near = (id: string, x: number, y: number) => {
       expect(astrolabe.get(id)!.x).toBeCloseTo(x, 6);
@@ -84,6 +85,19 @@ describe('astrolabe layout', () => {
     const outer = new Map([...astrolabe].filter(([, p]) => Math.hypot(p.x, p.y) > ringRadius(22)));
     const c = closest(outer);
     expect(c.d, c.pair).toBeGreaterThanOrEqual(90);
+  });
+  it('never crosses two lines of descent among the untitled forebears', () => {
+    const untitled = (id: string) => royalStatus(id) === 'none' && depthsFromLourenco.has(id);
+    const lines = links.filter((l) => l.type === 'parent_child' && depthsFromLourenco.get(l.source)! > 6 && untitled(l.source));
+    expect(lines.length).toBeGreaterThan(50);
+    const at = (id: string) => astrolabe.get(id)!;
+    const turn = (a: Point, b: Point, c: Point) => Math.sign((b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x));
+    for (const [i, l] of lines.entries())
+      for (const m of lines.slice(i + 1)) {
+        if (l.target === m.target || l.source === m.target || l.target === m.source) continue;
+        const [a, b, c, d] = [at(l.source), at(l.target), at(m.source), at(m.target)];
+        expect(turn(a, b, c) !== turn(a, b, d) && turn(c, d, a) !== turn(c, d, b), `${l.id} × ${m.id}`).toBe(false);
+      }
   });
   it('keeps nodes apart', () => {
     const c = closest(astrolabe);

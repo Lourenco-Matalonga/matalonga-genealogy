@@ -43,6 +43,8 @@ export const PINS: Record<RegionId, Pin> = {
   austrasia: { at: [6.2, 49.6], label: 'left' },
   alemanha: { at: [9.6, 51.6], label: 'below' },
   italia: { at: [9.2, 45.2], label: 'below' },
+  // Off the map: the pin stands in the Tyrrhenian Sea, at the edge nearest to Constantinople.
+  bizancio: { at: [12.1, 39.8], label: 'left' },
   minho: { at: [-8.3, 42.08], label: 'right' },
   famalicao: { at: [-7.15, 41.45], label: 'right' },
   porto: { at: [-9.75, 41.1], label: 'left' },

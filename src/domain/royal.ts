@@ -45,15 +45,30 @@ export const mariaRitaLine: readonly string[] = [
   ID.benedita,
 ];
 
-/** Other royal lines that flow into Lourenço's, each ending on the person where it joins. */
-export const lourencoFeeders: readonly (readonly string[])[] = [
-  ID.rollo,
-  ID.leonorAquitania,
-  ID.fernandoI,
-  ID.urraca,
-  ID.wifredo,
-].map((founder) => {
-  const line = descentLine(founder, ID.lourenco);
+/** Through `via`, for a founder with more than one line down. */
+const lineThrough = (founder: string, via: string, descendant: string): string[] => [
+  ...descentLine(founder, via),
+  ...descentLine(via, descendant).slice(1),
+];
+
+/** Lourenço's other royal lines: [founder, ancestor the line must pass through]. */
+const LOURENCO_FEEDERS: readonly (readonly [string, string])[] = [
+  [ID.rollo, ID.guilhermeI],
+  [ID.guilhermeIX, ID.leonorAquitania],
+  [ID.fulkV, 'g_97'], // Anjou and Jerusalem, by Godofredo Plantageneta
+  [ID.alfredGreat, 'g_47'], // Wessex, by Santa Margarida and Matilde da Escócia
+  [ID.duncanI, 'g_9422'], // Scotland
+  [ID.elCid, 'g_139'], // Navarre and Castile, by Afonso VIII
+  [ID.sanchoIII, ID.fernandoI],
+  [ID.urraca, ID.afonsoX],
+  [ID.barbarossa, 'g_7704'], // Hohenstaufen, by Beatriz da Suábia and Castile
+  [ID.barbarossa, ID.fredericoII], // Hohenstaufen, by Sicily and Aragon
+  [ID.alexiosI, 'g_11756'], // Byzantium, by Irene Angelina
+  [ID.wifredo, ID.jaimeII],
+];
+/** Each ends on the person where it joins Lourenço's line. */
+export const lourencoFeeders: readonly (readonly string[])[] = LOURENCO_FEEDERS.map(([founder, via]) => {
+  const line = lineThrough(founder, via, ID.lourenco);
   return line.slice(0, line.findIndex((id) => lourencoLine.includes(id)) + 1);
 });
 
@@ -66,8 +81,7 @@ const MARIA_RITA_ARMS: readonly (readonly [string, string])[] = [
   [ID.afonsoIII, 'g_44815'], // Maria Madalena Pereira de Castro, by Calheiros e Menezes
 ];
 export const mariaRitaArms: readonly (readonly string[])[] = MARIA_RITA_ARMS.map(([founder, via]) => [
-  ...descentLine(founder, via),
-  ...descentLine(via, ID.mariaRita).slice(1),
+  ...lineThrough(founder, via, ID.mariaRita),
   ID.benedita,
 ]);
 
