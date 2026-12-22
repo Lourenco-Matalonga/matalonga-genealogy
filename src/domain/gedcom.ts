@@ -68,7 +68,7 @@ const MORE_GIVEN = new Set(
 );
 const DEVOTIONAL = /^(?:dos Prazeres|das Dores|da Felicidade)(?= )/;
 /** Rulers and their kin are known by name and title, not by surname. */
-const REGAL_TITLE = /^(?:\d+\.?[ºª] )?(?:rei|rainha|imperador|duque|conde|condessa|comte|marquês|infanta|princesa|bispo)(?!\p{L})/iu;
+const REGAL_TITLE = /^(?:\d+\.?[ºª] )?(?:rei|rainha|imperador|grão-príncipe|príncipe|duque|conde|condessa|comte|marquês|infanta|princesa|bispo)(?!\p{L})/iu;
 const ORDINAL = / [IVX]+(?: |$)/;
 
 /** "Maria Rita /de Magalhães e Bastos de Abreu Coutinho/"; "D. Dinis" for those without a surname. */
@@ -76,7 +76,7 @@ function gedcomName({ name, verification }: Person): string {
   const base = baseName(name);
   const title = name.split(',')[1]?.trim() ?? '';
   // Heritage entries are a house and a couple, not one person.
-  if (!isVerified(verification) || REGAL_TITLE.test(title) || ORDINAL.test(base) || base.startsWith('Santa ')) return base;
+  if (!isVerified(verification) || REGAL_TITLE.test(title) || ORDINAL.test(base) || /^Sant[oa] /.test(base)) return base;
   const words = base.split(' ');
   let given = words[0] === 'D.' ? 2 : 1;
   while (given < words.length - 1 && MORE_GIVEN.has(words[given]!)) given++;
