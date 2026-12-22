@@ -4,8 +4,8 @@
     "timeSpanYears": 1445,
     "earliestYear": 580,
     "latestYear": 2025,
-    "totalPeople": 346,
-    "totalLinks": 436,
+    "totalPeople": 384,
+    "totalLinks": 476,
     "convergenceAncestorId": "g_221",
     "closestConvergenceId": "g_689",
     "anchorId": "g_4140463",
@@ -8759,6 +8759,994 @@
         "Anjou",
         "Reino de Jerusalém"
       ]
+    },
+    {
+      "id": "g_493",
+      "name": "Branca de Anjou, princesa de Nápoles",
+      "birthYear": 1280,
+      "deathYear": 1310,
+      "house": "silva_sanches",
+      "generation": -21,
+      "role": "Princesa de Nápoles · Rainha de Aragão pelo casamento (1295–1310)",
+      "bio": "Filha de Carlos II de Nápoles. Casou em 1295 com Jaime II de Aragão, no acordo que procurou encerrar a guerra pela Sicília. Mãe de Pedro, conde de Ribagorza. Morreu em Barcelona.",
+      "location": "Nápoles, Itália → Barcelona",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/493/branca-de-anjou-princesa-de-napoles/"
+        }
+      ],
+      "tags": [
+        "Realeza Medieval",
+        "Casa de Anjou",
+        "Nápoles"
+      ]
+    },
+    {
+      "id": "g_384",
+      "name": "Carlos II de Anjou, rei de Nápoles",
+      "birthYear": 1254,
+      "deathYear": 1309,
+      "house": "silva_sanches",
+      "generation": -22,
+      "role": "Rei de Nápoles (1285–1309) · «O Coxo»",
+      "bio": "Capturado pela frota aragonesa em 1284, era prisioneiro quando herdou o trono. Libertado em 1288, casou a filha Branca com Jaime II de Aragão, da casa que o vencera.",
+      "location": "Nápoles, Itália",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/384/carlos-ii-de-anjou-rei-de-napoles/"
+        }
+      ],
+      "tags": [
+        "Realeza Medieval",
+        "Casa de Anjou",
+        "Nápoles"
+      ]
+    },
+    {
+      "id": "g_274",
+      "name": "Carlos I de Anjou, rei de Nápoles",
+      "birthYear": 1226,
+      "deathYear": 1285,
+      "house": "silva_sanches",
+      "generation": -23,
+      "role": "Rei da Sicília e de Nápoles (1266–1285) · Conde de Anjou",
+      "bio": "Filho mais novo de Luís VIII de França e irmão de São Luís. Conquistou o reino da Sicília a Manfredo, outro antepassado desta malha, em Benevento (1266), e perdeu a ilha nas Vésperas Sicilianas (1282).",
+      "location": "Anjou, França → Nápoles, Itália",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/274/carlos-i-rei-de-napoles/"
+        }
+      ],
+      "tags": [
+        "Realeza Medieval",
+        "Casa de Anjou",
+        "Capetianos",
+        "Nápoles"
+      ]
+    },
+    {
+      "id": "g_171",
+      "name": "Luís VIII, rei de França",
+      "birthYear": 1187,
+      "deathYear": 1226,
+      "house": "silva_sanches",
+      "generation": -24,
+      "role": "Rei de França (1223–1226) · «O Leão»",
+      "bio": "Filho de Filipe II Augusto. Em 1216 desembarcou em Inglaterra, chamado pelos barões revoltados contra João Sem Terra. Pai de São Luís e de Carlos I de Anjou. Morreu em Montpensier, na Auvérnia.",
+      "location": "Paris → Montpensier, França",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/171/luis-viii-rei-de-franca/"
+        }
+      ],
+      "tags": [
+        "Realeza Medieval",
+        "Capetianos",
+        "Rei de França"
+      ]
+    },
+    {
+      "id": "g_145",
+      "name": "Filipe II Augusto, rei de França",
+      "birthYear": 1165,
+      "deathYear": 1223,
+      "house": "silva_sanches",
+      "generation": -25,
+      "role": "Rei de França (1180–1223) · «Augusto»",
+      "bio": "Partiu para a Terceira Cruzada com Ricardo Coração de Leão, tomou a Normandia aos Plantagenetas em 1204 e venceu em Bouvines em 1214. Com ele, Paris tornou-se a capital do reino.",
+      "location": "Gonesse → Mantes, França",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/145/filipe-ii-augusto-rei-de-franca/"
+        }
+      ],
+      "tags": [
+        "Realeza Medieval",
+        "Capetianos",
+        "Rei de França",
+        "Terceira Cruzada"
+      ]
+    },
+    {
+      "id": "g_98",
+      "name": "Luís VII, rei de França",
+      "birthYear": 1120,
+      "deathYear": 1180,
+      "house": "silva_sanches",
+      "generation": -26,
+      "role": "Rei de França (1137–1180)",
+      "bio": "Comandou a Segunda Cruzada ao lado de Leonor da Aquitânia, então sua mulher. Anulado o casamento, ela casou com Henrique II de Inglaterra; tanto Luís VII (pelo filho Filipe II Augusto, de casamento posterior) como Leonor chegam a Lourenço por ramos distintos.",
+      "location": "Paris, França",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/98/luis-vii-rei-de-franca/"
+        }
+      ],
+      "tags": [
+        "Realeza Medieval",
+        "Capetianos",
+        "Rei de França",
+        "Segunda Cruzada"
+      ]
+    },
+    {
+      "id": "g_54",
+      "name": "Luís VI, rei de França",
+      "birthYear": 1081,
+      "deathYear": 1137,
+      "house": "silva_sanches",
+      "generation": -27,
+      "role": "Rei de França (1108–1137) · «O Gordo»",
+      "bio": "Submeteu os senhores rebeldes em redor de Paris e reforçou a autoridade da coroa, aconselhado pelo abade Suger de Saint-Denis. Pai de Luís VII.",
+      "location": "Paris, França",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/54/luis-vi-rei-de-franca/"
+        }
+      ],
+      "tags": [
+        "Realeza Medieval",
+        "Capetianos",
+        "Rei de França"
+      ]
+    },
+    {
+      "id": "g_7705",
+      "name": "Iolanda, princesa da Hungria",
+      "birthYear": 1215,
+      "deathYear": 1251,
+      "house": "silva_sanches",
+      "generation": -23,
+      "role": "Princesa da Hungria · Rainha de Aragão pelo casamento (1235–1251)",
+      "bio": "Também conhecida como Violante. Filha de André II da Hungria e segunda mulher de Jaime I, o Conquistador. Mãe de Pedro III de Aragão.",
+      "location": "Hungria → Aragão",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/7705/iolanda-princesa-da-hungria/"
+        }
+      ],
+      "tags": [
+        "Realeza Medieval",
+        "Casa de Árpád",
+        "Hungria",
+        "Coroa de Aragão"
+      ]
+    },
+    {
+      "id": "g_7709",
+      "name": "André II, rei da Hungria",
+      "birthYear": 1176,
+      "deathYear": 1235,
+      "house": "silva_sanches",
+      "generation": -24,
+      "role": "Rei da Hungria (1205–1235)",
+      "bio": "Participou na Quinta Cruzada, em 1217, e concedeu em 1222 a Bula de Ouro, que limitou o poder do rei e fixou os direitos da nobreza. Pai de Iolanda.",
+      "location": "Hungria",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/7709/andre-ii-rei-da-hungria/"
+        }
+      ],
+      "tags": [
+        "Realeza Medieval",
+        "Casa de Árpád",
+        "Hungria",
+        "Quinta Cruzada"
+      ]
+    },
+    {
+      "id": "g_7706",
+      "name": "Bela III, rei da Hungria",
+      "birthYear": 1148,
+      "deathYear": 1196,
+      "house": "silva_sanches",
+      "generation": -25,
+      "role": "Rei da Hungria (1172–1196)",
+      "bio": "Passou a juventude na corte de Constantinopla, onde chegou a ser herdeiro designado do imperador Manuel I. No seu reinado a chancelaria húngara passou a registar os negócios por escrito. Pai de André II.",
+      "location": "Hungria",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/7706/bela-iii-rei-da-hungria/"
+        }
+      ],
+      "tags": [
+        "Realeza Medieval",
+        "Casa de Árpád",
+        "Hungria"
+      ]
+    },
+    {
+      "id": "g_12190",
+      "name": "Eufrósina de Kiev",
+      "birthYear": 1130,
+      "deathYear": 1186,
+      "house": "silva_sanches",
+      "generation": -26,
+      "role": "Princesa de Kiev · Rainha da Hungria pelo casamento",
+      "bio": "Filha de Mstislav I de Kiev, casou com Géza II da Hungria. Mãe de Bela III. Traz à malha a descendência de Haroldo II Godwinson.",
+      "location": "Kiev, Rus' de Kiev → Hungria",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/12190/evfrosinija-mstislavna-kievskaja/"
+        }
+      ],
+      "tags": [
+        "Realeza Medieval",
+        "Rus' de Kiev",
+        "Hungria"
+      ]
+    },
+    {
+      "id": "g_10217",
+      "name": "Mstislav I, grão-príncipe de Kiev",
+      "birthYear": 1076,
+      "deathYear": 1132,
+      "house": "silva_sanches",
+      "generation": -27,
+      "role": "Grão-príncipe de Kiev (1125–1132)",
+      "bio": "Neto de Haroldo II de Inglaterra pela mãe, Gytha. Foi o último a manter unida a Rus' de Kiev; depois da sua morte os principados separaram-se.",
+      "location": "Kiev, Rus' de Kiev",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/10217/mstislav-grao-duque-de-de-kiev/"
+        }
+      ],
+      "tags": [
+        "Realeza Medieval",
+        "Rus' de Kiev"
+      ]
+    },
+    {
+      "id": "g_281700",
+      "name": "Gytha de Inglaterra",
+      "birthYear": null,
+      "deathYear": 1089,
+      "house": "silva_sanches",
+      "generation": -28,
+      "role": "Princesa anglo-saxónica · Mulher de Vladimir II Monómaco",
+      "bio": "Filha de Haroldo II Godwinson. Exilou-se depois da derrota de Hastings e casou com o príncipe Vladimir Monómaco, da Rus' de Kiev. Mãe de Mstislav I. O Geneall regista a morte na Palestina.",
+      "location": "Inglaterra → Rus' de Kiev → Palestina",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/281700/gytha-de-inglaterra/"
+        }
+      ],
+      "tags": [
+        "Realeza Medieval",
+        "Casa de Godwin",
+        "Rus' de Kiev"
+      ]
+    },
+    {
+      "id": "g_500673",
+      "name": "Haroldo II Godwinson, rei de Inglaterra",
+      "birthYear": 1022,
+      "deathYear": 1066,
+      "house": "silva_sanches",
+      "generation": -29,
+      "role": "Rei de Inglaterra (1066) · O último rei anglo-saxão",
+      "bio": "Venceu os noruegueses em Stamford Bridge e, menos de três semanas depois, morreu em Hastings frente a Guilherme, o Conquistador. Vencedor e vencido são ambos antepassados de Lourenço.",
+      "location": "Wessex → Batalha de Hastings, Inglaterra",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/500673/harold-ii-godwinson-rei-de-inglaterra/"
+        }
+      ],
+      "tags": [
+        "Realeza Medieval",
+        "Casa de Godwin",
+        "Batalha de Hastings"
+      ]
+    },
+    {
+      "id": "g_7677",
+      "name": "Edviges da Saxónia",
+      "birthYear": 922,
+      "deathYear": 965,
+      "house": "silva_sanches",
+      "generation": -31,
+      "role": "Princesa da Saxónia · Duquesa dos Francos pelo casamento",
+      "bio": "Filha de Henrique I, o Passarinheiro, e irmã do imperador Otão I. Casou com Hugo, o Grande. Mãe de Hugo Capeto, fundador da dinastia capetiana.",
+      "location": "Saxónia, Alemanha → Paris, França",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/7677/hedwig-de-saxe/"
+        }
+      ],
+      "tags": [
+        "Realeza Medieval",
+        "Dinastia Otoniana"
+      ]
+    },
+    {
+      "id": "g_12317",
+      "name": "Santa Matilde de Ringelheim",
+      "birthYear": 890,
+      "deathYear": 968,
+      "house": "silva_sanches",
+      "generation": -32,
+      "role": "Rainha da Germânia pelo casamento · Santa",
+      "bio": "Mulher de Henrique I, o Passarinheiro, e mãe do imperador Otão I e de Edviges. Já viúva, fundou a abadia de Quedlimburgo, onde está sepultada.",
+      "location": "Ringelheim → Quedlimburgo, Saxónia, Alemanha",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/12317/santa-matilde-de-ringelheim/"
+        }
+      ],
+      "tags": [
+        "Realeza Medieval",
+        "Dinastia Otoniana",
+        "Santos na família"
+      ]
+    },
+    {
+      "id": "g_12039",
+      "name": "Henrique I, o Passarinheiro, rei da Germânia",
+      "birthYear": 876,
+      "deathYear": 936,
+      "house": "silva_sanches",
+      "generation": -32,
+      "role": "Rei da Germânia (919–936) · Duque da Saxónia",
+      "bio": "Primeiro rei da dinastia saxónica. Venceu os magiares em 933 e deixou ao filho, Otão I, o reino de onde nasceria o Sacro Império. Pai de Edviges, mãe de Hugo Capeto.",
+      "location": "Quedlimburgo, Saxónia, Alemanha",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/12039/henrique-i-der-vogler-rei-des-ostfrankenreichs/"
+        }
+      ],
+      "tags": [
+        "Realeza Medieval",
+        "Dinastia Otoniana",
+        "Germânia"
+      ]
+    },
+    {
+      "id": "g_305",
+      "name": "Constança, princesa da Sicília",
+      "birthYear": 1154,
+      "deathYear": 1198,
+      "house": "silva_sanches",
+      "generation": -25,
+      "role": "Rainha da Sicília e imperatriz pelo casamento",
+      "bio": "Filha póstuma de Rogério II. Casou com Henrique VI, do Sacro Império, a quem levou os direitos ao trono siciliano. Mãe de Frederico II.",
+      "location": "Palermo, Sicília, Itália",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/305/constanca-princesa-da-sicilia/"
+        }
+      ],
+      "tags": [
+        "Realeza Medieval",
+        "Casa de Hauteville",
+        "Sicília normanda"
+      ]
+    },
+    {
+      "id": "g_9148",
+      "name": "Rogério II, rei da Sicília",
+      "birthYear": 1095,
+      "deathYear": 1154,
+      "house": "silva_sanches",
+      "generation": -26,
+      "role": "Primeiro rei da Sicília (1130–1154)",
+      "bio": "Reuniu a Sicília, a Apúlia e a Calábria num só reino e governou, em Palermo, uma corte de cristãos, muçulmanos e judeus. Para ele, o geógrafo al-Idrisi desenhou um dos grandes mapas da Idade Média.",
+      "location": "Mileto → Palermo, Sicília, Itália",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/9148/rogerio-ii-rei-da-sicilia/"
+        }
+      ],
+      "tags": [
+        "Realeza Medieval",
+        "Casa de Hauteville",
+        "Sicília normanda"
+      ]
+    },
+    {
+      "id": "g_8490",
+      "name": "Mafalda da Apúlia",
+      "birthYear": 1060,
+      "deathYear": 1108,
+      "house": "silva_sanches",
+      "generation": -28,
+      "role": "Princesa da Apúlia · Condessa de Barcelona pelo casamento",
+      "bio": "Filha de Roberto Guiscardo. Casou com Ramón Berenguer II e foi mãe de Ramón Berenguer III, conde de Barcelona.",
+      "location": "Apúlia, Itália → Barcelona",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/8490/mahalda-di-puglia/"
+        }
+      ],
+      "tags": [
+        "Realeza Medieval",
+        "Casa de Hauteville",
+        "Condes de Barcelona"
+      ]
+    },
+    {
+      "id": "g_57946",
+      "name": "Roberto Guiscardo de Hauteville, duque da Apúlia, Calábria e Sicília",
+      "birthYear": 1025,
+      "deathYear": 1085,
+      "house": "silva_sanches",
+      "generation": -29,
+      "role": "Duque da Apúlia e da Calábria (1059–1085) · «O Astuto»",
+      "bio": "Partiu da Normandia sem fortuna e conquistou o Sul de Itália. Morreu em Cefalónia, em campanha contra Aleixo I Comneno, outro antepassado de Lourenço.",
+      "location": "Hauteville, Normandia → Cefalónia",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/57946/robert-guiscard-d-hauteville-conde-de-puglia-di-calabria-e-da-sicilia/"
+        }
+      ],
+      "tags": [
+        "Realeza Medieval",
+        "Casa de Hauteville",
+        "Sicília normanda"
+      ]
+    },
+    {
+      "id": "g_137",
+      "name": "Sancha, infanta de Castela",
+      "birthYear": 1154,
+      "deathYear": 1208,
+      "house": "silva_sanches",
+      "generation": -25,
+      "role": "Infanta de Castela · Rainha de Aragão pelo casamento",
+      "bio": "Filha de Afonso VII, o Imperador, e de Riquilda da Polónia. Casou com Afonso II de Aragão e fundou o Mosteiro de Sigena, onde morreu. Mãe de Pedro II de Aragão.",
+      "location": "Toledo → Aragão",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/137/sancha-infanta-de-castela/"
+        }
+      ],
+      "tags": [
+        "Realeza Medieval",
+        "Castela e Leão",
+        "Coroa de Aragão"
+      ]
+    },
+    {
+      "id": "g_7692",
+      "name": "Riquilda da Polónia",
+      "birthYear": 1135,
+      "deathYear": 1198,
+      "house": "silva_sanches",
+      "generation": -26,
+      "role": "Princesa da Polónia · Rainha de Leão e Castela pelo casamento",
+      "bio": "Filha de Ladislau II da Polónia e segunda mulher de Afonso VII, o Imperador. Mãe de Sancha de Castela. O Geneall regista a morte em Everstein, na Alemanha.",
+      "location": "Cracóvia, Polónia → Toledo → Everstein, Alemanha",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/7692/richza-da-polonia/"
+        }
+      ],
+      "tags": [
+        "Realeza Medieval",
+        "Dinastia Piast",
+        "Polónia",
+        "Castela e Leão"
+      ]
+    },
+    {
+      "id": "g_10258",
+      "name": "Ladislau II, príncipe da Polónia",
+      "birthYear": 1105,
+      "deathYear": 1159,
+      "house": "silva_sanches",
+      "generation": -27,
+      "role": "Alto-duque da Polónia (1138–1146) · «O Exilado»",
+      "bio": "Primogénito de Boleslau III. Deposto pelos meios-irmãos, refugiou-se no Sacro Império e morreu no castelo de Altenburgo. Pai de Riquilda.",
+      "location": "Cracóvia, Polónia → Altenburgo, Alemanha",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/10258/ladislau-ii-rei-da-polonia/"
+        }
+      ],
+      "tags": [
+        "Realeza Medieval",
+        "Dinastia Piast",
+        "Polónia"
+      ]
+    },
+    {
+      "id": "g_187393",
+      "name": "Boleslau III, príncipe da Polónia",
+      "birthYear": 1086,
+      "deathYear": 1138,
+      "house": "silva_sanches",
+      "generation": -28,
+      "role": "Duque da Polónia (1107–1138) · «Boca-Torta»",
+      "bio": "Conquistou a Pomerânia. No testamento repartiu a Polónia pelos filhos, divisão que durou quase dois séculos. Pai de Ladislau II.",
+      "location": "Polónia",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/187393/boleslaw-iii-rei-da-polonia/"
+        }
+      ],
+      "tags": [
+        "Realeza Medieval",
+        "Dinastia Piast",
+        "Polónia"
+      ]
+    },
+    {
+      "id": "g_187389",
+      "name": "Ladislau I Herman, príncipe da Polónia",
+      "birthYear": 1043,
+      "deathYear": 1102,
+      "house": "silva_sanches",
+      "generation": -29,
+      "role": "Duque da Polónia (1079–1102)",
+      "bio": "Filho de Casimiro I, o Restaurador, e de Dobronega Maria de Kiev. Pai de Boleslau III.",
+      "location": "Polónia",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/187389/wladyslaw-i-herman-principe-polski/"
+        }
+      ],
+      "tags": [
+        "Realeza Medieval",
+        "Dinastia Piast",
+        "Polónia"
+      ]
+    },
+    {
+      "id": "g_184346",
+      "name": "Dobronega Maria de Kiev",
+      "birthYear": null,
+      "deathYear": 1087,
+      "house": "silva_sanches",
+      "generation": -30,
+      "role": "Princesa de Kiev · Duquesa da Polónia pelo casamento",
+      "bio": "Filha de Vladimir I, o Grande. Casou com Casimiro I da Polónia, numa aliança entre os dois Estados. Mãe de Ladislau I Herman. O ano de nascimento não está registado.",
+      "location": "Kiev, Rus' de Kiev → Polónia",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/184346/dobronega-maria-vladimirovna-kievskaja/"
+        }
+      ],
+      "tags": [
+        "Realeza Medieval",
+        "Rus' de Kiev",
+        "Polónia"
+      ]
+    },
+    {
+      "id": "g_298691",
+      "name": "Vladimir I, o Grande, grão-príncipe de Kiev",
+      "birthYear": 968,
+      "deathYear": 1015,
+      "house": "silva_sanches",
+      "generation": -31,
+      "role": "Grão-príncipe de Kiev (980–1015) · São Vladimir",
+      "bio": "Batizou-se por volta de 988 e fez do cristianismo de Bizâncio a religião da Rus' de Kiev. Chega a Lourenço por dois filhos: Jaroslav, o Sábio, e Dobronega Maria. (O ano 968 segue a estimativa do Geneall; a historiografia situa o nascimento cerca de 958.)",
+      "location": "Kiev, Rus' de Kiev",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/298691/vladimir-i-o-grande-grao-principe-de-kiev/"
+        }
+      ],
+      "tags": [
+        "Realeza Medieval",
+        "Rus' de Kiev",
+        "Santos na família"
+      ]
+    },
+    {
+      "id": "g_187394",
+      "name": "Zbislava de Kiev",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -28,
+      "role": "Princesa de Kiev · Duquesa da Polónia pelo casamento",
+      "bio": "Filha de Swiatopelk II e primeira mulher de Boleslau III. Mãe de Ladislau II. O ano de nascimento não está registado.",
+      "location": "Kiev, Rus' de Kiev → Polónia",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/187394/zbislava-de-kiev/"
+        }
+      ],
+      "tags": [
+        "Realeza Medieval",
+        "Rus' de Kiev",
+        "Polónia"
+      ]
+    },
+    {
+      "id": "g_298791",
+      "name": "Swiatopelk II, grão-príncipe de Kiev",
+      "birthYear": 1050,
+      "deathYear": 1113,
+      "house": "silva_sanches",
+      "generation": -29,
+      "role": "Grão-príncipe de Kiev (1093–1113)",
+      "bio": "Neto de Jaroslav I, o Sábio. Reinou em Kiev durante as guerras com os cumanos e casou a filha Zbislava com Boleslau III da Polónia.",
+      "location": "Kiev, Rus' de Kiev",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/298791/swiatopelk-ii-grao-principe-de-kiev/"
+        }
+      ],
+      "tags": [
+        "Realeza Medieval",
+        "Rus' de Kiev"
+      ]
+    },
+    {
+      "id": "g_304739",
+      "name": "Iziaslav I, grão-príncipe de Kiev",
+      "birthYear": 1024,
+      "deathYear": 1078,
+      "house": "silva_sanches",
+      "generation": -30,
+      "role": "Grão-príncipe de Kiev (1054–1078, com interrupções)",
+      "bio": "Filho de Jaroslav I, o Sábio, e de Ingegerd da Suécia. Expulso duas vezes de Kiev, duas vezes recuperou o trono. Morreu em combate.",
+      "location": "Kiev, Rus' de Kiev",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/304739/iziaslav-i-grao-principe-de-kiev/"
+        }
+      ],
+      "tags": [
+        "Realeza Medieval",
+        "Rus' de Kiev"
+      ]
+    },
+    {
+      "id": "g_12145",
+      "name": "Jaroslav I, o Sábio, grão-príncipe de Kiev",
+      "birthYear": 990,
+      "deathYear": 1054,
+      "house": "silva_sanches",
+      "generation": -31,
+      "role": "Grão-príncipe de Kiev (1019–1054) · «O Sábio»",
+      "bio": "Mandou erguer a Catedral de Santa Sofia de Kiev e deu à Rus' o seu primeiro código de leis escrito. Casou os filhos em várias cortes da Europa. (O ano 990 segue a estimativa do Geneall; a historiografia situa o nascimento cerca de 978.)",
+      "location": "Kiev, Rus' de Kiev",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/12145/jaroslav-i-o-sabio-grao-principe-de-kiev/"
+        }
+      ],
+      "tags": [
+        "Realeza Medieval",
+        "Rus' de Kiev"
+      ]
+    },
+    {
+      "id": "g_45328",
+      "name": "Ingegerd da Suécia",
+      "birthYear": 1001,
+      "deathYear": 1050,
+      "house": "silva_sanches",
+      "generation": -31,
+      "role": "Princesa da Suécia · Grã-princesa de Kiev pelo casamento",
+      "bio": "Filha do rei Olavo da Suécia. Casou com Jaroslav I, o Sábio, em 1019. Mãe de Iziaslav I.",
+      "location": "Suécia → Kiev",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/45328/ingegerd-da-suecia/"
+        }
+      ],
+      "tags": [
+        "Realeza Medieval",
+        "Suécia",
+        "Rus' de Kiev"
+      ]
+    },
+    {
+      "id": "g_46168",
+      "name": "Judite da Baviera",
+      "birthYear": 1100,
+      "deathYear": null,
+      "house": "silva_sanches",
+      "generation": -27,
+      "role": "Princesa da Baviera · Duquesa da Suábia pelo casamento",
+      "bio": "Filha de Henrique, o Negro, duque da Baviera, e de Wulfhilde da Saxónia. Casou com Frederico II, duque da Suábia. Mãe do imperador Frederico I Barbarossa.",
+      "location": "Baviera, Alemanha",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/46168/judite-da-baviera/"
+        }
+      ],
+      "tags": [
+        "Realeza Medieval",
+        "Casa de Guelfo",
+        "Hohenstaufen"
+      ]
+    },
+    {
+      "id": "g_231472",
+      "name": "Wulfhilde da Saxónia",
+      "birthYear": 1075,
+      "deathYear": 1126,
+      "house": "silva_sanches",
+      "generation": -28,
+      "role": "Princesa da Saxónia · Duquesa da Baviera pelo casamento",
+      "bio": "Filha de Magno, duque da Saxónia. Casou com Henrique, o Negro, duque da Baviera. Mãe de Judite. Morreu em Altdorf.",
+      "location": "Saxónia → Altdorf, Alemanha",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/231472/wulfhilde-de-saxe/"
+        }
+      ],
+      "tags": [
+        "Realeza Medieval",
+        "Casa de Billung",
+        "Casa de Guelfo"
+      ]
+    },
+    {
+      "id": "g_14692",
+      "name": "Magno, duque da Saxónia",
+      "birthYear": 1020,
+      "deathYear": 1106,
+      "house": "silva_sanches",
+      "generation": -29,
+      "role": "Duque da Saxónia (1072–1106) · O último dos Billung",
+      "bio": "Neto de Olavo II da Noruega pela mãe, Wulfhilde. Revoltou-se contra o imperador Henrique IV e esteve preso. Morreu em Artlenburg sem filhos varões. Pai de Wulfhilde da Saxónia. (O ano 1020 segue o Geneall; a historiografia situa o nascimento cerca de 1045.)",
+      "location": "Saxónia → Artlenburg, Alemanha",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/14692/magno-duque-de-saxe/"
+        }
+      ],
+      "tags": [
+        "Realeza Medieval",
+        "Casa de Billung"
+      ]
+    },
+    {
+      "id": "g_291272",
+      "name": "Wulfhilde da Noruega",
+      "birthYear": 1000,
+      "deathYear": 1070,
+      "house": "silva_sanches",
+      "generation": -30,
+      "role": "Princesa da Noruega · Duquesa da Saxónia pelo casamento",
+      "bio": "Filha de Olavo II da Noruega. Casou com Ordulfo, da casa ducal da Saxónia. Mãe de Magno. (O ano 1000 segue o Geneall; a historiografia situa o nascimento em 1020.)",
+      "location": "Noruega → Saxónia, Alemanha",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/291272/wulfhilde-da-noruega/"
+        }
+      ],
+      "tags": [
+        "Realeza Medieval",
+        "Noruega",
+        "Casa de Billung"
+      ]
+    },
+    {
+      "id": "g_299669",
+      "name": "Olavo II (Santo Olavo), rei da Noruega",
+      "birthYear": 980,
+      "deathYear": 1030,
+      "house": "silva_sanches",
+      "generation": -31,
+      "role": "Rei da Noruega (1015–1028) · Santo padroeiro da Noruega",
+      "bio": "Prosseguiu a cristianização da Noruega. Exilado em 1028, morreu na Batalha de Stiklestad ao tentar recuperar o trono e foi venerado como santo desde o ano seguinte. (O ano 980 segue o Geneall; a historiografia situa o nascimento cerca de 995.)",
+      "location": "Ringerike → Stiklestad, Noruega",
+      "verification": "geneall_verified",
+      "isRoyal": true,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/299669/olavo-ii-rei-da-noruega/"
+        }
+      ],
+      "tags": [
+        "Realeza Medieval",
+        "Noruega",
+        "Santos na família"
+      ]
     }
   ],
   "links": [
@@ -12246,6 +13234,326 @@
       "id": "g_4923764--parent_child--g_4923769",
       "source": "g_4923764",
       "target": "g_4923769",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "g_7677--parent_child--g_5",
+      "source": "g_7677",
+      "target": "g_5",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "g_54--parent_child--g_98",
+      "source": "g_54",
+      "target": "g_98",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "g_89--parent_child--g_137",
+      "source": "g_89",
+      "target": "g_137",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "g_7692--parent_child--g_137",
+      "source": "g_7692",
+      "target": "g_137",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "g_98--parent_child--g_145",
+      "source": "g_98",
+      "target": "g_145",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "g_137--parent_child--g_161",
+      "source": "g_137",
+      "target": "g_161",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "g_145--parent_child--g_171",
+      "source": "g_145",
+      "target": "g_171",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "g_171--parent_child--g_274",
+      "source": "g_171",
+      "target": "g_274",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "g_7705--parent_child--g_300",
+      "source": "g_7705",
+      "target": "g_300",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "g_9148--parent_child--g_305",
+      "source": "g_9148",
+      "target": "g_305",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "g_274--parent_child--g_384",
+      "source": "g_274",
+      "target": "g_384",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "g_384--parent_child--g_493",
+      "source": "g_384",
+      "target": "g_493",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "g_12039--parent_child--g_7677",
+      "source": "g_12039",
+      "target": "g_7677",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "g_12317--parent_child--g_7677",
+      "source": "g_12317",
+      "target": "g_7677",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "g_10258--parent_child--g_7692",
+      "source": "g_10258",
+      "target": "g_7692",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "g_46168--parent_child--g_7703",
+      "source": "g_46168",
+      "target": "g_7703",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "g_7709--parent_child--g_7705",
+      "source": "g_7709",
+      "target": "g_7705",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "g_12190--parent_child--g_7706",
+      "source": "g_12190",
+      "target": "g_7706",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "g_7706--parent_child--g_7709",
+      "source": "g_7706",
+      "target": "g_7709",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "g_305--parent_child--g_7713",
+      "source": "g_305",
+      "target": "g_7713",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "g_8490--parent_child--g_8411",
+      "source": "g_8490",
+      "target": "g_8411",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "g_57946--parent_child--g_8490",
+      "source": "g_57946",
+      "target": "g_8490",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "g_493--parent_child--g_8667",
+      "source": "g_493",
+      "target": "g_8667",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "g_281700--parent_child--g_10217",
+      "source": "g_281700",
+      "target": "g_10217",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "g_187393--parent_child--g_10258",
+      "source": "g_187393",
+      "target": "g_10258",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "g_187394--parent_child--g_10258",
+      "source": "g_187394",
+      "target": "g_10258",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "g_298691--parent_child--g_12145",
+      "source": "g_298691",
+      "target": "g_12145",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "g_10217--parent_child--g_12190",
+      "source": "g_10217",
+      "target": "g_12190",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "g_291272--parent_child--g_14692",
+      "source": "g_291272",
+      "target": "g_14692",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "g_231472--parent_child--g_46168",
+      "source": "g_231472",
+      "target": "g_46168",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "g_298691--parent_child--g_184346",
+      "source": "g_298691",
+      "target": "g_184346",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "g_184346--parent_child--g_187389",
+      "source": "g_184346",
+      "target": "g_187389",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "g_187389--parent_child--g_187393",
+      "source": "g_187389",
+      "target": "g_187393",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "g_298791--parent_child--g_187394",
+      "source": "g_298791",
+      "target": "g_187394",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "g_14692--parent_child--g_231472",
+      "source": "g_14692",
+      "target": "g_231472",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "g_500673--parent_child--g_281700",
+      "source": "g_500673",
+      "target": "g_281700",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "g_299669--parent_child--g_291272",
+      "source": "g_299669",
+      "target": "g_291272",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "g_304739--parent_child--g_298791",
+      "source": "g_304739",
+      "target": "g_298791",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "g_12145--parent_child--g_304739",
+      "source": "g_12145",
+      "target": "g_304739",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "g_45328--parent_child--g_304739",
+      "source": "g_45328",
+      "target": "g_304739",
       "type": "parent_child",
       "label": "Mãe",
       "verification": "geneall_verified"

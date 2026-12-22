@@ -65,6 +65,16 @@ const LOURENCO_FEEDERS: readonly (readonly [string, string])[] = [
   [ID.barbarossa, ID.fredericoII], // Hohenstaufen, by Sicily and Aragon
   [ID.alexiosI, 'g_11756'], // Byzantium, by Irene Angelina
   [ID.wifredo, ID.jaimeII],
+  ['g_54', 'g_493'], // Capetians and Anjou of Naples, by Branca de Anjou
+  [ID.vladimirGrande, 'g_187389'], // Kiev and Poland, by Dobronega Maria
+  [ID.vladimirGrande, 'g_187394'], // Kiev and Poland, by Jaroslav I and Zbislava
+  ['g_45328', 'g_187394'], // Sweden, by Ingegerd
+  [ID.haroldoII, 'g_7705'], // The last Anglo-Saxon king, by Kiev and Hungary
+  [ID.olavoII, ID.barbarossa], // Norway, by Saxony and Bavaria
+  [ID.henriquePassarinheiro, ID.hughCapet], // Saxony, by Edviges
+  ['g_12317', ID.hughCapet],
+  [ID.rogerioII, ID.fredericoII], // Norman Sicily, by Constança
+  ['g_57946', 'g_8411'], // Norman Apulia, by Mafalda
 ];
 /** Each ends on the person where it joins Lourenço's line. */
 export const lourencoFeeders: readonly (readonly string[])[] = LOURENCO_FEEDERS.map(([founder, via]) => {

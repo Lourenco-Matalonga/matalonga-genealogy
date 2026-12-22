@@ -3,6 +3,7 @@ import type { HouseId, Person } from './schema';
 
 export const REGION_IDS = [
   'barcelona', 'aragao', 'castela_leao', 'aquitania', 'franca', 'normandia', 'inglaterra', 'austrasia', 'alemanha', 'italia', 'bizancio',
+  'nordicos', 'leste_europeu',
   'minho', 'famalicao', 'porto', 'coimbra', 'lisboa', 'bahia',
 ] as const;
 export type RegionId = (typeof REGION_IDS)[number];
@@ -27,13 +28,16 @@ export const REGIONS: Record<RegionId, Region> = {
   aragao: { id: 'aragao', name: 'Aragão', short: 'Aragão', at: [-1.2, 41.7], places: /Aragão|Aragón|Prades|Huesca|Val[eê]ncia/ },
   castela_leao: { id: 'castela_leao', name: 'Castela e Leão', short: 'Castela e Leão', at: [-4.6, 41.2], places: /Castela|Leão|(?:\/ |senhora? de )Albuquerque|Navarra|Burgos|Vivar|Soria|Zamora|Toledo|Valladolid|Medina del Campo|Lorca/ },
   aquitania: { id: 'aquitania', name: 'Aquitânia', short: 'Aquitânia', at: [0.2, 45.4], places: /Aquitânia|Bord[eé]us|Bordeaux|Montpellier/ },
-  franca: { id: 'franca', name: 'Paris, Borgonha e Anjou', short: 'Paris e Borgonha', at: [3.4, 47.9], places: /Paris|Borgonha|Frância|França|Anjou|Loire|Orléans|Dijon|Chartres|Le Mans|Chinon/ },
-  normandia: { id: 'normandia', name: 'Normandia', short: 'Normandia', at: [0.4, 49.3], places: /Normandia|Falaise|Domfront/ },
-  inglaterra: { id: 'inglaterra', name: 'Inglaterra e Escócia', short: 'Inglaterra e Escócia', at: [-1.2, 52], places: /Inglaterra|Escócia|Edimburgo|Wessex|Saxões|Londres|Yorkshire/ },
+  // The Angevins of Naples carry Anjou in their name and Naples in their title: the title places them.
+  franca: { id: 'franca', name: 'Paris, Borgonha e Anjou', short: 'Paris e Borgonha', at: [3.4, 47.9], places: /Paris|Borgonha|Frância|França|Gonesse|Mantes|Montpensier|Anjou(?!, (?:rei|princesa) de Nápoles)|Loire|Orléans|Dijon|Chartres|Le Mans|Chinon/ },
+  normandia: { id: 'normandia', name: 'Normandia', short: 'Normandia', at: [0.4, 49.3], places: /Normandia|Falaise|Domfront|Hauteville/ },
+  inglaterra: { id: 'inglaterra', name: 'Inglaterra e Escócia', short: 'Inglaterra e Escócia', at: [-1.2, 52], places: /Inglaterra|Escócia|Edimburgo|Wessex|Hastings|Saxões|Londres|Yorkshire/ },
   austrasia: { id: 'austrasia', name: 'Metz e Austrásia', short: 'Metz', at: [6.2, 49.6], places: /Metz|Austrásia|Aquisgrão|Ingelheim|Jupille|Quierzy/ },
-  alemanha: { id: 'alemanha', name: 'Alemanha', short: 'Alemanha', at: [9.6, 51.6], places: /Alemanha|Sacro Império|Hohenstaufen|Suábia|Baviera|Nuremberga|Bamberga|Nimega|Germânia/ },
-  italia: { id: 'italia', name: 'Itália', short: 'Itália', at: [9.2, 45.2], places: /Itália|Sicília|Ancona|Lucera|Pisa|Turim/ },
-  bizancio: { id: 'bizancio', name: 'Bizâncio e Levante', short: 'Bizâncio', at: [28.97, 41.01], places: /Bizâncio|Bizantin|Constantinopla|Saleph|Anatólia|Jerusalém|Acra/ },
+  alemanha: { id: 'alemanha', name: 'Alemanha', short: 'Alemanha', at: [9.6, 51.6], places: /Alemanha|Sacro Império|Hohenstaufen|Suábia|Baviera|Nuremberga|Bamberga|Nimega|Germânia|Saxónia|Quedlimburgo|Altenburgo|Altdorf|Artlenburg|Everstein/ },
+  italia: { id: 'italia', name: 'Itália', short: 'Itália', at: [9.2, 45.2], places: /Itália|Sicília|Apúlia|Calábria|Palermo|Mileto|Nápoles|Ancona|Lucera|Pisa|Turim/ },
+  bizancio: { id: 'bizancio', name: 'Bizâncio e Levante', short: 'Bizâncio', at: [28.97, 41.01], places: /Bizâncio|Bizantin|Constantinopla|Saleph|Anatólia|Jerusalém|Acra|Cefalónia/ },
+  nordicos: { id: 'nordicos', name: 'Noruega e Suécia', short: 'Escandinávia', at: [10.75, 59.91], places: /Noruega|Suécia|Ringerike|Stiklestad|Escandinávia/ },
+  leste_europeu: { id: 'leste_europeu', name: 'Polónia, Hungria e Kiev', short: 'Kiev e Leste', at: [24, 50], places: /Kiev|Rus'|Polónia|Cracóvia|Hungria/ },
   minho: { id: 'minho', name: 'Minho, Basto e Douro', short: 'Minho', at: [-8.58, 41.77], portugal: true, places: /Minho|Ponte de Lima|Guimarães|Braga|Barcelos|Paredes de Coura|Mozelos|Viana do Castelo|Lanheses|Felgueiras|Celorico de Basto|Mondim de Basto|Ribeira de Pena|Peso da Régua/ },
   famalicao: { id: 'famalicao', name: 'Vila Nova de Famalicão', short: 'Famalicão', at: [-8.52, 41.41], portugal: true, places: /Famalicão|Calendário|\bLouro\b/ },
   porto: { id: 'porto', name: 'Porto', short: 'Porto', at: [-8.63, 41.15], portugal: true, places: /Porto|Penafiel|Bustelo|Espinho|Massarelos|Nevogilde/ },

@@ -28,6 +28,10 @@ export const PRESETS: readonly Preset[] = [
   preset('Lourenço ⟷ Aleixo I Comneno', ID.lourenco, ID.alexiosI, 'Império Bizantino'),
   preset('Lourenço ⟷ Alfredo, o Grande', ID.lourenco, ID.alfredGreat, 'Reino de Wessex'),
   preset('Lourenço ⟷ El Cid', ID.lourenco, ID.elCid, 'Rodrigo Díaz de Vivar'),
+  preset('Lourenço ⟷ Vladimir I, o Grande', ID.lourenco, ID.vladimirGrande, "Rus' de Kiev"),
+  preset('Lourenço ⟷ Olavo II da Noruega', ID.lourenco, ID.olavoII, 'Santo Olavo'),
+  preset('Lourenço ⟷ Haroldo II Godwinson', ID.lourenco, ID.haroldoII, 'Batalha de Hastings'),
+  preset('Lourenço ⟷ Henrique I, o Passarinheiro', ID.lourenco, ID.henriquePassarinheiro, 'Saxónia'),
   preset('Lourenço ⟷ Marcelo Caetano', ID.lourenco, ID.marceloCaetano),
   preset('Benedita ⟷ D. Afonso Henriques', ID.benedita, ID.afonsoHenriques),
 ];

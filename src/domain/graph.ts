@@ -49,6 +49,13 @@ export const ID = {
   sanchoIII: 'g_9',
   guilhermeIX: 'g_14457',
   fulkV: 'g_8624',
+  vladimirGrande: 'g_298691',
+  jaroslavSabio: 'g_12145',
+  olavoII: 'g_299669',
+  haroldoII: 'g_500673',
+  henriquePassarinheiro: 'g_12039',
+  rogerioII: 'g_9148',
+  filipeAugusto: 'g_145',
 } as const;
 
 const personIndex = new Map(people.map((p) => [p.id, p]));

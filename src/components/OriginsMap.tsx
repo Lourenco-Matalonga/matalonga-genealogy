@@ -15,7 +15,12 @@ const VIEWS: { id: MapView; label: string }[] = [
   { id: 'portugal', label: 'Portugal' },
 ];
 /** Regions beyond the edge of the map: the arrow says which way they lie. */
-const EDGE_LABEL: Partial<Record<RegionId, string>> = { bahia: '↙ Bahia, Brasil', bizancio: 'Bizâncio →' };
+const EDGE_LABEL: Partial<Record<RegionId, string>> = {
+  bahia: '↙ Bahia, Brasil',
+  bizancio: 'Bizâncio →',
+  nordicos: 'Escandinávia ↑',
+  leste_europeu: 'Kiev e Leste →',
+};
 const pessoas = (n: number) => count(n, 'pessoa', 'pessoas');
 const pinRadius = (n: number) => 9.5 + Math.sqrt(n) * 0.65;
 

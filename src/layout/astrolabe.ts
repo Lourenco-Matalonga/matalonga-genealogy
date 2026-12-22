@@ -157,11 +157,14 @@ function layoutFeeder([founder, child, near, far = near]: Feeder, trunkAt: Trunk
 
 /**
  * Lourenço's other royal lines, by their distance from the trunk. Anticlockwise, from the trunk out: the Cid,
- * Scotland, Wessex, Normandy, Anjou, Aquitaine, Barcelona and the Hohenstaufen of Sicily. Clockwise: León,
- * Castile, the Hohenstaufen of Swabia and Byzantium.
+ * Scotland, Wessex, Normandy, Anjou, Aquitaine, Barcelona, Norman Apulia, Poland and Kiev, Sweden, Hungary,
+ * the Hohenstaufen of Sicily, Norman Sicily and the Capetians of Naples, nested in the order in which they join
+ * the Crown of Aragon. Clockwise: the Saxon kings, León, Castile, the Hohenstaufen of Swabia with Norway above
+ * them, and Byzantium.
  */
 const FEEDERS: readonly Feeder[] = [
   [ID.sanchoIII, ID.afonsoHenriques, 4],
+  [ID.urraca, 'g_117', 6], // Afonso VII shares a ring with his son Fernando II: Sancha's line is the shorter
   [ID.urraca, ID.albuquerque, 4, 8],
   [ID.rollo, ID.afonsoIII, -8],
   [ID.elCid, 'g_169', -4, -2],
@@ -170,9 +173,19 @@ const FEEDERS: readonly Feeder[] = [
   [ID.fulkV, 'g_112', -10],
   [ID.guilhermeIX, 'g_144', -12],
   [ID.wifredo, 'g_31810', -7, -15],
-  ['g_7712', ID.jaimeII, -18],
+  ['g_57946', 'g_8411', -17.4],
+  [ID.vladimirGrande, 'g_161', -17.5, -20.5],
+  [ID.jaroslavSabio, 'g_10258', -23.2],
+  ['g_45328', 'g_304739', -26],
+  [ID.haroldoII, 'g_300', -18.2, -26.2],
+  ['g_7712', ID.jaimeII, -19, -29],
+  [ID.rogerioII, ID.fredericoII, -30],
+  ['g_54', 'g_8667', -20, -34],
   [ID.alexiosI, ID.afonsoX, 12],
   [ID.barbarossa, 'g_210', 10],
+  [ID.olavoII, ID.barbarossa, 10],
+  [ID.henriquePassarinheiro, ID.hughCapet, 3],
+  ['g_12317', 'g_7677', 6],
 ];
 
 /** Room along a ring between two of the untitled forebears. */

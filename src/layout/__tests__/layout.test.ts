@@ -58,7 +58,7 @@ describe('eraScale', () => {
 
 describe('astrolabe layout', () => {
   it('places everyone, with the family core where the design fixes it', () => {
-    expect(astrolabe.size).toBe(346);
+    expect(astrolabe.size).toBe(384);
     expect(astrolabe.size).toBe(people.length);
     const near = (id: string, x: number, y: number) => {
       expect(astrolabe.get(id)!.x).toBeCloseTo(x, 6);

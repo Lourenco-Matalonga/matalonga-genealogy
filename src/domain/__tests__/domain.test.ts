@@ -34,13 +34,13 @@ import { fold, searchPeople } from '../search';
 const anyPerson = fc.constantFrom(...people.map((p) => p.id));
 
 describe('dataset', () => {
-  it('validates all 346 people and 436 links', () => {
+  it('validates all 384 people and 476 links', () => {
     const d = datasetSchema.parse(raw);
-    expect(d.people).toHaveLength(346);
-    expect(d.links).toHaveLength(436);
+    expect(d.people).toHaveLength(384);
+    expect(d.links).toHaveLength(476);
     expect(d.meta).toMatchObject({
-      totalPeople: 346,
-      totalLinks: 436,
+      totalPeople: 384,
+      totalLinks: 476,
       earliestYear: 580,
       latestYear: 2025,
       timeSpanYears: 1445,
@@ -118,6 +118,8 @@ describe('dataset', () => {
   it('leaves out birth and death years that contradict the record they come from', () => {
     // Geneall: impossible parent/child year gaps or deaths preceding births.
     for (const id of ['g_1169940', 'g_175751', 'g_224169', 'g_9419']) expect(person(id).birthYear, person(id).name).toBeNull();
+    // The father's birth year, not theirs: Geneall gives these three daughters none of their own.
+    for (const id of ['g_281700', 'g_184346', 'g_187394']) expect(person(id).birthYear, person(id).name).toBeNull();
     for (const id of ['g_32366', 'g_40462']) expect(person(id).deathYear, person(id).name).toBeNull();
     expect([person('g_175751').deathYear, person('g_224169').deathYear, person('g_9419').deathYear]).toEqual([975, 1204, 1016]);
     for (const p of people) if (p.birthYear !== null && p.deathYear !== null) {
@@ -143,9 +145,9 @@ describe('dataset', () => {
           }
       return seen.size;
     };
-    expect(reach(false)).toBe(346);
-    expect(reach(true)).toBe(345);
-    expect(verifiedPeopleCount).toBe(345);
+    expect(reach(false)).toBe(384);
+    expect(reach(true)).toBe(383);
+    expect(verifiedPeopleCount).toBe(383);
   });
 });
 
@@ -184,7 +186,7 @@ describe('provenance', () => {
   });
   it('lists only real parent links in the live parentage audit', () => {
     const parentLinks = new Set(links.filter((l) => l.type === 'parent_child').map((l) => l.id));
-    expect(recheckedLinks.size).toBe(287);
+    expect(recheckedLinks.size).toBe(327);
     for (const id of recheckedLinks) expect(parentLinks.has(id), id).toBe(true);
   });
 });
@@ -229,6 +231,13 @@ describe('pathfinder', () => {
       [ID.sanchoIII, 29],
       [ID.guilhermeIX, 27],
       [ID.fulkV, 27],
+      [ID.vladimirGrande, 31],
+      [ID.jaroslavSabio, 31],
+      [ID.olavoII, 31],
+      [ID.haroldoII, 29],
+      [ID.henriquePassarinheiro, 32],
+      [ID.rogerioII, 26],
+      [ID.filipeAugusto, 25],
     ] as const) {
       const k = findKinship(ID.lourenco, id, true)!;
       expect(k, id).toMatchObject({ kind: 'blood', up, down: 0 });
@@ -367,6 +376,10 @@ describe('path presets', () => {
       [ID.lourenco, ID.alexiosI, '29 gerações · Império Bizantino'],
       [ID.lourenco, ID.alfredGreat, '35 gerações · Reino de Wessex'],
       [ID.lourenco, ID.elCid, '28 gerações · Rodrigo Díaz de Vivar'],
+      [ID.lourenco, ID.vladimirGrande, "31 gerações · Rus' de Kiev"],
+      [ID.lourenco, ID.olavoII, '31 gerações · Santo Olavo'],
+      [ID.lourenco, ID.haroldoII, '29 gerações · Batalha de Hastings'],
+      [ID.lourenco, ID.henriquePassarinheiro, '32 gerações · Saxónia'],
       [ID.lourenco, ID.marceloCaetano, 'tio-bisavô'],
       [ID.benedita, ID.afonsoHenriques, '26 gerações'],
     ]);
@@ -388,7 +401,7 @@ describe('royal highway', () => {
     for (const chain of lourencoFeeders) expect(lourencoLine).toContain(chain[chain.length - 1]);
   });
   it('is exactly Benedita’s recorded royal ancestry and the ancestors of its sovereigns, and the lines cover it', () => {
-    expect(highwayNodes.size).toBe(216);
+    expect(highwayNodes.size).toBe(254);
     for (const id of highwayNodes) expect(['recorded', 'progenitor'], id).toContain(royalStatus(id));
     const covered = new Set([lourencoLine, mariaRitaLine, ...lourencoFeeders, ...mariaRitaArms].flat());
     expect([...highwayNodes].filter((id) => !covered.has(id))).toEqual([]);
@@ -396,10 +409,11 @@ describe('royal highway', () => {
   });
   it('gives no crown without a recorded chain', () => {
     expect(people.filter((p) => royalStatus(p.id) === 'claimed')).toHaveLength(7);
-    expect(people.filter((p) => royalStatus(p.id) === 'recorded')).toHaveLength(203);
-    // Santo Arnulfo to Carlos Martel, nine counts of Barcelona, five dukes of Normandy, two dukes of Aquitaine and
-    // the Cid with his daughter: above kings, below none.
-    expect(people.filter((p) => royalStatus(p.id) === 'progenitor')).toHaveLength(22);
+    expect(people.filter((p) => royalStatus(p.id) === 'recorded')).toHaveLength(227);
+    // Santo Arnulfo to Carlos Martel, nine counts of Barcelona, five dukes of Normandy, two dukes of Aquitaine,
+    // the Cid with his daughter, six of Kiev, four of Poland, Roberto Guiscardo with
+    // his daughter, Santa Matilde and Ingegerd: above kings, below none.
+    expect(people.filter((p) => royalStatus(p.id) === 'progenitor')).toHaveLength(36);
     for (const id of ['g_44815', 'g_44812', 'g_34458']) expect(royalStatus(id), person(id).name).toBe('recorded');
     for (const id of ['g_32340', 'g_35281', 'g_32383', 'g_32381', 'g_32379', 'g_32373', 'g_4923763']) {
       expect(person(id).isRoyal, person(id).name).toBe(false);
@@ -466,6 +480,29 @@ describe('search', () => {
     ['guillaume le troubadour', ID.guilhermeIX],
     ['foulques', ID.fulkV],
     ['sancho iii', ID.sanchoIII],
+    ['vladimir', ID.vladimirGrande],
+    ['volodymyr', ID.vladimirGrande],
+    ['yaroslav', ID.jaroslavSabio],
+    ['jaroslav', ID.jaroslavSabio],
+    ['olaf', ID.olavoII],
+    ['santo olavo', ID.olavoII],
+    ['harold godwinson', ID.haroldoII],
+    ['haroldo', ID.haroldoII],
+    ['henry the fowler', ID.henriquePassarinheiro],
+    ['heinrich der vogler', ID.henriquePassarinheiro],
+    ['roger ii', ID.rogerioII],
+    ['robert guiscard', 'g_57946'],
+    ['philip augustus', ID.filipeAugusto],
+    ['philippe auguste', ID.filipeAugusto],
+    ['louis vi', 'g_54'],
+    ['louis vii', 'g_98'],
+    ['louis viii', 'g_171'],
+    ['bela iii', 'g_7706'],
+    ['andrew ii', 'g_7709'],
+    ['violante da hungria', 'g_7705'],
+    ['boleslaw', 'g_187393'],
+    ['ingegerd', 'g_45328'],
+    ['hedwig of saxony', 'g_7677'],
     ['santo arnulfo', ID.arnulf],
     ['wifredo', ID.wifredo],
     ['guifre el pilos', ID.wifredo],

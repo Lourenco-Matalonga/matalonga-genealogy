@@ -13,8 +13,9 @@ describe('origins', () => {
   it('puts every person in exactly one known region', () => {
     for (const p of people) expect(REGION_IDS, p.name).toContain(originOf(p).region);
     const listed = regionGroups().flatMap((g) => g.people.map((p) => p.id));
-    expect(listed).toHaveLength(346);
-    expect(new Set(listed).size).toBe(346);
+    expect(listed).toHaveLength(384);
+    expect(new Set(listed).size).toBe(384);
+    expect(REGION_IDS).toHaveLength(19);
     expect(regionGroups().map((g) => g.region.id)).toEqual([...REGION_IDS]);
   });
   it.each([
@@ -43,6 +44,30 @@ describe('origins', () => {
     [ID.guilhermeIX, 'aquitania'],
     [ID.fulkV, 'franca'],
     ['g_8582', 'italia'],
+    [ID.olavoII, 'nordicos'],
+    ['g_291272', 'nordicos'],
+    ['g_45328', 'nordicos'],
+    [ID.vladimirGrande, 'leste_europeu'],
+    [ID.jaroslavSabio, 'leste_europeu'],
+    ['g_7705', 'leste_europeu'],
+    ['g_7706', 'leste_europeu'],
+    ['g_7692', 'leste_europeu'],
+    ['g_10258', 'leste_europeu'],
+    [ID.haroldoII, 'inglaterra'],
+    ['g_281700', 'inglaterra'],
+    [ID.henriquePassarinheiro, 'alemanha'],
+    ['g_14692', 'alemanha'],
+    ['g_46168', 'alemanha'],
+    [ID.rogerioII, 'italia'],
+    ['g_8490', 'italia'],
+    // Anjou by birth, Naples by title.
+    ['g_274', 'italia'],
+    ['g_384', 'italia'],
+    ['g_493', 'italia'],
+    ['g_57946', 'normandia'],
+    [ID.filipeAugusto, 'franca'],
+    ['g_171', 'franca'],
+    ['g_137', 'castela_leao'],
     ['g_4154613', 'coimbra'],
     // Lourosa is not Louro.
     ['g_32364', 'coimbra'],
@@ -69,13 +94,13 @@ describe('origins', () => {
   it('counts houses to the size of the region, and follows the verified filter', () => {
     for (const g of regionGroups()) expect(g.houses.reduce((n, h) => n + h.count, 0), g.region.id).toBe(g.people.length);
     const verified = regionGroups(people.filter((p) => isVerified(p.verification)));
-    expect(verified.reduce((n, g) => n + g.people.length, 0)).toBe(345);
+    expect(verified.reduce((n, g) => n + g.people.length, 0)).toBe(383);
   });
 });
 
 describe('origins map', () => {
   it('has a place in view for every region, with a pin at the edge for those off the map', () => {
-    const offMap = new Set<string>(['bahia', 'bizancio']);
+    const offMap = new Set<string>(['bahia', 'bizancio', 'nordicos', 'leste_europeu']);
     for (const { id, portugal } of REGION_LIST) expect(inside(PINS[id].at, FRAMES[portugal ? 'portugal' : 'europa']), id).toBe(true);
     expect(inside(PORTUGAL_PIN.at, FRAMES.europa)).toBe(true);
     for (const { id, at } of REGION_LIST) expect(inside(at, FRAMES.europa), REGIONS[id].name).toBe(!offMap.has(id));

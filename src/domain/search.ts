@@ -10,9 +10,11 @@ export const fold = (s: string): string =>
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim();
 
-/** 0 = no match. Whole prefix > word prefix > substring > in-order letters. */
+/** 0 = no match. Whole prefix > word > word prefix > substring > in-order letters. */
 function scoreToken(haystack: string, token: string): number {
   if (haystack.startsWith(token)) return 1;
+  // "Louis VI" is not Louis VIII.
+  if (`${haystack} `.includes(` ${token} `)) return 0.9;
   if (haystack.includes(` ${token}`)) return 0.85;
   if (haystack.includes(token)) return 0.6;
   if (token.length < 4) return 0;
