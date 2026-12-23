@@ -1,5 +1,6 @@
 import { isPresumedLiving, people, person, related, siblingsOf } from '../domain/graph';
-import { HOUSE_IDS, type HouseId, type Person } from '../domain/schema';
+import type { HouseId, Person } from '../domain/schema';
+import { HOUSE_IDS } from '../domain/vocabulary';
 import { yearToX } from './eraScale';
 
 export interface Point {

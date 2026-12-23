@@ -91,13 +91,13 @@ export function Hud() {
       <div className="hud__map panel">
         <Minimap />
         <div className="hud__zoom">
-          <button type="button" className="icon-button" aria-label="Aproximar" title="Aproximar" onClick={() => engine?.zoomBy(1.5)}><Plus size={16} aria-hidden="true" /></button>
-          <button type="button" className="icon-button" aria-label="Afastar" title="Afastar" onClick={() => engine?.zoomBy(1 / 1.5)}><Minus size={16} aria-hidden="true" /></button>
+          <button type="button" className="icon-button" aria-label="Aproximar" title="Aproximar (+)" onClick={() => engine?.zoomBy(1.5)}><Plus size={16} aria-hidden="true" /></button>
+          <button type="button" className="icon-button" aria-label="Afastar" title="Afastar (−)" onClick={() => engine?.zoomBy(1 / 1.5)}><Minus size={16} aria-hidden="true" /></button>
           <button
             type="button"
             className="icon-button"
             aria-label="Ver toda a linhagem"
-            title="Ver toda a linhagem"
+            title="Ver toda a linhagem (F)"
             onClick={() => {
               // A house or a selection would leave the rest too faint to see.
               actions.clearFilter();
@@ -106,7 +106,7 @@ export function Hud() {
           >
             <Maximize2 size={16} aria-hidden="true" />
           </button>
-          <button type="button" className="icon-button" aria-label="Voltar ao núcleo familiar" title="Voltar ao núcleo familiar" onClick={() => engine?.recenter()}><LocateFixed size={16} aria-hidden="true" /></button>
+          <button type="button" className="icon-button" aria-label="Voltar ao núcleo familiar" title="Voltar ao núcleo familiar (0)" onClick={() => engine?.recenter()}><LocateFixed size={16} aria-hidden="true" /></button>
         </div>
       </div>
       {view === 'astrolabe' && <Telemetry />}

@@ -101,7 +101,7 @@ function Palette() {
           </Command.Group>
         )}
       </Command.List>
-      <p className="palette__foot only-desktop">Com uma pessoa selecionada, as setas percorrem pais, filhos, irmãos e cônjuge.</p>
+      <p className="palette__foot only-desktop">Com uma pessoa selecionada, as setas percorrem pais, filhos, irmãos e cônjuge. Sem seleção, movem a malha.</p>
     </Command.Dialog>
   );
 }

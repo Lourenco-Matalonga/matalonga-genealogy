@@ -1,21 +1,13 @@
 import { z } from 'zod';
+import { HOUSE_IDS, linkTier, TIERS } from './vocabulary';
 
-export const HOUSE_IDS = [
-  'matalonga',
-  'silva_sanches',
-  'sousa_lopes',
-  'pollmann_georgi',
-  'abreu_coutinho',
-] as const;
+/**
+ * What the data files must hold. Tests parse both of them with these; the page imports only the types, so that
+ * Zod stays out of the bundle.
+ */
 const houseIdSchema = z.enum(HOUSE_IDS);
 export type HouseId = z.infer<typeof houseIdSchema>;
 
-export const TIERS = [
-  'primary_verified',
-  'geneall_verified',
-  'archival_verified',
-  'heritage_context',
-] as const;
 const tierSchema = z.enum(TIERS);
 export type Tier = z.infer<typeof tierSchema>;
 
@@ -48,10 +40,7 @@ const linkSchema = z.object({
   target: z.string(),
   type: linkTypeSchema,
   label: z.string(),
-  // The dataset writes a bare "verified" for links taken from paired Geneall records.
-  verification: z
-    .enum([...TIERS, 'verified'])
-    .transform((v): Tier => (v === 'verified' ? 'geneall_verified' : v)),
+  verification: z.enum([...TIERS, 'verified']).transform(linkTier),
 });
 export type Link = z.infer<typeof linkSchema>;
 

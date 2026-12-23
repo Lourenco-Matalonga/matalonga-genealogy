@@ -3,7 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { ID } from '../../domain/graph';
 import { highwayNodes, lourencoLine, mariaRitaLine } from '../../domain/royal';
 import { descentCurve, pointOn } from '../geometry';
-import { IGNITE_MS, igniteState, IMPACT_MS, isLit, SPLIT_INDEX, travellers } from '../ignite';
+import { chapterAt, chapterStep, IGNITE_CHAPTERS, IGNITE_MS, igniteState, IMPACT_MS, isLit, SPLIT_INDEX, travellers } from '../ignite';
+import { pointOnRoute } from '../routes';
 
 describe('ignite sequence', () => {
   const ms = fc.integer({ min: 0, max: IGNITE_MS });
@@ -49,6 +50,44 @@ describe('ignite sequence', () => {
       { numRuns: 300 },
     );
   });
+});
+
+describe('ignite chapters', () => {
+  it('open at the exact millisecond their card appears', () => {
+    expect(IGNITE_CHAPTERS).toHaveLength(13);
+    expect(IGNITE_CHAPTERS[0]).toMatchObject({ ms: 0, card: { title: 'Santo Arnulfo de Metz' } });
+    expect(IGNITE_CHAPTERS[12]).toMatchObject({ ms: IMPACT_MS, card: { title: 'Benedita' } });
+    IGNITE_CHAPTERS.forEach(({ ms: opens, card }, i) => {
+      expect(Number.isInteger(opens)).toBe(true);
+      expect(igniteState(opens).card).toBe(card);
+      if (i === 0) return;
+      expect(opens).toBeGreaterThan(IGNITE_CHAPTERS[i - 1]!.ms);
+      expect(igniteState(opens - 1).card).toBe(IGNITE_CHAPTERS[i - 1]!.card);
+    });
+  });
+  it('name the card on screen at any moment', async () => {
+    await fc.assert(
+      fc.property(fc.integer({ min: 0, max: IGNITE_MS }), (t) => {
+        expect(IGNITE_CHAPTERS[chapterAt(t)]!.card).toBe(igniteState(t).card);
+      }),
+    );
+  });
+  it('step one at a time from anywhere in a chapter, and stop at both ends', () => {
+    const forward = [0];
+    for (let next = chapterStep(0, 1); next !== null; next = chapterStep(next, 1)) forward.push(next);
+    expect(forward).toEqual(IGNITE_CHAPTERS.map((c) => c.ms));
+    const back = [IGNITE_MS];
+    for (let next = chapterStep(IGNITE_MS, -1); next !== null; next = chapterStep(next, -1)) back.push(next);
+    expect(back.slice(1)).toEqual(forward.slice(0, -1).reverse());
+    expect(chapterStep(IGNITE_CHAPTERS[4]!.ms + 100, 1)).toBe(IGNITE_CHAPTERS[5]!.ms);
+    expect(chapterStep(IGNITE_CHAPTERS[4]!.ms + 100, -1)).toBe(IGNITE_CHAPTERS[3]!.ms);
+  });
+});
+
+it('a light keeps an even pace through a junction', () => {
+  const line = (x0: number, x1: number) => ({ p0: { x: x0, y: 0 }, c1: { x: x0 + (x1 - x0) / 3, y: 0 }, c2: { x: x0 + (2 * (x1 - x0)) / 3, y: 0 }, p1: { x: x1, y: 0 } });
+  const route = [line(0, 30), line(30, 100)] as const;
+  for (const t of [0, 0.1, 0.3, 0.5, 1]) expect(pointOnRoute(route, t).x).toBeCloseTo(t * 100, 9);
 });
 
 it('every descent curve starts and ends exactly on its two people', async () => {

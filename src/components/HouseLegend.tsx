@@ -2,8 +2,9 @@ import { Crown, X } from 'lucide-react';
 import { people } from '../domain/graph';
 import { HOUSE_LIST } from '../domain/houses';
 import { isVerified, TIER_INFO } from '../domain/provenance';
-import { TIERS, type HouseId } from '../domain/schema';
 import { highwayNodes } from '../domain/royal';
+import type { HouseId } from '../domain/schema';
+import { TIERS } from '../domain/vocabulary';
 import { actions, useStore } from '../state/store';
 import { HouseMark } from './ui';
 

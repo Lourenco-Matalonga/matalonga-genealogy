@@ -30,6 +30,20 @@ export function pointOn({ p0, c1, c2, p1 }: Curve, t: number): Point {
   };
 }
 
+/** The parts of a curve before and after `t`. */
+export function splitCurve({ p0, c1, c2, p1 }: Curve, t: number): [Curve, Curve] {
+  const a = mix(p0, c1, t);
+  const b = mix(c1, c2, t);
+  const c = mix(c2, p1, t);
+  const d = mix(a, b, t);
+  const e = mix(b, c, t);
+  const m = mix(d, e, t);
+  return [
+    { p0, c1: a, c2: d, p1: m },
+    { p0: m, c1: e, c2: c, p1 },
+  ];
+}
+
 const atRadius = (p: Point, r: number, fallback: Point): Point => {
   const d = Math.hypot(p.x, p.y);
   return d < 1 ? mix(p, fallback, 0.4) : { x: (p.x / d) * r, y: (p.y / d) * r };
@@ -54,8 +68,8 @@ export function descentCurve(p0: Point, p1: Point, chronosAmount: number): Curve
       const r = lerp(r0, r1, t) * lift;
       return { x: r * Math.cos(a0 + turn * t), y: r * Math.sin(a0 + turn * t) };
     };
-    // Two people on the same ring: bow outwards, clear of anyone between them.
-    const sameRing = Math.abs(r0 - r1) < 20 ? 0.035 : 0;
+    // Two people on the same ring: bow outwards, clear of anyone between them. Neighbours have nobody between.
+    const sameRing = Math.abs(r0 - r1) < 20 ? 0.035 * Math.min(1, Math.abs(turn) / 0.16) : 0;
     const lift = 1 + (turn * turn) / 9 + sameRing;
     return {
       p0,

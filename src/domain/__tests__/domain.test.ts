@@ -1,7 +1,9 @@
 import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
+import auditJson from '../../../data/geneall-parentage-audit.json';
 import raw from '../../../data/verified-genealogy.json';
 import {
+  auditDate,
   ID,
   hasPerson,
   isPresumedLiving,
@@ -13,6 +15,7 @@ import {
   siblingsOf,
 } from '../graph';
 import { ancestorDepths, ancestralShares, depthsFromLourenco, depthsFromMariaRita, formatShare, generationsBack } from '../generation';
+import { crossesDisputed } from '../disputed';
 import { inLawTerm, relativeTerm } from '../kinship';
 import { lifespan, sexOf, shortName } from '../names';
 import { HOUSES } from '../houses';
@@ -30,7 +33,7 @@ import {
   royalStatus,
 } from '../royal';
 import { degreeLabel, royalAudit } from '../royalAudit';
-import { datasetSchema } from '../schema';
+import { auditSchema, datasetSchema } from '../schema';
 import { fold, searchPeople } from '../search';
 
 const anyPerson = fc.constantFrom(...people.map((p) => p.id));
@@ -47,6 +50,14 @@ describe('dataset', () => {
       latestYear: 2025,
       timeSpanYears: 1445,
     });
+  });
+  it('reaches the page exactly as the schema reads it, though the page does not parse it', () => {
+    const d = datasetSchema.parse(raw);
+    expect(people).toEqual(d.people);
+    expect(links).toEqual(d.links);
+    const audit = auditSchema.parse(auditJson);
+    expect(auditDate).toBe(audit.checkedOn);
+    expect([...recheckedLinks]).toEqual(audit.confirmedLinkIds);
   });
   it('states generation counts in its metadata that match the graph', () => {
     const { meta } = datasetSchema.parse(raw);
@@ -583,5 +594,22 @@ describe('dossier quality', () => {
       expect(person(id).birthYear, id).toBeNull();
     // For the last four, the harvest carried a marriage year or an unsupported one.
     for (const id of ['g_32366', 'g_40462', 'g_40464', 'g_40490', 'g_178002', 'g_1614567']) expect(person(id).deathYear, id).toBeNull();
+  });
+});
+
+describe('disputed parentages', () => {
+  it('flags every route from Lourenço to a sovereign, and none from Maria Rita', () => {
+    // Guards the claim in the royal audit: his whole royal line is unproven, hers does not depend on it.
+    const reach = (from: string) => {
+      const seen = new Set([from]);
+      for (const id of seen)
+        for (const n of neighbors(id))
+          if (n.relation === 'parent' && !crossesDisputed([{ link: n.link }])) seen.add(n.id);
+      return [...seen].filter(isSovereign);
+    };
+    expect(reach(ID.lourenco)).toEqual([]);
+    expect(reach(ID.mariaRita)).toContain(ID.afonsoIII);
+    expect(ancestorDepths(ID.mariaRita).has(ID.pedroGil) || ancestorDepths(ID.mariaRita).has(ID.juanaPrades)).toBe(false);
+    expect(links.filter((link) => crossesDisputed([{ link }]))).toHaveLength(2);
   });
 });

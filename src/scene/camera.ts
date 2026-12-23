@@ -35,19 +35,23 @@ export const PEEK = 215;
 const SIDE_SHEET = 360;
 /** Corner taken by the phone's zoom buttons above the dock: four of 44, their frame and its margin. */
 export const ZOOM_BAR = { width: 72, height: 204 } as const;
+/** Height of the tour's row of controls, and on upright phones of its title card and controls together. */
+export const TOUR = { row: 64, phone: 300 } as const;
 
 /** The edges of the screen covered by bars and panels. */
 export function insetsFor(s: AppState, { width, height, mobile, sideways, safeBottom }: Screen): Insets {
   if (mobile) {
+    if (sideways && s.igniting) return { top: 20, right: 12, bottom: TOUR.row + safeBottom, left: 324 };
     if (sideways && s.selected) return { top: 60, right: SIDE_SHEET + 12, bottom: DOCK + safeBottom, left: 12 };
-    const strip = s.view === 'astrolabe' && !s.pathOpen && !s.igniting ? STRIP : 0;
-    const sheet = s.igniting ? 150 : s.selected ? PEEK : s.pathOpen ? height * 0.5 : s.view === 'chronos' ? 88 : 0;
+    const strip = s.view === 'astrolabe' && !s.pathOpen ? STRIP : 0;
+    if (s.igniting) return { top: 24, right: 12, bottom: TOUR.phone + safeBottom, left: 12 };
+    const sheet = s.selected ? PEEK : s.pathOpen ? height * 0.5 : s.view === 'chronos' ? 88 : 0;
     return { top: s.view === 'chronos' ? 118 : 60 + strip, right: 12, bottom: DOCK + safeBottom + sheet, left: 12 };
   }
   return {
     top: 76,
     right: s.selected ? 416 : 28,
-    bottom: s.view === 'chronos' ? 116 : 36,
+    bottom: s.igniting ? TOUR.row + 32 : s.view === 'chronos' ? 116 : 36,
     left: s.pathOpen ? 412 : s.view === 'astrolabe' && !s.igniting && width >= 1100 ? 316 : 28,
   };
 }

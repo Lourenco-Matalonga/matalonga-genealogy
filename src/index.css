@@ -637,6 +637,11 @@ kbd {
   font-size: 12.5px;
   color: var(--muted);
 }
+.hint a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .hint {
   font-size: 13px;
   color: var(--muted);
@@ -1018,7 +1023,7 @@ kbd {
 .ignite__card {
   position: absolute;
   left: 40px;
-  bottom: 52px;
+  bottom: 104px;
   display: grid;
   gap: 14px;
   text-shadow: 0 0 18px var(--void), 0 0 6px var(--void);
@@ -1037,20 +1042,59 @@ kbd {
   font-size: 17px;
   color: rgba(236, 232, 223, 0.84);
 }
-.ignite__stop {
+.ignite__controls {
   position: absolute;
-  right: 22px;
-  bottom: 40px;
-  height: 44px;
+  left: 40px;
+  right: 40px;
+  bottom: 32px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
   pointer-events: auto;
 }
-.ignite__bar {
+.ignite__steps {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ignite__steps .icon-button {
+  width: 44px;
+  height: 44px;
+}
+.ignite__steps [aria-disabled='true'] {
+  color: var(--line-strong);
+  cursor: default;
+}
+.ignite__steps .ignite__play {
+  border-color: rgba(255, 223, 140, 0.5);
+  color: var(--gold);
+}
+.ignite__count {
+  min-width: 7ch;
+  padding-left: 10px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.ignite__stop {
+  height: 44px;
+}
+.ignite__track {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+}
+/* The thumb is 16px wide, so its centre runs from 8px in to 8px from the end. */
+.ignite__bar,
+.ignite__marks {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  left: 8px;
+  right: 8px;
+  top: 21px;
   height: 2px;
-  background: var(--line);
+}
+.ignite__bar {
+  background: var(--line-strong);
 }
 .ignite__bar span {
   display: block;
@@ -1058,6 +1102,62 @@ kbd {
   background: var(--gold);
   transform-origin: left;
   transform: scaleX(0);
+}
+.ignite__track input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  background: none;
+  cursor: pointer;
+  touch-action: none;
+}
+.ignite__track input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 4px var(--void);
+}
+.ignite__track input::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 4px var(--void);
+}
+.ignite__marks {
+  pointer-events: none;
+}
+.ignite__marks button {
+  position: absolute;
+  top: -15px;
+  width: 16px;
+  height: 32px;
+  margin-left: -8px;
+  pointer-events: auto;
+}
+.ignite__marks button::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 10px;
+  width: 2px;
+  height: 12px;
+  background: var(--muted);
+}
+.ignite__marks button[data-passed]::before {
+  background: var(--gold);
+}
+.ignite__marks button:hover::before {
+  top: 5px;
+  height: 22px;
+  background: var(--ivory);
 }
 [data-igniting] :is(.topbar, .telemetry) {
   opacity: 0;
@@ -1147,6 +1247,27 @@ kbd {
   /* The mesh shows only in the margins beside the 1118px of text, never behind it. */
   background: linear-gradient(90deg, rgba(4, 6, 11, 0.3), rgba(4, 6, 11, 0.97) calc(50% - 575px), rgba(4, 6, 11, 0.97) calc(50% + 575px), rgba(4, 6, 11, 0.3));
   animation: fade 500ms;
+}
+.atlas-status {
+  position: absolute;
+  z-index: 8;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  text-align: center;
+  background: rgba(4, 6, 11, 0.9);
+  animation: fade 500ms;
+}
+.atlas-status h1 {
+  font-size: 30px;
+}
+.atlas-status p {
+  max-width: 44ch;
+  color: var(--muted);
 }
 /* Content scrolls under the floating bar without colliding with it. */
 [data-view='atlas'] .topbar {
@@ -1761,6 +1882,19 @@ kbd {
   max-width: 44ch;
 }
 
+@media (max-width: 767px), (max-height: 500px) {
+  /* The card sits over the lines here, not beside them. */
+  .ignite::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: min(320px, 62%);
+    background: linear-gradient(to top, rgba(4, 6, 11, 0.92) 45%, rgba(4, 6, 11, 0));
+  }
+}
+
 /* ── Phones (portrait & coarse-pointer landscape) ───────────────────── */
 @media (max-width: 767px), (max-height: 500px) and (pointer: coarse) {
   .only-desktop {
@@ -2259,11 +2393,35 @@ kbd {
   .ignite__card {
     left: 20px;
     right: 20px;
-    bottom: calc(92px + var(--safe-bottom));
+    bottom: calc(122px + var(--safe-bottom));
+  }
+  /* The track takes its own row, above the buttons. */
+  .ignite__controls {
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + var(--safe-bottom));
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .ignite__track {
+    order: -1;
+    flex-basis: 100%;
+  }
+  /* The tightest fit is a 320px phone. */
+  .ignite__steps {
+    gap: 4px;
+  }
+  .ignite__count {
+    min-width: 0;
+    padding-left: 4px;
   }
   .ignite__stop {
-    right: 20px;
-    bottom: calc(24px + var(--safe-bottom));
+    padding: 0 8px;
+  }
+  /* Too close together for a fingertip: the slider under them stops at each one. */
+  .ignite__marks button {
+    pointer-events: none;
   }
 
   /* Chronos: era feed, or the canvas chart */
@@ -2535,6 +2693,32 @@ kbd {
   }
   [data-selected] .house-strip {
     display: none;
+  }
+  .ignite__card {
+    right: auto;
+    bottom: calc(66px + var(--safe-bottom));
+    width: 300px;
+    gap: 6px;
+  }
+  .ignite__card .odometer {
+    font-size: 38px;
+  }
+  .ignite__title h2 {
+    font-size: 22px;
+  }
+  .ignite__title p {
+    font-size: 14px;
+  }
+  .ignite__controls {
+    left: max(12px, env(safe-area-inset-left));
+    right: max(12px, env(safe-area-inset-right));
+    bottom: calc(8px + var(--safe-bottom));
+    flex-wrap: nowrap;
+    gap: 14px;
+  }
+  .ignite__track {
+    order: 0;
+    flex-basis: 0;
   }
 }
 

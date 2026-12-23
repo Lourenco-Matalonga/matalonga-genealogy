@@ -136,6 +136,15 @@ export function RoyalAudit() {
         que aconselha a encarar «com sérias reservas», e a de {shortName(ID.juanaPrades)}, cujas fontes não considera totalmente
         seguras. Toda a ascendência real de Lourenço aqui registada passa por uma destas duas ligações.
       </p>
+      <p className="hint">
+        A bibliografia consultada é mais severa. Em{' '}
+        <a href="https://archive.org/details/brasesdasaladesi02braa" target="_blank" rel="noreferrer">«Brasões da Sala de Sintra»</a>{' '}
+        (vol. II, pp. 219–238), Braamcamp Freire duvida que Pedro Gil tenha existido como filho de D. João Afonso e declara falsa a
+        carta que o legitimava: datada de 1389, chama-lhe vassalo da casa do infante D. Pedro, que só nasceu em 1392. Quanto a Juana, a{' '}
+        <a href="https://fmg.ac/Projects/MedLands/ARAGON%20&%20CATALONIA.htm" target="_blank" rel="noreferrer">Medieval Lands</a>{' '}
+        não regista nenhuma filha com esse nome entre os filhos de Juan, conde de Prades. A ascendência real de Lourenço deve, por
+        isso, ler-se como tradição genealógica por provar. A de Maria Rita não depende destas ligações.
+      </p>
     </section>
   );
 }

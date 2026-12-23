@@ -12,6 +12,16 @@ const offenders = (extension: RegExp, banned: RegExp) =>
     text.split('\n').flatMap((line, i) => (banned.test(line) ? [`${f}:${i + 1} ${line.trim()}`] : [])),
   );
 
+it('Zod stays in the tests: the page takes only types from the schema', () => {
+  // Whole statements, since an import may span lines.
+  const page = files(/^(?!.*__tests__).*\.tsx?$/).flatMap(({ f, text }) =>
+    (text.match(/^(import|export) (?!type\b)[^;]*?from '[^']+'/gm) ?? [])
+      .filter((s) => /'(zod|(\.{1,2}\/)+(domain\/)?schema)'$/.test(s))
+      .map((s) => `${f} ${s}`),
+  );
+  expect(page).toEqual(["domain/schema.ts import { z } from 'zod'"]);
+});
+
 /** Older iPhones and in-app browsers stop on a missing method, and an import-time one leaves a blank page. */
 describe('older phone browsers', () => {
   it('meet no array or canvas method they lack', () => {

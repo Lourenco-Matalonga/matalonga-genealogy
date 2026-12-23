@@ -6,10 +6,7 @@ export function Dock() {
   const view = useStore((s) => s.view);
   const pathOpen = useStore((s) => s.pathOpen);
   const igniting = useStore((s) => s.igniting);
-  const go = (v: 'astrolabe' | 'chronos' | 'atlas') => () => {
-    if (pathOpen) actions.closePath();
-    actions.setView(v);
-  };
+  const go = (v: 'astrolabe' | 'chronos' | 'atlas') => () => actions.setView(v, true);
   const items = [
     { label: 'Astrolábio', Icon: Orbit, on: view === 'astrolabe' && !pathOpen && !igniting, act: go('astrolabe') },
     { label: 'Cronologia', Icon: ChartGantt, on: view === 'chronos' && !pathOpen, act: go('chronos') },

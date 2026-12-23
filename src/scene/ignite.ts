@@ -84,6 +84,38 @@ export function igniteState(ms: number): IgniteState {
   };
 }
 
+export interface Chapter {
+  /** The first millisecond at which the card is on screen. */
+  ms: number;
+  card: TitleCard;
+}
+
+/** When the light first reaches a point on Lourenço's line: `igniteState` never runs backwards, so halve the gap. */
+function arrivalAt(index: number): number {
+  let early = 0;
+  let late = IMPACT_MS;
+  while (early < late) {
+    const mid = Math.floor((early + late) / 2);
+    if (igniteState(mid).gold >= index - 1e-9) late = mid;
+    else early = mid + 1;
+  }
+  return late;
+}
+
+/** The stops of the guided tour, one per card, ending on Benedita. */
+export const IGNITE_CHAPTERS: readonly Chapter[] = [
+  ...CARDS.map(({ index, card }) => ({ ms: arrivalAt(index), card })),
+  { ms: IMPACT_MS, card: FINALE },
+];
+
+/** The chapter on screen at a given moment. */
+export const chapterAt = (ms: number): number =>
+  IGNITE_CHAPTERS.reduce((shown, c, i) => (ms >= c.ms ? i : shown), 0);
+
+/** Where «Anterior» (−1) and «Seguinte» (+1) lead, or null past either end. */
+export const chapterStep = (ms: number, delta: -1 | 1): number | null =>
+  IGNITE_CHAPTERS[chapterAt(ms) + delta]?.ms ?? null;
+
 interface Traveller {
   chain: readonly string[];
   /** Fractional position along the chain. */

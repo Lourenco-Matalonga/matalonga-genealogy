@@ -18,6 +18,8 @@ export interface AppState {
   pathB: string | null;
   royal: boolean;
   igniting: boolean;
+  /** «Acender» stands still at one moment. In calm mode it always opens that way. */
+  ignitePaused: boolean;
   verifiedOnly: boolean;
   motion: boolean;
   searchOpen: boolean;
@@ -41,6 +43,7 @@ export const initialState: AppState = {
   pathB: null,
   royal: false,
   igniting: false,
+  ignitePaused: false,
   verifiedOnly: false,
   motion: true,
   searchOpen: false,
@@ -58,24 +61,29 @@ const set = useStore.setState;
 const get = useStore.getState;
 
 export const actions = {
-  setView(view: View) {
+  setView(view: View, closePath = false) {
+    const pathOpen = get().pathOpen && !closePath && view !== 'atlas';
     set({
       view,
       igniting: false,
       legendOpen: false,
-      ...(view === 'atlas' ? { selected: null, dossierExpanded: false, pathOpen: false, royal: false } : {}),
-      ...(view === 'chronos' && get().pathOpen ? { chronosMode: 'chart' } : {}),
+      pathOpen,
+      ...(view === 'atlas' ? { selected: null, dossierExpanded: false, royal: false } : {}),
+      ...(view === 'chronos' && pathOpen ? { chronosMode: 'chart' } : {}),
     });
   },
   select(id: string | null) {
     if (id !== null && !visible(id, get().verifiedOnly)) return;
     set({ selected: id, igniting: false, legendOpen: false, ...(id === null ? { dossierExpanded: false } : {}) });
   },
-  /** Select from outside the canvas, where the person's node may be on another view. */
+  /** Select from outside the canvas, where the person's node may be on another view. One change, one step of «Back». */
   reveal(id: string) {
-    const { view } = get();
-    set({ searchOpen: false, ...(view === 'atlas' ? { view: 'astrolabe' } : {}) });
-    actions.select(id);
+    const { view, verifiedOnly } = get();
+    set({
+      searchOpen: false,
+      ...(view === 'atlas' ? { view: 'astrolabe' } : {}),
+      ...(visible(id, verifiedOnly) ? { selected: id, igniting: false, legendOpen: false } : {}),
+    });
   },
   openPath(a?: string | null, b?: string | null) {
     const s = get();
@@ -110,6 +118,7 @@ export const actions = {
     set({
       view: 'astrolabe',
       igniting: true,
+      ignitePaused: !get().motion,
       royal: true,
       selected: null,
       dossierExpanded: false,
@@ -122,6 +131,9 @@ export const actions = {
   },
   endIgnite() {
     if (get().igniting) set({ igniting: false, royal: true });
+  },
+  toggleIgnitePause() {
+    if (get().igniting) set({ ignitePaused: !get().ignitePaused });
   },
   toggleVerified() {
     const verifiedOnly = !get().verifiedOnly;

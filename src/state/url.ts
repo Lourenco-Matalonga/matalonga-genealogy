@@ -1,4 +1,5 @@
 import { hasPerson, person } from '../domain/graph';
+import { shortName } from '../domain/names';
 import { isVerified } from '../domain/provenance';
 import { useStore, VIEWS, type AppState, type View } from './store';
 
@@ -35,16 +36,83 @@ export function toUrl(s: AppState): string {
   return parts.length ? `?${parts.join('&')}` : '';
 }
 
+/** A layer over the mesh that the address does not hold, but that «Back» should close. */
+const layerOf = (s: AppState): string =>
+  s.igniting ? '#acender' : s.pathOpen && !(s.pathA && s.pathB) ? '#tracador' : '';
+
+/** What «Back» returns to. The filters only colour the place one is in. */
+const placeOf = (s: AppState): string => toUrl({ ...s, royal: false, verifiedOnly: false }) + layerOf(s);
+
+const SITE = 'Arquivo Matalonga';
+export function titleFor(s: AppState): string {
+  if (s.view === 'atlas') return `Atlas · ${SITE}`;
+  if (s.pathOpen && s.pathA && s.pathB) return `${shortName(s.pathA)} → ${shortName(s.pathB)} · ${SITE}`;
+  if (s.selected) return `${shortName(s.selected)} · ${SITE}`;
+  return s.view === 'chronos' ? `Cronologia · ${SITE}` : `${SITE} · Malha Genealógica`;
+}
+
+/** What an address leaves unsaid. */
+const BLANK: Partial<AppState> = {
+  view: 'astrolabe',
+  selected: null,
+  dossierExpanded: false,
+  pathOpen: false,
+  royal: false,
+  igniting: false,
+  searchOpen: false,
+  legendOpen: false,
+};
+
+/** Keeps the address, the page title and the browser's Back and Forward in step with the store. */
 export function startUrlSync(): () => void {
   useStore.setState(parseUrl(window.location.search));
-  const stop = useStore.subscribe((s) => {
+  let place = placeOf(useStore.getState());
+  let layered = false;
+  let restoring = false;
+  document.title = titleFor(useStore.getState());
+
+  const write = (s: AppState) => {
     const next = toUrl(s);
-    if (next === window.location.search) return;
+    const nextPlace = placeOf(s);
+    if (nextPlace === place && next === window.location.search) return;
+    const url = `${window.location.pathname}${next}`;
     try {
-      window.history.replaceState(null, '', `${window.location.pathname}${next}`);
+      // What follows a layer takes its entry, so «Back» never returns to a layer that has closed.
+      if (nextPlace === place || layered) window.history.replaceState(null, '', url);
+      else window.history.pushState(null, '', url);
+      place = nextPlace;
+      layered = layerOf(s) !== '';
     } catch {
       // Safari allows 100 calls in 30 seconds. The next change writes the address again.
     }
+  };
+
+  const unsubscribe = useStore.subscribe((s) => {
+    // Back and Forward have already moved the address: writing it again would drop what lies ahead.
+    if (!restoring) write(s);
+    // After the address, or the entry being left would take the name of the next one.
+    const title = titleFor(s);
+    if (title !== document.title) document.title = title;
   });
-  return stop;
+
+  const restore = () => {
+    // «Verificados» is a setting of the reader's, not a place: it stays as it is now.
+    const q = new URLSearchParams(window.location.search);
+    if (useStore.getState().verifiedOnly) q.set('verified', '1');
+    else q.delete('verified');
+    restoring = true;
+    try {
+      useStore.setState({ ...BLANK, ...parseUrl(q.toString()) });
+    } finally {
+      restoring = false;
+    }
+    place = placeOf(useStore.getState());
+    layered = false;
+    write(useStore.getState());
+  };
+  window.addEventListener('popstate', restore);
+  return () => {
+    window.removeEventListener('popstate', restore);
+    unsubscribe();
+  };
 }

@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
-import { Atlas } from './components/Atlas';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Chronos } from './components/Chronos';
 import { Dock } from './components/Dock';
 import { Dossier } from './components/Dossier';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { GraphCanvas } from './components/GraphCanvas';
 import { HouseLegend } from './components/HouseLegend';
 import { HouseStrip } from './components/HouseStrip';
@@ -18,6 +18,18 @@ import { isVerified } from './domain/provenance';
 import { EngineContext } from './scene/context';
 import { SceneEngine } from './scene/engine';
 import { actions, useStore } from './state/store';
+
+/** The largest page, with the map, the audit and the GEDCOM writer: fetched the first time it is opened. */
+const Atlas = lazy(() => import('./components/Atlas').then((m) => ({ default: m.Atlas })));
+
+/** Offline, or a new version replaced the file this page would load. Only a reload asks for it again; the mesh still works. */
+const AtlasFailed = () => (
+  <div className="atlas-status" role="alert">
+    <h1>O Atlas não abriu</h1>
+    <p>Pode ter perdido a ligação ou haver uma versão nova do site.</p>
+    <button type="button" className="button" onClick={() => window.location.reload()}>Recarregar</button>
+  </div>
+);
 
 /** Up: parents. Down: children. Left and right: siblings, then spouse. */
 function walk(key: string): boolean {
@@ -35,7 +47,53 @@ function walk(key: string): boolean {
   return options !== undefined;
 }
 
-function useKeyboard() {
+const ZOOM_STEP = 1.35;
+const PAN_STEP = 110;
+
+/** Keys that move the camera over the mesh. */
+function moveCamera(key: string, engine: SceneEngine, inPanel: boolean): boolean {
+  const { view, selected, igniting } = useStore.getState();
+  if (view === 'atlas' || igniting) return false;
+  const zoom = () => engine.zoomBy(ZOOM_STEP);
+  const unzoom = () => engine.zoomBy(1 / ZOOM_STEP);
+  const command: Record<string, () => void> = {
+    '+': zoom,
+    '=': zoom,
+    '-': unzoom,
+    _: unzoom,
+    '0': () => engine.recenter(),
+    f: () => {
+      // A house or a selection would leave the rest too faint to see.
+      actions.clearFilter();
+      engine.fitAll();
+    },
+    ...(selected === null && !inPanel
+      ? {
+          arrowleft: () => engine.panBy(-PAN_STEP, 0),
+          arrowright: () => engine.panBy(PAN_STEP, 0),
+          arrowup: () => engine.panBy(0, -PAN_STEP),
+          arrowdown: () => engine.panBy(0, PAN_STEP),
+        }
+      : {}),
+  };
+  const run = command[key.toLowerCase()];
+  run?.();
+  return run !== undefined;
+}
+
+/** During «Acender»: the space bar pauses, and left and right turn the chapters. */
+function leadTour(e: KeyboardEvent, engine: SceneEngine): boolean {
+  if (!useStore.getState().igniting) return false;
+  if (e.key === 'ArrowLeft') engine.stepIgnite(-1);
+  else if (e.key === 'ArrowRight') engine.stepIgnite(1);
+  // On a button of the tour, the space bar presses that button.
+  else if (e.key === ' ' && !(e.target as Element).closest?.('.ignite button')) {
+    if (!e.repeat) engine.toggleIgnitePause();
+  } else return false;
+  return true;
+}
+
+function useKeyboard(engine: SceneEngine | null) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
@@ -50,7 +108,9 @@ function useKeyboard() {
       const typing = (e.target as Element).closest?.('input:not([type="range"]), textarea, select, [contenteditable], [role="dialog"]');
       if (typing || e.metaKey || e.ctrlKey || e.altKey) return;
       const inScrollablePanel = (e.target as Element).closest?.('.dossier, .atlas, .feed, .pathfinder');
+      if (engine && leadTour(e, engine)) return e.preventDefault();
       if (!inScrollablePanel && walk(e.key)) return e.preventDefault();
+      if (engine && moveCamera(e.key, engine, !!inScrollablePanel)) return e.preventDefault();
       const command: Record<string, () => void> = {
         '/': () => actions.setSearch(true),
         '1': () => actions.setView('astrolabe'),
@@ -69,7 +129,7 @@ function useKeyboard() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, []);
+  }, [engine]);
 }
 
 export function App() {
@@ -81,7 +141,7 @@ export function App() {
   const pathOpen = useStore((s) => s.pathOpen);
   const igniting = useStore((s) => s.igniting);
   const motion = useStore((s) => s.motion);
-  useKeyboard();
+  useKeyboard(engine);
   useEffect(() => {
     if (!graph.current || !sky.current) return;
     const e = new SceneEngine(graph.current, sky.current);
@@ -101,7 +161,13 @@ export function App() {
         <main className="stage">
           <SkyCanvas ref={sky} />
           <GraphCanvas ref={graph} />
-          <Atlas />
+          {view === 'atlas' && (
+            <ErrorBoundary fallback={<AtlasFailed />}>
+              <Suspense fallback={<div className="atlas-status" role="status"><p>A abrir o Atlas…</p></div>}>
+                <Atlas />
+              </Suspense>
+            </ErrorBoundary>
+          )}
           <Chronos />
         </main>
         <TopBar />

@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ID, people } from '../../domain/graph';
 import { PRESETS } from '../../domain/presets';
 import { actions, initialState, useStore, VIEWS, type AppState } from '../store';
-import { parseUrl, startUrlSync, toUrl } from '../url';
+import { parseUrl, startUrlSync, titleFor, toUrl } from '../url';
 
 const CONTEXT = 'ctx_terrassa_matalonga';
 const state = () => useStore.getState();
@@ -65,28 +65,190 @@ describe('url state', () => {
   });
 });
 
+/** The parts of a browser's session history that the sync uses. */
+function fakeBrowser(search = '') {
+  const location = { search, pathname: '/' };
+  const entries = [search];
+  /** What the browser's history list would call each entry: its title when it was last on screen. */
+  const names: string[] = [];
+  let at = 0;
+  const listeners = new Set<() => void>();
+  const browser = { location, entries, names, listeners, refuse: false, title: () => document.title, go };
+  const write = (url: string) => {
+    if (browser.refuse) throw new Error('SecurityError: more than 100 calls in 30 seconds');
+    entries[at] = location.search = url.slice(1);
+  };
+  function go(delta: number) {
+    names[at] = document.title;
+    at += delta;
+    location.search = entries[at]!;
+    for (const f of listeners) f();
+  }
+  vi.stubGlobal('document', { title: '' });
+  vi.stubGlobal('window', {
+    location,
+    history: {
+      replaceState: (_: unknown, __: string, url: string) => write(url),
+      pushState: (_: unknown, __: string, url: string) => {
+        names[at] = document.title;
+        if (!browser.refuse) entries.length = ++at;
+        write(url);
+      },
+    },
+    addEventListener: (type: string, f: () => void) => type === 'popstate' && listeners.add(f),
+    removeEventListener: (_: string, f: () => void) => listeners.delete(f),
+  });
+  return browser;
+}
+
+describe('browser history', () => {
+  let stop = () => {};
+  afterEach(() => {
+    stop();
+    vi.unstubAllGlobals();
+  });
+  it('adds an entry for each place, and none for a filter', () => {
+    const { entries } = fakeBrowser();
+    stop = startUrlSync();
+    actions.select(ID.dinis);
+    actions.toggleVerified();
+    actions.setView('chronos');
+    actions.toggleVerified();
+    expect(entries).toEqual(['', `?p=${ID.dinis}&verified=1`, `?view=chronos&p=${ID.dinis}`]);
+    actions.openPath(ID.lourenco, ID.charlemagne);
+    actions.swapPath();
+    actions.closePath();
+    expect(entries.slice(3)).toEqual([
+      `?view=chronos&path=${ID.lourenco}..${ID.charlemagne}`,
+      `?view=chronos&path=${ID.charlemagne}..${ID.lourenco}`,
+      '?view=chronos',
+    ]);
+  });
+  it('restores each place on Back and Forward without writing a new entry', () => {
+    const browser = fakeBrowser();
+    stop = startUrlSync();
+    actions.select(ID.dinis);
+    actions.openPath(ID.lourenco, ID.charlemagne);
+    actions.setView('atlas');
+    const all = [...browser.entries];
+    expect(all).toHaveLength(4);
+    browser.go(-1);
+    expect(state()).toMatchObject({ view: 'astrolabe', pathOpen: true, pathA: ID.lourenco, pathB: ID.charlemagne });
+    browser.go(-1);
+    expect(state()).toMatchObject({ selected: ID.dinis, pathOpen: false });
+    browser.go(-1);
+    expect(state()).toMatchObject({ view: 'astrolabe', selected: null, pathOpen: false });
+    browser.go(3);
+    expect(state()).toMatchObject({ view: 'atlas', selected: null, pathOpen: false });
+    expect(browser.entries).toEqual(all);
+    // A new place from the middle of the history replaces what lay ahead.
+    browser.go(-2);
+    actions.select(ID.charlemagne);
+    expect(browser.entries).toEqual(['', `?p=${ID.dinis}`, `?p=${ID.charlemagne}`]);
+  });
+  it('takes one step for one action: from the Atlas to a person and back', () => {
+    const browser = fakeBrowser('?view=atlas');
+    stop = startUrlSync();
+    actions.reveal(ID.dinis);
+    expect(browser.entries).toEqual(['?view=atlas', `?p=${ID.dinis}`]);
+    browser.go(-1);
+    expect(state()).toMatchObject({ view: 'atlas', selected: null });
+    actions.openPath(ID.lourenco, ID.dinis);
+    actions.setView('chronos', true);
+    expect(browser.entries).toEqual(['?view=atlas', `?path=${ID.lourenco}..${ID.dinis}`, '?view=chronos']);
+  });
+  it('ends «Acender» when leaving it by Back', () => {
+    const browser = fakeBrowser(`?p=${ID.dinis}`);
+    stop = startUrlSync();
+    actions.ignite();
+    browser.go(-1);
+    expect(state()).toMatchObject({ igniting: false, royal: false, selected: ID.dinis });
+  });
+  it('names the page after what it shows', () => {
+    const browser = fakeBrowser(`?p=${ID.charlemagne}`);
+    stop = startUrlSync();
+    expect(browser.title()).toBe('Carlos Magno · Arquivo Matalonga');
+    actions.setView('atlas');
+    expect(browser.title()).toBe('Atlas · Arquivo Matalonga');
+    actions.setView('chronos');
+    expect(browser.title()).toBe('Cronologia · Arquivo Matalonga');
+    browser.go(-2);
+    expect(browser.title()).toBe('Carlos Magno · Arquivo Matalonga');
+    expect(titleFor(initialState)).toBe('Arquivo Matalonga · Malha Genealógica');
+    expect(titleFor({ ...initialState, pathOpen: true, pathA: ID.dinis, pathB: ID.charlemagne })).toBe('D. Dinis → Carlos Magno · Arquivo Matalonga');
+  });
+  it('names each entry after its own page, not the next one', () => {
+    const { names } = fakeBrowser();
+    stop = startUrlSync();
+    actions.select(ID.charlemagne);
+    actions.setView('chronos');
+    actions.setView('atlas');
+    actions.setView('astrolabe');
+    expect(names).toEqual([
+      'Arquivo Matalonga · Malha Genealógica',
+      'Carlos Magno · Arquivo Matalonga',
+      'Carlos Magno · Arquivo Matalonga',
+      'Atlas · Arquivo Matalonga',
+    ]);
+  });
+  it('closes «Acender» and an empty Traçador on Back, instead of leaving the site', () => {
+    for (const open of [actions.ignite, () => actions.openPath(null, null), () => actions.openPath(ID.lourenco, null)]) {
+      useStore.setState(initialState, true);
+      const browser = fakeBrowser();
+      stop = startUrlSync();
+      open();
+      expect(browser.entries).toHaveLength(2);
+      browser.go(-1);
+      expect(state()).toMatchObject({ igniting: false, pathOpen: false, royal: false });
+      stop();
+    }
+  });
+  it('gives the entry of a layer to what follows it', () => {
+    const browser = fakeBrowser();
+    stop = startUrlSync();
+    actions.openPath(null, null);
+    actions.setPathEnd('A', ID.lourenco);
+    actions.setPathEnd('B', ID.dinis);
+    expect(browser.entries).toEqual(['', `?path=${ID.lourenco}..${ID.dinis}`]);
+    actions.ignite();
+    actions.endIgnite();
+    actions.select(ID.dinis);
+    expect(browser.entries.slice(2)).toEqual(['?royal=1', `?p=${ID.dinis}&royal=1`]);
+  });
+  it('keeps «Verificados» as the reader last set it', () => {
+    const browser = fakeBrowser();
+    stop = startUrlSync();
+    actions.toggleVerified();
+    actions.setView('chronos');
+    actions.toggleVerified();
+    browser.go(-1);
+    expect(state()).toMatchObject({ view: 'astrolabe', verifiedOnly: false });
+    expect(browser.location.search).toBe('');
+    actions.toggleVerified();
+    browser.go(1);
+    expect(state()).toMatchObject({ view: 'chronos', verifiedOnly: true });
+    expect(browser.location.search).toBe('?view=chronos&verified=1');
+  });
+  it('stops listening when stopped', () => {
+    const { listeners } = fakeBrowser();
+    startUrlSync()();
+    expect(listeners.size).toBe(0);
+  });
+});
+
 describe('url sync', () => {
   afterEach(() => vi.unstubAllGlobals());
   it('survives Safari refusing to write the address, and catches up on the next change', () => {
-    const location = { search: '', pathname: '/' };
-    let refuse = true;
-    vi.stubGlobal('window', {
-      location,
-      history: {
-        replaceState: (_: unknown, __: string, url: string) => {
-          if (refuse) throw new Error('SecurityError: more than 100 calls in 30 seconds');
-          location.search = url.slice(1);
-        },
-      },
-    });
+    const browser = fakeBrowser();
+    browser.refuse = true;
     const stop = startUrlSync();
     const later = vi.fn();
     const unsubscribe = useStore.subscribe(later);
     expect(() => actions.select(ID.dinis)).not.toThrow();
     expect(later).toHaveBeenCalledOnce();
-    refuse = false;
+    browser.refuse = false;
     actions.setView('chronos');
-    expect(location.search).toBe(`?view=chronos&p=${ID.dinis}`);
+    expect(browser.location.search).toBe(`?view=chronos&p=${ID.dinis}`);
     unsubscribe();
     stop();
   });
@@ -162,6 +324,23 @@ describe('path presets', () => {
   it('stay reachable by shared link with only verified links shown', () => {
     for (const { a, b, label } of PRESETS)
       expect(parseUrl(`?path=${a}..${b}&verified=1`), label).toMatchObject({ pathOpen: true, pathA: a, pathB: b });
+  });
+});
+
+describe('«Acender»', () => {
+  it('plays by itself, or opens paused in calm mode', () => {
+    actions.ignite();
+    expect(state()).toMatchObject({ igniting: true, ignitePaused: false });
+    actions.toggleIgnitePause();
+    expect(state()).toMatchObject({ igniting: true, ignitePaused: true });
+    actions.endIgnite();
+    actions.toggleIgnitePause();
+    expect(state().ignitePaused).toBe(true);
+    actions.ignite();
+    expect(state().ignitePaused).toBe(false);
+    useStore.setState({ ...initialState, motion: false });
+    actions.ignite();
+    expect(state()).toMatchObject({ igniting: true, ignitePaused: true });
   });
 });
 

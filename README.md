@@ -12,7 +12,8 @@ This folder is its own pnpm workspace, so run every command from here.
 
 ## Data
 
-- `data/verified-genealogy.json` is the source dataset. Zod validates it at startup and in tests.
+- `data/verified-genealogy.json` is the source dataset. Zod validates it in tests, on every run; the page
+  reads it without parsing, so Zod is not in the bundle.
 - `data/geneall-parentage-audit.json` lists the parent → child links whose parentage was
   re-read on the public Geneall record. Only historical people were queried.
 
@@ -22,6 +23,8 @@ What the app will not claim:
 - **Geneall's own reservations** are repeated, not hidden. All of Lourenço's royal ancestry passes through one of two
   14th-century links that Geneall advises treating with caution: the parentage of D. Pedro Gil de Albuquerque and that of
   Juana Fernandez de Prades. The royal audit, the house page and the dossiers say so.
+  Scholarship is harsher: Braamcamp Freire (*Brasões da Sala de Sintra*, II, pp. 219–238) calls the letter behind the first a
+  forgery, and FMG *Medieval Lands* lists no Juana among the count of Prades' children. Read his royal line as unproven tradition.
 - **Royal crowns** appear only where a recorded chain reaches a sovereign. The dataset flags
   7 more people as royal without holding a chain; their dossier says so. Ancestors of sovereigns with no sovereign
   above them (Santo Arnulfo, the counts of Barcelona, the dukes of Normandy and Aquitaine, El Cid, Vladimir I of Kiev) belong
@@ -47,6 +50,20 @@ The Atlas downloads the archive as GEDCOM 5.5.1 (`src/domain/gedcom.ts`) and pri
 "Apenas verificados". The file carries years only, never a day or month, and gives a location as a residence (`RESI`)
 because the records do not say it is the birthplace. Where no sex is recorded the file says `SEX U`, and the given
 name decides only between the `HUSB` and `WIFE` slots the format requires.
+
+## Address, keys and tour
+
+- Each view, record and path is an entry in the browser's history; the two filters only rewrite the current one.
+- On the mesh: `+` `-` zoom, `0` returns to the family, `F` fits everyone. Arrows move the view, or walk from relative
+  to relative when someone is selected.
+- «Acender» plays 20 seconds in 13 chapters (`IGNITE_CHAPTERS`): space pauses, `←` `→` change chapter. In calm mode it
+  opens paused, and playing turns a page every 4.5 seconds.
+
+## Lines of descent
+
+`src/scene/routes.ts` decides how each parent → child line runs. A couple with two or more children shares one junction,
+and two royal marriages go round the outside of the lines between them. `layout.test.ts` holds the drawing to a budget of
+21 crossings (75 with plain curves).
 
 ## Layout
 

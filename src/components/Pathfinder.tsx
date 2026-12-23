@@ -1,5 +1,6 @@
 import { ArrowDownUp, X } from 'lucide-react';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { crossesDisputed, DISPUTED_NOTE } from '../domain/disputed';
 import { count } from '../domain/format';
 import { person, type Relation } from '../domain/graph';
 import { shortName } from '../domain/names';
@@ -175,9 +176,9 @@ export function Pathfinder() {
               </p>
             )}
             <p className="audit" data-ok={k.audit.gaps === 0 || undefined}>{k.audit.summary}</p>
-            {k.steps.some((s) => s.link?.id === 'g_689--parent_child--g_19337' || s.link?.id === 'g_17581--parent_child--g_19339') && (
+            {crossesDisputed(k.steps) && (
               <p className="hint">
-                Nota do Geneall: este caminho passa por uma ligação do século XIV assinalada com reserva arquivística no próprio Geneall (D. Pedro Gil de Albuquerque ou Juana Fernández de Prades).
+                {DISPUTED_NOTE}
               </p>
             )}
 

@@ -13,10 +13,9 @@ import { astrolabe, depthAtRadius } from '../layout/astrolabe';
 import { chronos, lifeEndX, placementYear, type Point } from '../layout/chronos';
 import { TIMELINE_WIDTH } from '../layout/eraScale';
 import { activeKinship, actions, useStore, type AppState, type View } from '../state/store';
-import { homeArea, insetsFor, MAX_ZOOM, MIN_ZOOM, shotFor, wholeShot, ZOOM_BAR, type Camera, type Insets, type Screen } from './camera';
+import { homeArea, insetsFor, MAX_ZOOM, MIN_ZOOM, shotFor, TOUR, wholeShot, ZOOM_BAR, type Camera, type Insets, type Screen } from './camera';
 import {
   clamp,
-  descentCurve,
   easeInOut,
   easeOut,
   lerp,
@@ -29,14 +28,17 @@ import {
   traceRoundedRect,
   type Curve,
 } from './geometry';
-import { igniteState, IGNITE_MS, isLit, travellers, type IgniteState } from './ignite';
+import { chapterStep, igniteState, IGNITE_MS, isLit, travellers, type IgniteState } from './ignite';
 import { placeLabels, type Box, type LabelCandidate, type Obstacle } from './labels';
 import { GOLD, GOLD_CORE, houseColor, IVORY, MONO, PEARL, rgba, ROSE, SANS, SERIF, VOID } from './palette';
+import { descentRoute, nodeRadius, pointOnRoute, sharedDescent, type Route } from './routes';
 import { SkyRenderer } from './sky';
 import { BODY, BODY_SPRITE_SIZE, bodySprite, drawGlow } from './sprites';
 
 const MORPH_MS = 1100;
 const MOBILE = 768;
+/** In calm mode the tour does not run: it turns a page this often. */
+const CALM_CHAPTER_MS = 4500;
 const TAU = Math.PI * 2;
 /** Label detail by zoom: landmarks only, then given names, then short names with years. */
 const GIVEN_FROM = 0.3;
@@ -70,6 +72,9 @@ interface Edge {
   a: Node;
   b: Node;
   royal: boolean;
+  /** Descents drawn along the same stem, and along the same branch, as this one. */
+  stem: Edge[];
+  branch: Edge[];
 }
 export interface Telemetry {
   ra: string;
@@ -129,14 +134,6 @@ const LANDMARKS: ReadonlySet<string> = new Set([
   ID.henriquePassarinheiro,
 ]);
 
-function nodeRadius(p: Person): number {
-  if (p.id === ID.lourenco) return 30;
-  if (p.id === ID.benedita) return 27;
-  if (p.id === ID.mariaRita) return 26;
-  if (isSovereign(p.id)) return 21;
-  return highwayNodes.has(p.id) ? 17 : 14;
-}
-
 /** Owns both canvases, the camera and the frame loop. React only writes to the store. */
 export class SceneEngine {
   private readonly ctx: CanvasRenderingContext2D;
@@ -163,8 +160,18 @@ export class SceneEngine {
   private chronosFrom = 0;
   private chronosTo = 0;
   private chronosAmount = 0;
-  private flight: { start: number; ms: number; at: (t: number) => [number, number, number] } | null = null;
-  private igniteStart: number | null = null;
+  private flight: {
+    start: number;
+    ms: number;
+    ease: (t: number) => number;
+    goal: Camera;
+    at: (t: number) => [number, number, number];
+  } | null = null;
+  /** How far into «Acender», or null outside it. */
+  private igniteMs: number | null = null;
+  /** While paused, the camera settles on the light and then belongs to the reader. */
+  private igniteFollow = true;
+  private calmPage = 0;
   private ignite: IgniteState | null = null;
 
   private hovered: string | null = null;
@@ -180,7 +187,7 @@ export class SceneEngine {
 
   readonly telemetry = new Set<(t: Telemetry) => void>();
   readonly year = new Set<(year: number) => void>();
-  readonly igniteFrames = new Set<(s: IgniteState | null, progress: number) => void>();
+  readonly igniteFrames = new Set<(s: IgniteState | null, ms: number) => void>();
   /** Drawn by the minimap component. */
   readonly afterFrame = new Set<() => void>();
 
@@ -208,7 +215,7 @@ export class SceneEngine {
         at,
         from: at,
         to: at,
-        radius: nodeRadius(p),
+        radius: nodeRadius(p.id),
         color: houseColor(p.house),
         label: shortName(p.id),
         given: givenName(p.id),
@@ -226,7 +233,16 @@ export class SceneEngine {
       a: this.nodes.get(link.source)!,
       b: this.nodes.get(link.target)!,
       royal: highwayLinks.has(link.id),
+      stem: [],
+      branch: [],
     }));
+    const byLink = new Map(this.edges.map((e) => [e.link.id, e]));
+    for (const e of this.edges) {
+      const shared = sharedDescent.get(e.link.id);
+      if (!shared) continue;
+      e.stem = shared.stem.map((id) => byLink.get(id)!);
+      e.branch = shared.branch.map((id) => byLink.get(id)!);
+    }
     for (const e of this.edges)
       if (e.link.type === 'parent_child') this.edgeBetween.set(`${e.link.source}>${e.link.target}`, e);
 
@@ -237,7 +253,8 @@ export class SceneEngine {
         this.camera = { x: e.transform.x, y: e.transform.y, k: e.transform.k };
         if (e.sourceEvent) {
           this.flight = null;
-          if (this.igniteStart !== null) actions.endIgnite();
+          this.igniteFollow = false;
+          if (this.igniteMs !== null && !this.state.ignitePaused) actions.endIgnite();
         }
         this.dirty = true;
       });
@@ -348,7 +365,7 @@ export class SceneEngine {
     this.zoomer.transform(select(this.canvas), zoomIdentity.translate(c.x, c.y).scale(c.k));
   }
 
-  private flyTo(c: Camera, ms = 900): void {
+  private flyTo(c: Camera, ms = 900, ease = easeInOut): void {
     if (ms <= 0 || !this.state.motion) {
       this.flight = null;
       this.jumpTo(c);
@@ -364,6 +381,8 @@ export class SceneEngine {
     this.flight = {
       start: performance.now(),
       ms,
+      ease,
+      goal: c,
       at: interpolateZoom(view(this.camera), view(c)),
     };
   }
@@ -371,9 +390,17 @@ export class SceneEngine {
   zoomBy(factor: number): void {
     const cx = this.width / 2;
     const cy = this.height / 2;
-    const k = clamp(this.camera.k * factor, MIN_ZOOM, MAX_ZOOM);
-    const f = k / this.camera.k;
-    this.flyTo({ k, x: cx - (cx - this.camera.x) * f, y: cy - (cy - this.camera.y) * f }, 260);
+    // From where the camera is heading, so that quick presses add up.
+    const from = this.flight?.goal ?? this.camera;
+    const k = clamp(from.k * factor, MIN_ZOOM, MAX_ZOOM);
+    const f = k / from.k;
+    this.flyTo({ k, x: cx - (cx - from.x) * f, y: cy - (cy - from.y) * f }, 260);
+  }
+  /** Move the view by screen pixels: to the right and down when positive. */
+  panBy(dx: number, dy: number): void {
+    const from = this.flight?.goal ?? this.camera;
+    // Quick at first, so that a held key glides instead of starting over at every repeat.
+    this.flyTo({ k: from.k, x: from.x - dx, y: from.y - dy }, 260, easeOut);
   }
   recenter(): void {
     this.flyTo(this.homeShot(), 900);
@@ -431,6 +458,7 @@ export class SceneEngine {
       this.hovered = null;
     }
     this.refreshFocus();
+    if (prev.motion !== next.motion) this.igniteFollow = true;
 
     if (next.igniting && !prev.igniting) return this.startIgnite();
     if (!next.igniting && prev.igniting) this.stopIgnite();
@@ -485,32 +513,58 @@ export class SceneEngine {
 
   private startIgnite(): void {
     this.flight = null;
-    if (!this.state.motion) {
-      // Reduced motion: show the finished highway instead of the sequence.
-      queueMicrotask(() => actions.endIgnite());
-      return;
-    }
-    this.igniteStart = performance.now();
+    this.seekIgnite(0);
     const c = this.target(lourencoLine[0]!);
     const k = this.mobile ? 0.6 : 0.85;
     this.flyTo({ k, x: this.width / 2 - c.x * k, y: this.height / 2 - c.y * k }, 1600);
   }
 
+  /** Move the tour to a moment, playing or paused. */
+  seekIgnite(ms: number): void {
+    if (!this.state.igniting) return;
+    this.igniteMs = clamp(ms, 0, IGNITE_MS);
+    this.igniteFollow = true;
+    this.calmPage = 0;
+    this.flight = null;
+    this.dirty = true;
+  }
+  /** One chapter back or on. Nothing lies past either end. */
+  stepIgnite(delta: -1 | 1): void {
+    const ms = this.igniteMs === null ? null : chapterStep(this.igniteMs, delta);
+    if (ms !== null) this.seekIgnite(ms);
+  }
+  toggleIgnitePause(): void {
+    this.igniteFollow = true;
+    actions.toggleIgnitePause();
+  }
+
   private stopIgnite(): void {
-    this.igniteStart = null;
+    this.igniteMs = null;
     this.ignite = null;
     for (const f of this.igniteFrames) f(null, 0);
   }
 
-  private stepIgnite(now: number, dt: number): void {
-    if (this.igniteStart === null) return;
-    const ms = now - this.igniteStart;
-    if (ms >= IGNITE_MS) return actions.endIgnite();
-    const s = igniteState(ms);
+  /** The tour's clock. It stands still while paused, and in calm mode it turns pages instead of running. */
+  private playIgnite(elapsed: number): void {
+    if (this.igniteMs === null || this.state.ignitePaused) return;
+    if (this.state.motion) {
+      this.igniteMs += elapsed;
+      if (this.igniteMs >= IGNITE_MS) actions.endIgnite();
+      return;
+    }
+    this.calmPage += elapsed;
+    if (this.calmPage < CALM_CHAPTER_MS) return;
+    if (chapterStep(this.igniteMs, 1) === null) actions.endIgnite();
+    else this.stepIgnite(1);
+  }
+
+  private showIgnite(dt: number): void {
+    if (this.igniteMs === null) return;
+    const s = igniteState(this.igniteMs);
     this.ignite = s;
-    for (const f of this.igniteFrames) f(s, ms / IGNITE_MS);
+    for (const f of this.igniteFrames) f(s, this.igniteMs);
     this.emitYear(s.year);
-    if (this.flight) return;
+    if (this.flight || !this.igniteFollow) return;
 
     const gold = this.pointOnChain(lourencoLine, s.gold);
     const rose = s.rose === null ? gold : this.pointOnChain(mariaRitaLine, s.rose);
@@ -523,7 +577,7 @@ export class SceneEngine {
     const k = Math.min(0.62 / spread, lerp(this.mobile ? 0.5 : 0.72, this.mobile ? 0.95 : 1.25, closing));
     const mid = mix(gold, rose, 0.5);
     const want = { k, x: i.left + w / 2 - mid.x * k, y: i.top + h / 2 - mid.y * k };
-    const f = 1 - Math.exp(-dt * 3.2);
+    const f = this.state.motion ? 1 - Math.exp(-dt * 3.2) : 1;
     // Blend the world-space centre, not the translation, so zooming never swings the shot.
     const c = this.camera;
     const nk = lerp(c.k, want.k, f);
@@ -532,6 +586,8 @@ export class SceneEngine {
     const wx = lerp((cx - c.x) / c.k, (cx - want.x) / want.k, f);
     const wy = lerp((cy - c.y) / c.k, (cy - want.y) / want.k, f);
     this.jumpTo({ k: nk, x: cx - wx * nk, y: cy - wy * nk });
+    const arrived = Math.abs(nk / want.k - 1) < 0.002 && Math.hypot(want.x - this.camera.x, want.y - this.camera.y) < 1;
+    if (arrived && (this.state.ignitePaused || !this.state.motion)) this.igniteFollow = false;
   }
 
   private emitYear(year: number): void {
@@ -573,8 +629,12 @@ export class SceneEngine {
         const mouse = e.pointerType === 'mouse';
         // A fingertip covers about 44 points, so a tap may land 22 from the rim.
         const hit = this.hit(p, mouse ? 4 : 22);
-        if (this.state.view === 'atlas') actions.setView('astrolabe');
-        actions.select(hit);
+        const { view, igniting, ignitePaused } = this.state;
+        // While the tour stands still the reader may look around: only a person ends it.
+        const looking = igniting && ignitePaused;
+        if (hit) actions.reveal(hit);
+        else if (view === 'atlas') actions.setView('astrolabe');
+        else if (!looking) actions.select(null);
       }
       if (down?.id === e.pointerId) down = null;
     });
@@ -677,14 +737,16 @@ export class SceneEngine {
 
   private readonly frame = (now: number): void => {
     this.raf = requestAnimationFrame(this.frame);
-    const dt = Math.min((now - this.last) / 1000, 0.05);
+    const elapsed = now - this.last;
+    const dt = Math.min(elapsed / 1000, 0.05);
     this.last = now;
     if (this.state.motion) this.time += dt;
 
-    this.stepIgnite(now, dt);
+    this.playIgnite(elapsed);
+    this.showIgnite(dt);
     if (this.flight) {
       const t = clamp((now - this.flight.start) / this.flight.ms, 0, 1);
-      const [cx, cy, w] = this.flight.at(easeInOut(t));
+      const [cx, cy, w] = this.flight.at(this.flight.ease(t));
       const k = this.width / w;
       this.jumpTo({ k, x: this.width / 2 - cx * k, y: this.height / 2 - cy * k });
       if (t >= 1) this.flight = null;
@@ -769,9 +831,10 @@ export class SceneEngine {
     ctx.globalAlpha = 1;
   }
 
-  private onScreen(c: Curve, margin = 40): boolean {
-    const xs = [c.p0.x, c.c1.x, c.c2.x, c.p1.x];
-    const ys = [c.p0.y, c.c1.y, c.c2.y, c.p1.y];
+  private onScreen(line: readonly Curve[], margin = 40): boolean {
+    const points = line.flatMap((c) => [c.p0, c.c1, c.c2, c.p1]);
+    const xs = points.map((p) => p.x);
+    const ys = points.map((p) => p.y);
     return (
       Math.max(...xs) > -margin &&
       Math.min(...xs) < this.width + margin &&
@@ -780,45 +843,54 @@ export class SceneEngine {
     );
   }
 
-  private trace(c: Curve): void {
+  /** Starts a path along one curve, or several that follow on. */
+  private trace(...line: readonly Curve[]): void {
     const { ctx } = this;
     ctx.beginPath();
-    ctx.moveTo(c.p0.x, c.p0.y);
-    ctx.bezierCurveTo(c.c1.x, c.c1.y, c.c2.x, c.c2.y, c.p1.x, c.p1.y);
+    ctx.moveTo(line[0]!.p0.x, line[0]!.p0.y);
+    for (const c of line) ctx.bezierCurveTo(c.c1.x, c.c1.y, c.c2.x, c.c2.y, c.p1.x, c.p1.y);
   }
 
-  private curveOf(e: Edge): Curve {
-    const amount = this.chronosAmount;
-    switch (e.link.type) {
-      case 'parent_child':
-        return descentCurve(e.a.at, e.b.at, amount);
-      case 'sibling':
-        return siblingCurve(e.a.at, e.b.at, amount);
-      default:
-        return straight(e.a.at, e.b.at);
-    }
+  private routeOf(e: Edge): Route {
+    return descentRoute(e.link, e.a.at, e.b.at, this.chronosAmount);
+  }
+
+  /** How brightly a link shows, and whether it is being pointed out. */
+  private emphasis(e: Edge): { alpha: number; active: boolean } {
+    const { selected } = this.state;
+    const onPath = this.pathLinks.has(e.link.id);
+    const touchesSelected = selected !== null && (e.link.source === selected || e.link.target === selected);
+    let alpha = Math.min(e.a.alpha, e.b.alpha);
+    if (this.pathLinks.size && !onPath) alpha = Math.min(alpha, 0.12);
+    if (selected && !touchesSelected && !onPath) alpha = Math.min(alpha, 0.34);
+    return { alpha, active: onPath || touchesSelected || this.hovered === e.link.source || this.hovered === e.link.target };
+  }
+
+  /** Of the descents that share a stem or a branch, the one that draws it: the most prominent, or else the first. */
+  private leads(e: Edge, others: readonly Edge[]): boolean {
+    const rank = (o: Edge): number => {
+      const { alpha, active } = this.emphasis(o);
+      return alpha * (active ? 2 : 1) + (o.royal ? 0.01 : 0);
+    };
+    const mine = rank(e);
+    return others.every((o) => (o.link.id < e.link.id ? rank(o) < mine : rank(o) <= mine));
   }
 
   private drawEdge(e: Edge): void {
-    const { ctx, state: s } = this;
-    const onPath = this.pathLinks.has(e.link.id);
-    const touchesSelected =
-      s.selected !== null && (e.link.source === s.selected || e.link.target === s.selected);
-    let alpha = Math.min(e.a.alpha, e.b.alpha);
-    if (this.pathLinks.size && !onPath) alpha = Math.min(alpha, 0.12);
-    if (s.selected && !touchesSelected && !onPath) alpha = Math.min(alpha, 0.34);
+    const { ctx } = this;
+    const { alpha, active } = this.emphasis(e);
     if (alpha < 0.015) return;
-    const curve = transformCurve(this.curveOf(e), this.toScreen);
-    if (!this.onScreen(curve)) return;
-    const length = Math.hypot(curve.p1.x - curve.p0.x, curve.p1.y - curve.p0.y);
-    const active = onPath || touchesSelected || this.hovered === e.link.source || this.hovered === e.link.target;
     const size = clamp(this.camera.k * 1.25, 0.55, 1.6);
+    if (e.link.type === 'parent_child') return this.drawDescent(e, alpha, size, active);
 
+    const { at: from } = e.a;
+    const { at: to } = e.b;
+    const world = e.link.type === 'sibling' ? siblingCurve(from, to, this.chronosAmount) : straight(from, to);
+    const curve = transformCurve(world, this.toScreen);
+    if (!this.onScreen([curve])) return;
     switch (e.link.type) {
-      case 'parent_child':
-        return this.drawDescent(e, curve, length, alpha, size, active);
       case 'marriage':
-        return this.drawHelix(curve, length, alpha, size);
+        return this.drawHelix(curve, Math.hypot(curve.p1.x - curve.p0.x, curve.p1.y - curve.p0.y), alpha, size);
       case 'sibling':
         ctx.setLineDash([2 * size, 6 * size]);
         ctx.strokeStyle = e.a.color;
@@ -844,21 +916,43 @@ export class SceneEngine {
     }
   }
 
-  private drawDescent(e: Edge, c: Curve, length: number, alpha: number, size: number, active: boolean): void {
+  private drawDescent(e: Edge, alpha: number, size: number, active: boolean): void {
+    const route = this.routeOf(e).map((c) => transformCurve(c, this.toScreen));
+    const whole: [Point, Point] = [route[0]!.p0, route[route.length - 1]!.p1];
+    const [stem, branch] = route;
+    if (!stem || !branch) return this.drawLine(e, route, whole, alpha, size, active);
+    // A part shared with brothers and sisters, or with the other parent, is drawn once. On the way to Chronos the
+    // lines part, and each fades in as its own.
+    const [first, last] = [e.stem, e.branch].map((others) => (this.leads(e, others) ? 1 : this.chronosAmount));
+    if (first === last) return this.drawLine(e, route, whole, alpha * first!, size, active);
+    this.drawLine(e, [stem], whole, alpha * first!, size, active);
+    this.drawLine(e, [branch], whole, alpha * last!, size, active);
+  }
+
+  /** Draws one or both parts of a descent, coloured by where they lie between the parent and the child. */
+  private drawLine(
+    e: Edge,
+    line: readonly Curve[],
+    [parent, child]: [Point, Point],
+    alpha: number,
+    size: number,
+    active: boolean,
+  ): void {
+    if (alpha < 0.015 || !this.onScreen(line)) return;
     const { ctx, state: s } = this;
     const royalNow = e.royal && (s.royal || s.igniting);
     const reached = !s.igniting || (this.lit(e.link.source) && this.lit(e.link.target));
     let stroke: string | CanvasGradient = e.a.color;
     if (e.royal) stroke = GOLD;
     else if (e.a.color !== e.b.color) {
-      const g = ctx.createLinearGradient(c.p0.x, c.p0.y, c.p1.x, c.p1.y);
+      const g = ctx.createLinearGradient(parent.x, parent.y, child.x, child.y);
       g.addColorStop(0.15, e.a.color);
       g.addColorStop(0.85, e.b.color);
       stroke = g;
     }
     const boost = active || (royalNow && reached) ? 1 : e.royal ? 0.72 : 0.6;
     ctx.strokeStyle = stroke;
-    this.trace(c);
+    this.trace(...line);
     ctx.lineWidth = (royalNow && reached ? 13 : 8) * size;
     ctx.globalAlpha = alpha * 0.1 * boost;
     ctx.stroke();
@@ -871,14 +965,17 @@ export class SceneEngine {
     ctx.stroke();
 
     // Base-pair pulses stream from parent to child.
+    const length = line.reduce((sum, c) => sum + Math.hypot(c.p1.x - c.p0.x, c.p1.y - c.p0.y), 0);
+    const [head, tail] = line;
+    const route: Route = tail ? [head!, tail] : [head!];
     if (!s.motion || s.igniting || length < 26 || alpha < 0.2) return;
     const speed = active || royalNow ? 140 : 60;
     const count = clamp(Math.round(length / 150), 1, 5);
     const color = e.royal ? GOLD : e.b.color;
     for (let i = 0; i < count; i++) {
       const t = ((this.time * speed) / length + i / count + e.a.phase) % 1;
-      const p = pointOn(c, t);
-      const q = pointOn(c, Math.min(t + 0.015, 1));
+      const p = pointOnRoute(route, t);
+      const q = pointOnRoute(route, Math.min(t + 0.015, 1));
       const fade = Math.sin(Math.PI * t) * alpha * (active || royalNow ? 1 : 0.75);
       ctx.globalAlpha = fade;
       drawGlow(ctx, color, p.x, p.y, (active || e.royal ? 9 : 7) * size);
@@ -1069,9 +1166,9 @@ export class SceneEngine {
     const from = chain[i]!;
     const to = chain[i + 1]!;
     const down = this.edgeBetween.get(`${from}>${to}`);
-    if (down) return pointOn(this.curveOf(down), t);
+    if (down) return pointOnRoute(this.routeOf(down), t);
     const up = this.edgeBetween.get(`${to}>${from}`);
-    if (up) return pointOn(this.curveOf(up), 1 - t);
+    if (up) return pointOnRoute(this.routeOf(up), 1 - t);
     return mix(this.nodes.get(from)!.at, this.nodes.get(to)!.at, t);
   }
 
@@ -1196,8 +1293,12 @@ export class SceneEngine {
   /** Screen areas covered by floating chrome. */
   private chromeBoxes(): Box[] {
     const { state: s, width: w, height: h } = this;
-    // The title card, and «Parar» in the other corner.
-    if (s.igniting) return this.mobile ? [[0, h - 270, w, h]] : [[0, h - 270, 620, h], [w - 160, h - 96, w, h]];
+    // The tour's title card, and its controls from edge to edge below.
+    if (s.igniting) {
+      const base = h - this.safeBottom;
+      if (this.sideways) return [[0, base - 230, 324, h], [0, base - TOUR.row, w, h]];
+      return this.mobile ? [[0, base - TOUR.phone, w, h]] : [[0, h - 330, 680, h], [0, h - TOUR.row - 32, w, h]];
+    }
     const i = this.insets();
     if (this.mobile) {
       const covered = s.dossierExpanded || (s.view === 'chronos' && s.chronosMode === 'feed' && !s.selected);

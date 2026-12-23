@@ -1315,7 +1315,7 @@
       "house": "silva_sanches",
       "generation": -18,
       "role": "Filho do 6.º Senhor de Albuquerque · Filiação debatida (G18 · Albuquerque)",
-      "bio": "Nascido c. 1350, filho de D. João Afonso de Albuquerque, 6.º Senhor de Albuquerque. Casou com Maria Gil de Jaques e com Juana Fernandez de Prades. Pai de D. Maria Gil de Prades. A sua filiação é contestada por alguns autores, com destaque para Braamcamp Freire e o Marquês de São Payo, e defendida por outros; o próprio Geneall aconselha que esta ascendência seja encarada com sérias reservas. Documentado em «Armas e Troféus» (1963, p. 9) e em «Mouzinho de Albuquerque» (vol. I, p. 81).",
+      "bio": "Nascido c. 1350, filho de D. João Afonso de Albuquerque, 6.º Senhor de Albuquerque. Casou com Maria Gil de Jaques e com Juana Fernandez de Prades. Pai de D. Maria Gil de Prades. A sua filiação é contestada por alguns autores, com destaque para Braamcamp Freire e o Marquês de São Payo, e defendida por outros; o próprio Geneall aconselha que esta ascendência seja encarada com sérias reservas. Em «Brasões da Sala de Sintra» (vol. II, pp. 219–238), Braamcamp Freire duvida que este filho tenha existido e declara falsa a carta de legitimação que o sustentava: datada de 1389, di-lo vassalo da casa do infante D. Pedro, nascido só em 1392. Referido em «Armas e Troféus» (1963, p. 9) e em «Mouzinho de Albuquerque» (vol. I, p. 81).",
       "location": "Portugal / Península Ibérica",
       "verification": "geneall_verified",
       "isRoyal": true,
@@ -1325,6 +1325,10 @@
         {
           "label": "Perfil Geneall.net",
           "url": "https://geneall.net/pt/nome/19337/d-pedro-gil-de-albuquerque/"
+        },
+        {
+          "label": "Braamcamp Freire, «Brasões da Sala de Sintra», vol. II, pp. 219–238 (contesta a filiação)",
+          "url": "https://archive.org/details/brasesdasaladesi02braa"
         }
       ],
       "tags": [
@@ -3911,7 +3915,7 @@
       "house": "silva_sanches",
       "generation": -18,
       "role": "Casa de Prades · Coroa de Aragão (G18)",
-      "bio": "Nascida c. 1370, filha de Juan de Aragón, conde de Prades. Casou com D. Pedro Gil de Albuquerque. Mãe de D. Maria Gil de Prades. O Geneall adverte que as fontes não são seguras quanto aos pais: uma delas diz apenas que descendia de D. João de Prades, e os nobiliários espanhóis consultados não a identificam. Documentada em «Mouzinho de Albuquerque» (vol. I, p. 92).",
+      "bio": "Nascida c. 1370, filha de Juan de Aragón, conde de Prades. Casou com D. Pedro Gil de Albuquerque. Mãe de D. Maria Gil de Prades. O Geneall adverte que as fontes não são seguras quanto aos pais: uma delas diz apenas que descendia de D. João de Prades, e os nobiliários espanhóis consultados não a identificam. A Medieval Lands (FMG) também não regista nenhuma Juana entre os filhos de Juan de Aragón e de Sancha Jiménez de Arenós. Referida em «Mouzinho de Albuquerque» (vol. I, p. 92).",
       "location": "Condado de Prades, Coroa de Aragão",
       "verification": "geneall_verified",
       "isRoyal": true,
@@ -3921,6 +3925,10 @@
         {
           "label": "Perfil Geneall.net",
           "url": "https://geneall.net/pt/nome/19339/juana-fernandez-de-prades/"
+        },
+        {
+          "label": "Medieval Lands (FMG), Aragon & Catalonia, condes de Prades (não a regista)",
+          "url": "https://fmg.ac/Projects/MedLands/ARAGON%20&%20CATALONIA.htm"
         }
       ],
       "tags": [

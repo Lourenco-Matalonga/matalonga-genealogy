@@ -1,15 +1,15 @@
 import auditJson from '../../data/geneall-parentage-audit.json';
 import raw from '../../data/verified-genealogy.json';
-import { auditSchema, datasetSchema, type Link, type Person } from './schema';
+import type { Link, Person, Tier } from './schema';
+import { linkTier } from './vocabulary';
 
-const dataset = datasetSchema.parse(raw);
-export const people: readonly Person[] = dataset.people;
-export const links: readonly Link[] = dataset.links;
+// Not parsed here: `domain.test.ts` checks both files against `schema.ts` on every run.
+export const people = raw.people as readonly Person[];
+export const links = raw.links.map((l) => ({ ...l, verification: linkTier(l.verification as Tier | 'verified') })) as readonly Link[];
 
-const audit = auditSchema.parse(auditJson);
-export const auditDate = audit.checkedOn;
+export const auditDate = auditJson.checkedOn;
 /** Parent → child links whose parentage was re-read on the live Geneall record. */
-export const recheckedLinks: ReadonlySet<string> = new Set(audit.confirmedLinkIds);
+export const recheckedLinks: ReadonlySet<string> = new Set(auditJson.confirmedLinkIds);
 
 export const ID = {
   lourenco: 'g_4140463',

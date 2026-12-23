@@ -51,14 +51,15 @@ function PinButton({ pin, view, label, name, n, color, pressed, onClick }: {
   );
 }
 
-function RegionPeople({ group, onClose }: { group: RegionGroup; onClose: () => void }) {
+function RegionPeople({ group, restored, onClose }: { group: RegionGroup; restored: boolean; onClose: () => void }) {
   const { region, people: here, houses, byHouse } = group;
   const ref = useRef<HTMLDivElement>(null);
   // The list opens under the map, which can fill the screen.
   // Curly braces keep the effect returning void: newer Chromium returns a Promise from scrollIntoView.
   useEffect(() => {
-    ref.current?.scrollIntoView({ block: 'nearest' });
-  }, [region.id]);
+    // Back in the Atlas, the page is already where the reader left it.
+    if (!restored) ref.current?.scrollIntoView({ block: 'nearest' });
+  }, [region.id, restored]);
   return (
     <div className="origins__people" ref={ref} aria-live="polite">
       <header>
@@ -90,15 +91,24 @@ function RegionPeople({ group, onClose }: { group: RegionGroup; onClose: () => v
   );
 }
 
+/** What the reader had open on the map, for when they come back to the Atlas. */
+const left: { view: MapView; chosen: RegionId | null } = { view: 'europa', chosen: null };
+
 /** Where the recorded families come from. Drawn from outlines in the code: no tiles and no requests. */
 export function OriginsMap() {
   const verifiedOnly = useStore((s) => s.verifiedOnly);
-  const [view, setView] = useState<MapView>('europa');
-  const [chosen, setChosen] = useState<RegionId | null>(null);
+  const [view, setView] = useState<MapView>(left.view);
+  const [chosen, setChosen] = useState<RegionId | null>(left.chosen);
+  const [restored] = useState(left.chosen);
+  const choose = (next: RegionId | null) => {
+    left.chosen = next;
+    setChosen(next);
+  };
   const groups = useMemo(() => regionGroups(people.filter((p) => !verifiedOnly || isVerified(p.verification))), [verifiedOnly]);
   const show = (next: MapView) => {
+    left.view = next;
     setView(next);
-    if (chosen && !inView(chosen, next)) setChosen(null);
+    if (chosen && !inView(chosen, next)) choose(null);
   };
   const group = groups.find((g) => g.region.id === chosen);
   const home = groups.filter((g) => g.region.portugal);
@@ -162,7 +172,7 @@ export function OriginsMap() {
               n={here.length}
               color={HOUSES[houses[0]!.house].color}
               pressed={chosen === region.id}
-              onClick={() => setChosen(chosen === region.id ? null : region.id)}
+              onClick={() => choose(chosen === region.id ? null : region.id)}
             />
           ))}
           {view === 'europa' && home.length > 0 && (
@@ -179,7 +189,7 @@ export function OriginsMap() {
           )}
         </div>
       </div>
-      {group && <RegionPeople group={group} onClose={() => setChosen(null)} />}
+      {group && <RegionPeople group={group} restored={restored === group.region.id} onClose={() => choose(null)} />}
 
       <table className="origins__summary only-print">
         <thead>

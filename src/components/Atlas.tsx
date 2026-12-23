@@ -1,5 +1,5 @@
 import { ArrowRight, ArrowUpRight, Crown, Download, Map as MapIcon } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { count, longDate } from '../domain/format';
 import { generationsBack } from '../domain/generation';
 import { auditDate, links, people, recheckedLinks } from '../domain/graph';
@@ -16,8 +16,16 @@ import { HouseMark, TierMeter, TierPill } from './ui';
 
 const LEDGER_PREVIEW = 8;
 
-function Ledger({ domain, entries }: { domain: string; entries: ReturnType<typeof sourceLedger>[number][1] }) {
-  const [all, setAll] = useState(false);
+/** Where the reader left the Atlas, for when they come back from a person's record. */
+const left = { top: 0, query: '', ledgers: new Set<string>() };
+
+function Ledger({ id, domain, entries }: { id: string; domain: string; entries: ReturnType<typeof sourceLedger>[number][1] }) {
+  const [all, setAll] = useState(left.ledgers.has(id));
+  const toggle = () => {
+    if (all) left.ledgers.delete(id);
+    else left.ledgers.add(id);
+    setAll(!all);
+  };
   const shown = all ? entries : entries.slice(0, LEDGER_PREVIEW);
   return (
     <section className="ledger">
@@ -40,7 +48,7 @@ function Ledger({ domain, entries }: { domain: string; entries: ReturnType<typeo
         ))}
       </ul>
       {entries.length > LEDGER_PREVIEW && (
-        <button type="button" className="button button--quiet" onClick={() => setAll(!all)}>
+        <button type="button" className="button button--quiet" onClick={toggle}>
           {all ? 'Mostrar menos' : `Mostrar todas (${entries.length})`}
         </button>
       )}
@@ -49,10 +57,9 @@ function Ledger({ domain, entries }: { domain: string; entries: ReturnType<typeo
 }
 
 export function Atlas() {
-  const view = useStore((s) => s.view);
   const id = useStore((s) => s.atlasHouse);
   const verifiedOnly = useStore((s) => s.verifiedOnly);
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(left.query);
   const scroller = useRef<HTMLDivElement>(null);
   const page = useRef<HTMLElement>(null);
   const toHouse = useRef(false);
@@ -64,12 +71,15 @@ export function Atlas() {
     setAt(passed(page.current) ? 'house' : passed(map.current) ? 'map' : 'audit');
   };
   const house = HOUSES[id];
-  useEffect(() => {
-    setQuery('');
-  }, [id]);
-  useEffect(() => {
-    setAt('audit');
-  }, [view]);
+  const filter = (text: string) => {
+    left.query = text;
+    setQuery(text);
+  };
+  // Before the first paint, so that the page comes back where it was instead of jumping there.
+  useLayoutEffect(() => {
+    if (scroller.current) scroller.current.scrollTop = left.top;
+    markSection();
+  }, []);
   // Choosing a house brings its page up; the comparison stays above it.
   const showPage = () => page.current?.scrollIntoView({ block: 'start' });
   useEffect(() => {
@@ -79,6 +89,7 @@ export function Atlas() {
   const choose = (next: HouseId) => {
     if (next === id) return showPage();
     toHouse.current = true;
+    filter('');
     useStore.setState({ atlasHouse: next });
   };
 
@@ -96,10 +107,9 @@ export function Atlas() {
   const needle = fold(query);
   const rows = members.filter((p) => fold(`${p.name} ${p.role} ${p.birthYear ?? ''} ${p.location}`).includes(needle));
   const withoutRecord = members.filter((p) => !hasDirectRecord(p)).length;
-  if (view !== 'atlas') return null;
 
   return (
-    <div className="atlas" ref={scroller} tabIndex={-1} onScroll={markSection}>
+    <div className="atlas" ref={scroller} tabIndex={-1} onScroll={(e) => { left.top = e.currentTarget.scrollTop; markSection(); }}>
       <nav className="atlas__rail" aria-label="Secções do Atlas">
         <button type="button" aria-current={at === 'audit' || undefined} onClick={() => audit.current?.scrollIntoView({ block: 'start' })}>
           <Crown size={18} strokeWidth={1.6} color="#FFDF8C" aria-hidden="true" />
@@ -192,7 +202,7 @@ export function Atlas() {
         <section>
           <div className="atlas__tablehead">
             <h3>Membros</h3>
-            <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Filtrar membros" aria-label="Filtrar membros" />
+            <input type="search" value={query} onChange={(e) => filter(e.target.value)} placeholder="Filtrar membros" aria-label="Filtrar membros" />
           </div>
           <table className="members">
             <thead>
@@ -219,7 +229,7 @@ export function Atlas() {
           <h3>Fontes externas</h3>
           <div className="ledgers">
             {sourceLedger(members).map(([domain, entries]) => (
-              <Ledger key={domain} domain={domain} entries={entries} />
+              <Ledger key={`${id}/${domain}`} id={`${id}/${domain}`} domain={domain} entries={entries} />
             ))}
           </div>
         </section>

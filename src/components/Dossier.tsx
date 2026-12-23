@@ -1,5 +1,6 @@
 import { ChevronUp, Crosshair, Route, X } from 'lucide-react';
 import { useEffect, useRef, type CSSProperties, type PointerEvent } from 'react';
+import { crossesDisputed, DISPUTED_NOTE } from '../domain/disputed';
 import { ID, isPresumedLiving, person, related, siblingsOf, neighbors, recheckedLinks, auditDate } from '../domain/graph';
 import { count, longDate } from '../domain/format';
 import { quickSteps } from '../domain/family';
@@ -198,9 +199,9 @@ export function Dossier() {
           <section className="dossier__section">
             <h3>Integridade da cadeia desde Lourenço</h3>
             <p className="audit" data-ok={chain.audit.gaps === 0 || undefined}>{chain.audit.summary}</p>
-            {chain.steps.some((s) => s.link?.id === 'g_689--parent_child--g_19337' || s.link?.id === 'g_17581--parent_child--g_19339') && (
+            {crossesDisputed(chain.steps) && (
               <p className="hint">
-                Nota do Geneall: esta cadeia paterna atravessa uma ligação do século XIV que o próprio Geneall assinala como sujeita a reserva arquivística (D. Pedro Gil de Albuquerque ou Juana Fernández de Prades).
+                {DISPUTED_NOTE}
               </p>
             )}
           </section>
