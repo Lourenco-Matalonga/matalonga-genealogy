@@ -42,13 +42,13 @@ import { fold, searchPeople } from '../search';
 const anyPerson = fc.constantFrom(...people.map((p) => p.id));
 
 describe('dataset', () => {
-  it('validates all 462 people and 594 links', () => {
+  it('validates all 465 people and 597 links', () => {
     const d = datasetSchema.parse(raw);
-    expect(d.people).toHaveLength(462);
-    expect(d.links).toHaveLength(594);
+    expect(d.people).toHaveLength(465);
+    expect(d.links).toHaveLength(597);
     expect(d.meta).toMatchObject({
-      totalPeople: 462,
-      totalLinks: 594,
+      totalPeople: 465,
+      totalLinks: 597,
       earliestYear: 580,
       latestYear: 2025,
       timeSpanYears: 1445,
@@ -161,10 +161,10 @@ describe('dataset', () => {
           }
       return seen.size;
     };
-    expect(reach(false)).toBe(462);
+    expect(reach(false)).toBe(465);
     // Twelve people hang only on doubtful parentages: from Vila Viçosa up to Pedro Gil and Juana.
-    expect(reach(true)).toBe(449);
-    expect(verifiedPeopleCount).toBe(461);
+    expect(reach(true)).toBe(452);
+    expect(verifiedPeopleCount).toBe(464);
   });
 });
 
@@ -203,7 +203,7 @@ describe('provenance', () => {
     for (const p of people) expect(p.sources.length, p.id).toBeGreaterThan(0);
     expect(sourceKind('https://diariodarepublica.pt/')).toBe('portal');
     expect(sourceKind('https://geneall.net/pt/nome/1/x/')).toBe('record');
-    expect(people.filter((p) => !hasDirectRecord(p))).toHaveLength(12);
+    expect(people.filter((p) => !hasDirectRecord(p))).toHaveLength(15);
     expect(sourceLedger()[0]![0]).toBe('geneall.net');
   });
   it('cites each page once per person', () => {
@@ -590,8 +590,8 @@ describe('search', () => {
 describe('dossier quality', () => {
   const PLACEHOLDER = /Ancestral documentado no Geneall|Ancestral (?:fidalgo )?verificado(?: \(G| de Maria Rita)|Ancestral de Maria Rita \(G/;
 
-  it('leaves no generic placeholder in any of the 462 dossiers', () => {
-    expect(people).toHaveLength(462);
+  it('leaves no generic placeholder in any of the 465 dossiers', () => {
+    expect(people).toHaveLength(465);
     expect(people.filter((p) => PLACEHOLDER.test(p.role) || PLACEHOLDER.test(p.bio)).map((p) => p.id)).toEqual([]);
   });
   it('writes the computed generation in every (G#) role', () => {

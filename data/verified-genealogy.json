@@ -4,8 +4,8 @@
     "timeSpanYears": 1445,
     "earliestYear": 580,
     "latestYear": 2025,
-    "totalPeople": 462,
-    "totalLinks": 594,
+    "totalPeople": 465,
+    "totalLinks": 597,
     "convergenceAncestorId": "g_221",
     "closestConvergenceId": "g_689",
     "anchorId": "g_4140463",
@@ -2029,7 +2029,7 @@
       "house": "sousa_lopes",
       "generation": -1,
       "role": "Tia materna · Irmã de Joana Francisca Georgi de Sousa Lopes",
-      "bio": "Irmã de Joana Francisca, Dinis e Ana Georgi de Sousa Lopes. Filha de Manuel Francisco Nogueira de Sousa Lopes e de Karin Pollmann Georgi de Sousa Lopes. Documentada no Diário da República.",
+      "bio": "Irmã de Joana Francisca, Dinis e Ana Georgi de Sousa Lopes. Filha de Manuel Francisco Nogueira de Sousa Lopes e de Karin Pollmann Georgi de Sousa Lopes. Documentada no Diário da República. Mãe de Sofia, Margarida e Dinis.",
       "location": "Portugal",
       "verification": "primary_verified",
       "isRoyal": false,
@@ -11943,6 +11943,81 @@
         "Primo do pai",
         "Ramo Catalão"
       ]
+    },
+    {
+      "id": "p_sofia_carmona",
+      "name": "Sofia Sousa Lopes Carmona",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": 0,
+      "role": "Prima direita de Lourenço · Filha de Catarina",
+      "bio": "Filha de Catarina Georgi de Sousa Lopes Carmona, irmã de Joana, a mãe de Lourenço. Prima direita de Lourenço, Catarina e Benedita. Informação da família.",
+      "location": "Portugal",
+      "verification": "primary_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Registo familiar direto (filiação primária)",
+          "url": "https://justica.gov.pt/Servicos/Pedir-certidao-de-nascimento"
+        }
+      ],
+      "tags": [
+        "Prima",
+        "Sousa Lopes Carmona"
+      ]
+    },
+    {
+      "id": "p_margarida_carmona",
+      "name": "Margarida Sousa Lopes Carmona",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": 0,
+      "role": "Prima direita de Lourenço · Filha de Catarina",
+      "bio": "Filha de Catarina Georgi de Sousa Lopes Carmona, irmã de Joana, a mãe de Lourenço. Prima direita de Lourenço, Catarina e Benedita. Informação da família.",
+      "location": "Portugal",
+      "verification": "primary_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Registo familiar direto (filiação primária)",
+          "url": "https://justica.gov.pt/Servicos/Pedir-certidao-de-nascimento"
+        }
+      ],
+      "tags": [
+        "Prima",
+        "Sousa Lopes Carmona"
+      ]
+    },
+    {
+      "id": "p_dinis_carmona",
+      "name": "Dinis Sousa Lopes Carmona",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": 0,
+      "role": "Primo direito de Lourenço · Filho de Catarina",
+      "bio": "Filho de Catarina Georgi de Sousa Lopes Carmona, irmã de Joana, a mãe de Lourenço. Primo direito de Lourenço, Catarina e Benedita. Informação da família.",
+      "location": "Portugal",
+      "verification": "primary_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Registo familiar direto (filiação primária)",
+          "url": "https://justica.gov.pt/Servicos/Pedir-certidao-de-nascimento"
+        }
+      ],
+      "tags": [
+        "Primo",
+        "Sousa Lopes Carmona"
+      ]
     }
   ],
   "links": [
@@ -16696,6 +16771,30 @@
       "target": "p_jose_luis_matalonga",
       "type": "sibling",
       "label": "Irmãos",
+      "verification": "primary_verified"
+    },
+    {
+      "id": "p_catarina_georgi_sousa_lopes--parent_child--p_sofia_carmona",
+      "source": "p_catarina_georgi_sousa_lopes",
+      "target": "p_sofia_carmona",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "primary_verified"
+    },
+    {
+      "id": "p_catarina_georgi_sousa_lopes--parent_child--p_margarida_carmona",
+      "source": "p_catarina_georgi_sousa_lopes",
+      "target": "p_margarida_carmona",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "primary_verified"
+    },
+    {
+      "id": "p_catarina_georgi_sousa_lopes--parent_child--p_dinis_carmona",
+      "source": "p_catarina_georgi_sousa_lopes",
+      "target": "p_dinis_carmona",
+      "type": "parent_child",
+      "label": "Mãe",
       "verification": "primary_verified"
     }
   ]

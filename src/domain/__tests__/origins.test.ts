@@ -13,8 +13,8 @@ describe('origins', () => {
   it('puts every person in exactly one known region', () => {
     for (const p of people) expect(REGION_IDS, p.name).toContain(originOf(p).region);
     const listed = regionGroups().flatMap((g) => g.people.map((p) => p.id));
-    expect(listed).toHaveLength(462);
-    expect(new Set(listed).size).toBe(462);
+    expect(listed).toHaveLength(465);
+    expect(new Set(listed).size).toBe(465);
     expect(REGION_IDS).toHaveLength(19);
     expect(regionGroups().map((g) => g.region.id)).toEqual([...REGION_IDS]);
   });
@@ -94,7 +94,7 @@ describe('origins', () => {
   it('counts houses to the size of the region, and follows the verified filter', () => {
     for (const g of regionGroups()) expect(g.houses.reduce((n, h) => n + h.count, 0), g.region.id).toBe(g.people.length);
     const verified = regionGroups(people.filter((p) => isVerified(p.verification)));
-    expect(verified.reduce((n, g) => n + g.people.length, 0)).toBe(461);
+    expect(verified.reduce((n, g) => n + g.people.length, 0)).toBe(464);
   });
 });
 

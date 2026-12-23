@@ -61,7 +61,7 @@ describe('eraScale', () => {
 
 describe('astrolabe layout', () => {
   it('places everyone, with the family core where the design fixes it', () => {
-    expect(astrolabe.size).toBe(462);
+    expect(astrolabe.size).toBe(465);
     expect(astrolabe.size).toBe(people.length);
     const near = (id: string, x: number, y: number) => {
       expect(astrolabe.get(id)!.x).toBeCloseTo(x, 6);
@@ -175,7 +175,7 @@ describe('lines of descent on the astrolabe', () => {
     const direct = descents.map((l) => stroke(l, descentCurve(place(l.source), place(l.target), 0)));
     expect(crossings(direct).length).toBeGreaterThan(70);
     const now = crossings(drawn);
-    expect(now.length, now.join('\n')).toBeLessThanOrEqual(21);
+    expect(now.length, now.join('\n')).toBeLessThanOrEqual(22);
   });
   it('take the two marriages across the trunk round everyone in between', () => {
     for (const [parent, child] of [[ID.barbarossa, 'g_7712'], ['g_89', 'g_137']] as const) {

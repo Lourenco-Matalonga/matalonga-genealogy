@@ -249,7 +249,7 @@ const FIXED: Record<string, [r: number, bearing: number]> = {
   [ID.benedita]: [115, 180],
   // Lourenço's sisters, either side of his name
   p_benedita_irma_matalonga: [126, 298],
-  p_catarina_irma_matalonga: [126, 234],
+  p_catarina_irma_matalonga: [122, 252],
   // Maria Rita's brothers and sister
   g_366535: [215, 68],
   g_359937: [215, 112],
@@ -257,6 +257,9 @@ const FIXED: Record<string, [r: number, bearing: number]> = {
   // Parents, with their brothers and sisters
   [ID.joana]: [150, 206],
   p_catarina_georgi_sousa_lopes: [225, 224],
+  p_sofia_carmona: [302, 230],
+  p_margarida_carmona: [226, 203],
+  p_dinis_carmona: [163, 231],
   p_ana_georgi_sousa_lopes: [225, 243],
   p_dinis_georgi_sousa_lopes: [225, 261],
   [ID.joseMaria]: [150, 324],
