@@ -106,7 +106,7 @@ export function RoyalAudit() {
         </table>
       </div>
 
-      <h2>Convergências documentadas</h2>
+      <h2>Convergências registadas</h2>
       <ol className="audit-card__convergences">
         {[closest, second].map((c) => (
           <li key={c.ancestor}>
