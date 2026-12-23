@@ -1256,7 +1256,10 @@ kbd {
   gap: 48px;
   /* The mesh shows only in the margins beside the 1118px of text, never behind it. */
   background: linear-gradient(90deg, rgba(4, 6, 11, 0.3), rgba(4, 6, 11, 0.97) calc(50% - 575px), rgba(4, 6, 11, 0.97) calc(50% + 575px), rgba(4, 6, 11, 0.3));
-  animation: fade 500ms;
+}
+/* Only the text fades in: a backdrop that faded with it would let the mesh show through the words. */
+.atlas > * {
+  animation: fade 240ms;
 }
 .atlas-status {
   position: absolute;
@@ -1270,7 +1273,8 @@ kbd {
   padding: 24px;
   text-align: center;
   background: rgba(4, 6, 11, 0.9);
-  animation: fade 500ms;
+  /* Nothing to see when the page is quick to arrive. */
+  animation: fade 300ms 400ms backwards;
 }
 .atlas-status h1 {
   font-size: 30px;

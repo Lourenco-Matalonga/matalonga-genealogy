@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState, type ComponentType } from 'react';
 import { Chronos } from './components/Chronos';
 import { Dock } from './components/Dock';
 import { Dossier } from './components/Dossier';
@@ -19,8 +19,20 @@ import { EngineContext } from './scene/context';
 import { SceneEngine } from './scene/engine';
 import { actions, useStore } from './state/store';
 
-/** The largest page, with the map, the audit and the GEDCOM writer: fetched the first time it is opened. */
-const Atlas = lazy(() => import('./components/Atlas').then((m) => ({ default: m.Atlas })));
+/** The largest page, with the map, the audit and the GEDCOM writer: fetched once the mesh is up, or when first opened. */
+let ReadyAtlas: ComponentType | null = null;
+const loadAtlas = () =>
+  import('./components/Atlas').then((m) => {
+    ReadyAtlas = m.Atlas;
+    return { default: m.Atlas };
+  });
+const LazyAtlas = lazy(loadAtlas);
+/** A lazy component shows its fallback for a moment even when its code is here, so code that is here is used directly. */
+function Atlas() {
+  const [Page] = useState<ComponentType>(() => ReadyAtlas ?? LazyAtlas);
+  return <Page />;
+}
+const ATLAS_PRELOAD_MS = 1500;
 
 /** Offline, or a new version replaced the file this page would load. Only a reload asks for it again; the mesh still works. */
 const AtlasFailed = () => (
@@ -147,6 +159,11 @@ export function App() {
     const e = new SceneEngine(graph.current, sky.current);
     setEngine(e);
     return () => e.destroy();
+  }, []);
+  useEffect(() => {
+    // A failure here is silent: opening the Atlas reports it.
+    const timer = setTimeout(() => void loadAtlas().catch(() => undefined), ATLAS_PRELOAD_MS);
+    return () => clearTimeout(timer);
   }, []);
   return (
     <EngineContext value={engine}>
