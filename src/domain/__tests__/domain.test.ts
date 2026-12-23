@@ -15,12 +15,14 @@ import {
 import { ancestorDepths, ancestralShares, depthsFromLourenco, depthsFromMariaRita, formatShare, generationsBack } from '../generation';
 import { inLawTerm, relativeTerm } from '../kinship';
 import { lifespan, sexOf, shortName } from '../names';
+import { HOUSES } from '../houses';
 import { closestBond, findKinship } from '../pathfinder';
 import { PRESETS } from '../presets';
 import { hasDirectRecord, isVerified, sourceKind, sourceLedger, verifiedPeopleCount } from '../provenance';
 import {
   highwayLinks,
   highwayNodes,
+  isSovereign,
   lourencoFeeders,
   lourencoLine,
   mariaRitaArms,
@@ -174,6 +176,24 @@ describe('provenance', () => {
     expect(people.filter((p) => !hasDirectRecord(p))).toHaveLength(11);
     expect(sourceLedger()[0]![0]).toBe('geneall.net');
   });
+  it('cites each page once per person', () => {
+    for (const p of people) {
+      const urls = p.sources.map((s) => s.url);
+      expect(new Set(urls).size, `${p.id}: ${urls.join(' ')}`).toBe(urls.length);
+    }
+  });
+  it('repeats Geneall’s own caution wherever Lourenço’s royal line is told', () => {
+    // Without these two, no sovereign is among his ancestors.
+    const reached = new Set<string>([ID.lourenco]);
+    for (const id of reached)
+      for (const n of neighbors(id))
+        if (n.relation === 'parent' && n.id !== ID.pedroGil && n.id !== ID.juanaPrades) reached.add(n.id);
+    expect([...reached].filter(isSovereign)).toEqual([]);
+    for (const id of [ID.fernanda, ID.albuquerque, ID.guilhermeI, ID.sanchoIV, ID.charlemagne]) expect(person(id).bio, id).toMatch(/Pedro Gil de Albuquerque.*(?:reservas|cautela)|cautela.*Pedro Gil/);
+    expect(person(ID.jaimeII).bio).toMatch(/Juana Fernandez de Prades.*não são totalmente seguras/);
+    expect(HOUSES.silva_sanches.summary).toMatch(/cautela.*Pedro Gil de Albuquerque.*Juana Fernandez de Prades/);
+    for (const p of people) expect(p.bio, p.id).not.toMatch(/(?:[Aa]ncestral|descendência)[^.]* verificad[oa]/);
+  });
   it('links each Geneall person to the record with the same number', () => {
     for (const p of people.filter((x) => x.id.startsWith('g_')))
       expect(p.sources.some((s) => s.url.includes(`/nome/${p.id.slice(2)}/`)), p.id).toBe(true);
@@ -186,7 +206,7 @@ describe('provenance', () => {
   });
   it('lists only real parent links in the live parentage audit', () => {
     const parentLinks = new Set(links.filter((l) => l.type === 'parent_child').map((l) => l.id));
-    expect(recheckedLinks.size).toBe(327);
+    expect(recheckedLinks.size).toBe(345);
     for (const id of recheckedLinks) expect(parentLinks.has(id), id).toBe(true);
   });
 });
@@ -344,6 +364,8 @@ describe('kinship terms', () => {
     expect(relativeTerm(1, 0)).toBe('progenitor');
     expect(sexOf(ID.charlemagne)).toBe('m');
     expect(sexOf(ID.fernanda)).toBe('f');
+    // Maria Rita's grandparents, then her brothers and sister.
+    expect(['g_21604', 'g_21605', 'g_35281', 'g_35282', 'g_366535', 'g_359937', 'g_371459'].map(sexOf)).toEqual(['m', 'f', 'm', 'f', 'm', 'm', 'f']);
   });
   it('names ties by marriage', () => {
     expect(inLawTerm(['spouse'])).toBe('cônjuge');

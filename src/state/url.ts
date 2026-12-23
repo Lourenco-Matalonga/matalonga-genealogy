@@ -12,11 +12,15 @@ export function parseUrl(search: string): Partial<AppState> {
   const view = q.get('view');
   if (VIEWS.includes(view as View)) out.view = view as View;
   if (verifiedOnly) out.verifiedOnly = true;
+  // The Atlas covers the mesh: a record, a path or the royal line has nowhere to show there.
+  if (out.view === 'atlas') return out;
   if (q.get('royal') === '1') out.royal = true;
   const p = q.get('p');
   if (known(p)) out.selected = p;
   const [a, b] = q.get('path')?.split('..') ?? [];
   if (known(a) && known(b)) Object.assign(out, { pathOpen: true, pathA: a, pathB: b, royal: false });
+  // On phones the era feed would hide the path.
+  if (out.view === 'chronos' && out.pathOpen) out.chronosMode = 'chart';
   return out;
 }
 
@@ -35,8 +39,12 @@ export function startUrlSync(): () => void {
   useStore.setState(parseUrl(window.location.search));
   const stop = useStore.subscribe((s) => {
     const next = toUrl(s);
-    if (next !== window.location.search)
+    if (next === window.location.search) return;
+    try {
       window.history.replaceState(null, '', `${window.location.pathname}${next}`);
+    } catch {
+      // Safari allows 100 calls in 30 seconds. The next change writes the address again.
+    }
   });
   return stop;
 }

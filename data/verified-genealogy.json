@@ -27,7 +27,7 @@
     "mariaRitaRoyalGrandparents": 3,
     "cousinRelationship": "Primos em 18.º grau (2.ª remoção) por D. João Afonso de Albuquerque (* 1310) e em 21.º grau por D. Afonso III (* 1210)",
     "spanYears": 1445,
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-23"
   },
   "people": [
     {
@@ -217,11 +217,7 @@
           "url": "https://geneall.net/pt/nome/32348/luis-francisco-joao-de-matalonga-y-planas/"
         },
         {
-          "label": "Diário do Governo — Atos societários",
-          "url": "https://diariodarepublica.pt/"
-        },
-        {
-          "label": "Diário do Governo n.º 109/1959 (FIAR — Fiandeira de Avelar, S.A.R.L.)",
+          "label": "Diário do Governo — Atos societários, incluindo o n.º 109/1959 (FIAR — Fiandeira de Avelar, S.A.R.L.)",
           "url": "https://diariodarepublica.pt/"
         },
         {
@@ -247,7 +243,7 @@
       "house": "silva_sanches",
       "generation": -2,
       "role": "Avó paterna · Farmacêutica e herdeira da linhagem real Silva Sanches",
-      "bio": "Nascida em 1920, falecida em 1990. Farmacêutica registada no Sindicato Nacional dos Farmacêuticos. Filha do Coronel Álvaro Duarte da Silva Sanches (Presidente da Câmara de Arganil) e de Arminda das Neves Alves Caetano (irmã de Marcelo Caetano). Transmite a descendência real verificada de D. Dinis, Jaime II de Aragão, D. Afonso III, D. Afonso Henriques, Guilherme I o Conquistador, Fernando I de Leão e Castela, Hugo Capeto e Carlos Magno, a que se juntam Frederico I Barbarossa, Aleixo I Comneno, Alfredo, o Grande, o Cid, Vladimir I de Kiev, Olavo II da Noruega, Henrique I, o Passarinheiro, Rogério II da Sicília e Haroldo II de Inglaterra. Documentada em «Os Sanches de Vila Viçosa» (p. 122).",
+      "bio": "Nascida em 1920, falecida em 1990. Farmacêutica registada no Sindicato Nacional dos Farmacêuticos. Filha do Coronel Álvaro Duarte da Silva Sanches (Presidente da Câmara de Arganil) e de Arminda das Neves Alves Caetano (irmã de Marcelo Caetano). Transmite a descendência real documentada no Geneall de D. Dinis, Jaime II de Aragão, D. Afonso III, D. Afonso Henriques, Guilherme I o Conquistador, Fernando I de Leão e Castela, Hugo Capeto e Carlos Magno, a que se juntam Frederico I Barbarossa, Aleixo I Comneno, Alfredo, o Grande, o Cid, Vladimir I de Kiev, Olavo II da Noruega, Henrique I, o Passarinheiro, Rogério II da Sicília e Haroldo II de Inglaterra. O próprio Geneall pede cautela em duas ligações do século XIV por onde essa descendência passa: a filiação de D. Pedro Gil de Albuquerque e a de Juana Fernandez de Prades. Documentada em «Os Sanches de Vila Viçosa» (p. 122).",
       "location": "Arganil / Lisboa, Portugal",
       "verification": "geneall_verified",
       "isRoyal": true,
@@ -255,11 +251,7 @@
       "isAnchor": false,
       "sources": [
         {
-          "label": "Perfil Geneall.net",
-          "url": "https://geneall.net/pt/nome/32345/fernanda-isabel-alves-da-silva-sanches/"
-        },
-        {
-          "label": "Geneall Plus — Os Sanches de Vila Viçosa, p. 122",
+          "label": "Perfil Geneall.net (cita «Os Sanches de Vila Viçosa», p. 122)",
           "url": "https://geneall.net/pt/nome/32345/fernanda-isabel-alves-da-silva-sanches/"
         }
       ],
@@ -286,11 +278,7 @@
       "isAnchor": false,
       "sources": [
         {
-          "label": "Diário do Governo — Arquivo DRE",
-          "url": "https://diariodarepublica.pt/"
-        },
-        {
-          "label": "Diário do Governo n.º 109/1959 (FIAR — Fiandeira de Avelar, S.A.R.L.)",
+          "label": "Diário do Governo — Atos societários, incluindo o n.º 109/1959 (FIAR — Fiandeira de Avelar, S.A.R.L.)",
           "url": "https://diariodarepublica.pt/"
         },
         {
@@ -419,8 +407,8 @@
           "url": "https://www.elspotolsmistics.cat/2014/09/can-matalonga-entre-una-llegenda-i-un.html"
         },
         {
-          "label": "Casa Emili Matalonga (Viquipèdia, em catalão)",
-          "url": "https://ca.wikipedia.org/wiki/Casa_Emili_Matalonga"
+          "label": "Casa i magatzem Emili Matalonga (Viquipèdia, em catalão)",
+          "url": "https://ca.wikipedia.org/wiki/Casa_i_magatzem_Emili_Matalonga"
         }
       ],
       "tags": [
@@ -474,10 +462,6 @@
       "isConvergence": false,
       "isAnchor": false,
       "sources": [
-        {
-          "label": "Perfil Geneall.net",
-          "url": "https://geneall.net/pt/nome/32340/arminda-das-neves-alves-caetano/"
-        },
         {
           "label": "Perfil Geneall.net",
           "url": "https://geneall.net/pt/nome/32340/arminda-das-neves-alves-caetano/"
@@ -1355,7 +1339,7 @@
       "house": "silva_sanches",
       "generation": -19,
       "role": "6.º Senhor de Albuquerque ('o do Ataúde', * 1310) · Convergência mais próxima",
-      "bio": "Nascido c. 1310, falecido em 1354. Grande senhor ibérico, Mordomo-mor e tutor de D. Pedro I de Castela, filho de D. Afonso Sanches e neto de D. Dinis. É o ancestral comum mais próximo verificado entre Lourenço (19 gerações, via D. Pedro Gil de Albuquerque) e Maria Rita (21 gerações, via D. Fernando Afonso de Albuquerque) — tornando-os primos em 18.º grau com 2 gerações de remoção. Óbito: Medina del Campo, Castela, 1354.",
+      "bio": "Nascido c. 1310, falecido em 1354. Grande senhor ibérico, Mordomo-mor e tutor de D. Pedro I de Castela, filho de D. Afonso Sanches e neto de D. Dinis. É o ancestral comum mais próximo documentado no Geneall entre Lourenço (19 gerações, via D. Pedro Gil de Albuquerque) e Maria Rita (21 gerações, via D. Fernando Afonso de Albuquerque) — tornando-os primos em 18.º grau com 2 gerações de remoção. A linha de Lourenço passa pela filiação de D. Pedro Gil de Albuquerque, que o próprio Geneall aconselha a encarar «com sérias reservas». Óbito: Medina del Campo, Castela, 1354.",
       "location": "Portugal → Medina del Campo, Castela",
       "verification": "geneall_verified",
       "isRoyal": true,
@@ -1379,8 +1363,8 @@
       "deathYear": 1329,
       "house": "silva_sanches",
       "generation": -20,
-      "role": "Senhor de Albuquerque · Trovador e filho primogénito de D. Dinis",
-      "bio": "Nascido em 1289, falecido em 1329. Filho predileto de D. Dinis, célebre trovador galaico-português e fundador do Mosteiro de Santa Clara de Vila do Conde. Nascimento: Cerva, Ribeira de Pena, 1289. Óbito: Escalona (Toledo), Castela, 1329.",
+      "role": "Senhor de Albuquerque · Trovador e filho primogénito (ilegítimo) de D. Dinis",
+      "bio": "Nascido em 1289, falecido em 1329. Filho primogénito (ilegítimo) e predileto de D. Dinis, célebre trovador galaico-português e fundador do Mosteiro de Santa Clara de Vila do Conde. Nascimento: Cerva, Ribeira de Pena, 1289. Óbito: Escalona (Toledo), Castela, 1329.",
       "location": "Cerva, Ribeira de Pena, Portugal → Escalona (Toledo), Castela",
       "verification": "geneall_verified",
       "isRoyal": true,
@@ -1429,7 +1413,7 @@
       "house": "silva_sanches",
       "generation": -22,
       "role": "5.º Rei de Portugal ('o Bolonhês', r. 1248–1279) · Convergência Real",
-      "bio": "Nascido em 1210, falecido em 1279. Completou a Reconquista portuguesa no Algarve (1249) e transferiu a capital para Lisboa. Convergência real de quatro ramos: Lourenço (22 gerações, via D. Dinis) e três ramos de Maria Rita (22–24 gerações, via Casa de Sousa Chichorro e Senhores de Mafra e Ericeira). Nascimento: Coimbra, 1210. Óbito: Lisboa, 1279.",
+      "bio": "Nascido em 1210, falecido em 1279. Completou a Reconquista portuguesa no Algarve (1249) e transferiu a capital para Lisboa. Convergência real de Lourenço (uma linha, a 22 gerações, via D. Dinis) e de Maria Rita (5 linhas, de 22 a 24 gerações, por dois dos seus avós, João de Abreu Coutinho e Isabel Cerveira Pinto, via Sousa Chichorro, senhores de Mafra e Ericeira e Albuquerque). Nascimento: Coimbra, 1210. Óbito: Lisboa, 1279.",
       "location": "Coimbra / Lisboa, Reino de Portugal",
       "verification": "geneall_verified",
       "isRoyal": true,
@@ -1789,13 +1773,13 @@
     },
     {
       "id": "g_33165",
-      "name": "Carlos Magno, Imperador Romano-Germânico",
+      "name": "Carlos Magno, Imperador do Ocidente",
       "birthYear": 747,
       "deathYear": 814,
       "house": "silva_sanches",
       "generation": -37,
-      "role": "Carlos Magno · Rei dos Francos e 1.º Imperador Romano-Germânico (747–814)",
-      "bio": "Nascido c. 747, falecido em 814 em Aquisgrão. Uniu a Europa Ocidental e Central, inaugurando o Renascimento Carolíngio. Ancestral verificado a 37 gerações de Lourenço e através de três ramos de Maria Rita. Nascimento: Ingelheim, 747. Óbito: Aquisgrão, 814.",
+      "role": "Carlos Magno (747–814) · Rei dos Francos e Imperador do Ocidente (coroado em 800)",
+      "bio": "Nascido c. 747, falecido em 814 em Aquisgrão. Uniu a Europa Ocidental e Central, inaugurando o Renascimento Carolíngio. Documentado no Geneall como ancestral a 37 gerações de Lourenço e, por 5 linhas (de 37 a 39 gerações) e dois dos seus avós, de Maria Rita. A linha de Lourenço passa pela filiação de D. Pedro Gil de Albuquerque, que o próprio Geneall aconselha a encarar «com sérias reservas». Nascimento: Ingelheim, 747. Óbito: Aquisgrão, 814.",
       "location": "Aquisgrão, Império Carolíngio",
       "verification": "geneall_verified",
       "isRoyal": true,
@@ -1809,7 +1793,7 @@
       ],
       "tags": [
         "Realeza Medieval",
-        "Imperador Romano-Germânico"
+        "Imperador do Ocidente"
       ]
     },
     {
@@ -1923,7 +1907,7 @@
       "house": "sousa_lopes",
       "generation": -2,
       "role": "Avô materno · Dinastia Nogueira de Sousa Lopes (SEPOL e Casa do Cruzeiro)",
-      "bio": "Avô materno de Lourenço. Filho de Manuel de Sousa Lopes (fundador da SEPOL em 1927) e de Elvira Melo Nogueira (1905–1991), natural da freguesia de Massarelos, Porto (Processo de Passaporte de 1963 no Arquivo Distrital de Braga, ref. PT/UM-ADB/AC/GCBRG/H-D/099/43623). Administrador em empresas familiares (Manuel de Sousa Lopes, S.A. / Masolo) e cofundador da Sociedade Agrícola da Casa do Cruzeiro, S.A.R.L. (1971) com a esposa Karin Pollmann Georgi e os seus oito irmãos.",
+      "bio": "Avô materno de Lourenço. Filho de Manuel de Sousa Lopes (fundador da SEPOL em 1927) e de Elvira Melo Nogueira (1905–1991). Manuel Francisco nasceu na freguesia de Massarelos, no Porto, segundo o seu processo de passaporte de 1963 (Arquivo Distrital de Braga, ref. PT/UM-ADB/AC/GCBRG/H-D/099/43623); a mãe, Elvira, era natural de Bustelo, em Penafiel. Administrador em empresas familiares (Manuel de Sousa Lopes, S.A. / Masolo) e cofundador da Sociedade Agrícola da Casa do Cruzeiro, S.A.R.L. (1971) com a esposa Karin Pollmann Georgi e os seus oito irmãos.",
       "location": "Porto (Massarelos) / Vila Nova de Famalicão, Portugal",
       "verification": "primary_verified",
       "isRoyal": false,
@@ -1939,8 +1923,8 @@
           "url": "https://www.adegacasadatorre.com/"
         },
         {
-          "label": "Arquivo Distrital de Braga — Passaporte 1963",
-          "url": "https://pesquisa.adb.uminho.pt/descriptions/1243164"
+          "label": "Arquivo Distrital de Braga — Passaporte (1963, ref. 1243164)",
+          "url": "https://pesquisa.adb.uminho.pt/"
         },
         {
           "label": "SEPOL — Manuel de Sousa Lopes, S.A.",
@@ -2061,7 +2045,7 @@
           "url": "https://files.diariodarepublica.pt/gratuitos/3s/1971/05/1971d110s000.pdf"
         },
         {
-          "label": "FamilySearch — Elvira Melo Nogueira (1905–1991)",
+          "label": "FamilySearch — Registo familiar Nogueira de Sousa Lopes (GXZ4-V58)",
           "url": "https://ancestors.familysearch.org/pt/GXZ4-V58/maria-manuela-nogueira-sousa-lopes-"
         },
         {
@@ -2132,15 +2116,7 @@
           "url": "https://arquivodigital.cascais.pt/xarqweb/Result.aspx?id=131888&type=PCD"
         },
         {
-          "label": "Arquivo Municipal do Porto — Declaração de nascimento de Karin (A-PUB/2340, Porto, 1940)",
-          "url": "https://gisaweb.cm-porto.pt/"
-        },
-        {
-          "label": "Arquivo Municipal do Porto — Declaração de nascimento de Klaus (A-PUB/2341, Porto, 1942)",
-          "url": "https://gisaweb.cm-porto.pt/"
-        },
-        {
-          "label": "Arquivo Municipal do Porto — Declaração de nascimento de Werner, «Verano» (A-PUB/2341, Porto, 1944)",
+          "label": "Arquivo Municipal do Porto — Declarações de nascimento de Karin (A-PUB/2340, 1940), Klaus (A-PUB/2341, 1942) e Werner, «Verano» (A-PUB/2341, 1944)",
           "url": "https://gisaweb.cm-porto.pt/"
         }
       ],
@@ -2172,18 +2148,10 @@
         },
         {
           "label": "Arquivo Histórico Municipal de Cascais — Hotel do Atlântico (1946)",
-          "url": "https://arquivodigital.cascais.pt/DetailsForm.aspx?id=579616"
+          "url": "https://arquivodigital.cascais.pt/xarqweb/Result.aspx?id=579616&type=PCD"
         },
         {
-          "label": "Arquivo Municipal do Porto — Declaração de nascimento de Karin (A-PUB/2340, Porto, 1940)",
-          "url": "https://gisaweb.cm-porto.pt/"
-        },
-        {
-          "label": "Arquivo Municipal do Porto — Declaração de nascimento de Klaus (A-PUB/2341, Porto, 1942)",
-          "url": "https://gisaweb.cm-porto.pt/"
-        },
-        {
-          "label": "Arquivo Municipal do Porto — Declaração de nascimento de Werner, «Verano» (A-PUB/2341, Porto, 1944)",
+          "label": "Arquivo Municipal do Porto — Declarações de nascimento de Karin (A-PUB/2340, 1940), Klaus (A-PUB/2341, 1942) e Werner, «Verano» (A-PUB/2341, 1944)",
           "url": "https://gisaweb.cm-porto.pt/"
         }
       ],
@@ -2202,7 +2170,7 @@
       "house": "abreu_coutinho",
       "generation": -1,
       "role": "Geração dos pais de Maria Rita · Casa de Abreu Coutinho (G1)",
-      "bio": "Nascimento em 1960. Filiação: João de Magalhães e Menezes de Abreu Coutinho e Maria Judite Lobo Bandeira Claudino de Morais. Do casamento com Mafalda Telles de Faria Cerveira Bastos nasceram João, António, Maria Rita e Maria Leonor. Por esta linha chegam a Maria Rita dois ramos reais: o Abreu Coutinho, até D. Afonso III, e o Lobo Bandeira, até Sancho IV de Castela. Ficha individual no Geneall.net.",
+      "bio": "Nascido em 1960. Filiação: João de Magalhães e Menezes de Abreu Coutinho e Maria Judite Lobo Bandeira Claudino de Morais. Do casamento com Mafalda Telles de Faria Cerveira Bastos nasceram João, António, Maria Rita e Maria Leonor. Por esta linha chegam a Maria Rita dois ramos reais: o Abreu Coutinho, até D. Afonso III, e o Claudino de Morais, até Sancho IV de Castela, pelo avô materno, António Claudino de Morais. Ficha individual no Geneall.net.",
       "location": "Norte de Portugal (Minho e Douro)",
       "verification": "geneall_verified",
       "isRoyal": true,
@@ -2226,7 +2194,7 @@
       "house": "abreu_coutinho",
       "generation": -1,
       "role": "Geração dos pais de Maria Rita · Casa de Cerveira Bastos (G1)",
-      "bio": "Nascimento em 1963. Filiação: Gustavo Telles de Faria Correia Bastos e Isabel Maria Reymão Nogueira Cerveira Pinto. Do casamento com João de Magalhães e Morais de Abreu Coutinho nasceram João, António, Maria Rita e Maria Leonor. Por esta linha chega a Maria Rita o ramo real Cerveira Pinto, pelos senhores de Mafra e Ericeira. Ficha individual no Geneall.net.",
+      "bio": "Nascida em 1963. Filiação: Gustavo Telles de Faria Correia Bastos e Isabel Maria Reymão Nogueira Cerveira Pinto. Do casamento com João de Magalhães e Morais de Abreu Coutinho nasceram João, António, Maria Rita e Maria Leonor. Por esta linha chega a Maria Rita o ramo real de Isabel Cerveira Pinto, que vem pela mãe desta, Maria Adelaide Malheiro Reymão Nogueira, dos senhores de Mafra e Ericeira. Ficha individual no Geneall.net.",
       "location": "Norte de Portugal (Minho e Douro)",
       "verification": "geneall_verified",
       "isRoyal": true,
@@ -2250,7 +2218,7 @@
       "house": "abreu_coutinho",
       "generation": -2,
       "role": "Geração dos avós de Maria Rita · Casa de Abreu Coutinho (G2)",
-      "bio": "Nascimento em 1931. Filiação: José de Magalhães Queiroz de Abreu Coutinho, 10.º Senhor da Casa da Fonte da Bouça, e Maria Madalena Malheiro Pereira de Castro. Do casamento com Maria Judite Lobo Bandeira Claudino de Morais nasceu João de Magalhães e Morais de Abreu Coutinho. Ascendência real registada até D. Afonso III. Ficha individual no Geneall.net.",
+      "bio": "Nascido em 1931. Filiação: José de Magalhães Queiroz de Abreu Coutinho, 10.º Senhor da Casa da Fonte da Bouça, e Maria Madalena Malheiro Pereira de Castro. Do casamento com Maria Judite Lobo Bandeira Claudino de Morais nasceu João de Magalhães e Morais de Abreu Coutinho. Ascendência real registada até D. Afonso III. Ficha individual no Geneall.net.",
       "location": "Norte de Portugal (Minho e Douro)",
       "verification": "geneall_verified",
       "isRoyal": true,
@@ -2273,8 +2241,8 @@
       "deathYear": null,
       "house": "abreu_coutinho",
       "generation": -2,
-      "role": "Geração dos avós de Maria Rita · Ramo Lobo Bandeira (G2)",
-      "bio": "Nascimento em 1935. Filiação: António Claudino de Morais e Maria Judite Lobo Bandeira. Do casamento com João de Magalhães e Menezes de Abreu Coutinho nasceu João de Magalhães e Morais de Abreu Coutinho. Ascendência real registada até Sancho IV de Castela. Ficha individual no Geneall.net.",
+      "role": "Geração dos avós de Maria Rita · Ramo Claudino de Morais e Lobo Bandeira (G2)",
+      "bio": "Nascida em 1935. Filiação: António Claudino de Morais e Maria Judite Lobo Bandeira. Do casamento com João de Magalhães e Menezes de Abreu Coutinho nasceu João de Magalhães e Morais de Abreu Coutinho. Ascendência real registada até Sancho IV de Castela, pelo pai. Ficha individual no Geneall.net.",
       "location": "Norte de Portugal (Minho e Douro)",
       "verification": "geneall_verified",
       "isRoyal": true,
@@ -2298,7 +2266,7 @@
       "house": "abreu_coutinho",
       "generation": -2,
       "role": "Geração dos avós de Maria Rita · Ramo Correia Bastos (G2)",
-      "bio": "Nascimento em 1928. Filiação: o médico Alberto Bastos da Costa e Silva e Teresa Cândida de Faria Correia Cardoso Monteiro, da Figueira da Foz. Do casamento com Isabel Maria Reymão Nogueira Cerveira Pinto nasceu Mafalda Telles de Faria Cerveira Bastos. Ficha individual no Geneall.net.",
+      "bio": "Nascido em 1928. Filiação: o médico Alberto Bastos da Costa e Silva e Teresa Cândida de Faria Correia Cardoso Monteiro, da Figueira da Foz. Do casamento com Isabel Maria Reymão Nogueira Cerveira Pinto nasceu Mafalda Telles de Faria Cerveira Bastos. Ficha individual no Geneall.net.",
       "location": "Norte de Portugal (Minho e Douro)",
       "verification": "geneall_verified",
       "isRoyal": false,
@@ -2322,7 +2290,7 @@
       "house": "abreu_coutinho",
       "generation": -2,
       "role": "Geração dos avós de Maria Rita · Ramo Cerveira Pinto (G2)",
-      "bio": "Nascimento em 1942. Filiação: o advogado e deputado João Cerveira Pinto e Maria Adelaide Malheiro Reymão Nogueira, da Casa de Mozelos. Do casamento com Gustavo Telles de Faria Correia Bastos nasceu Mafalda Telles de Faria Cerveira Bastos. Ascendência real registada até D. Afonso III, pelos senhores de Mafra e Ericeira. Ficha individual no Geneall.net.",
+      "bio": "Nascida em 1942. Filiação: o advogado e deputado João Cerveira Pinto e Maria Adelaide Malheiro Reymão Nogueira, da Casa de Mozelos. Do casamento com Gustavo Telles de Faria Correia Bastos nasceu Mafalda Telles de Faria Cerveira Bastos. Ascendência real registada até D. Afonso III, pela mãe (Reymão Nogueira) e pelos senhores de Mafra e Ericeira. Ficha individual no Geneall.net.",
       "location": "Norte de Portugal (Minho e Douro)",
       "verification": "geneall_verified",
       "isRoyal": true,
@@ -2924,7 +2892,7 @@
       "house": "abreu_coutinho",
       "generation": 0,
       "role": "Geração de Maria Rita · Casa de Abreu Coutinho e Bastos",
-      "bio": "Nascimento em 1988. Partilha com Maria Rita os pais, João de Magalhães e Morais de Abreu Coutinho e Mafalda Telles de Faria Cerveira Bastos, e com eles a mesma ascendência real registada. Ficha individual no Geneall.net.",
+      "bio": "Nascido em 1988. Partilha com Maria Rita os pais, João de Magalhães e Morais de Abreu Coutinho e Mafalda Telles de Faria Cerveira Bastos, e com eles a mesma ascendência real registada. Ficha individual no Geneall.net.",
       "location": "Portugal",
       "verification": "geneall_verified",
       "isRoyal": true,
@@ -2949,7 +2917,7 @@
       "house": "abreu_coutinho",
       "generation": 0,
       "role": "Geração de Maria Rita · Casa de Abreu Coutinho e Bastos",
-      "bio": "Nascimento em 1991. Partilha com Maria Rita os pais, João de Magalhães e Morais de Abreu Coutinho e Mafalda Telles de Faria Cerveira Bastos, e com eles a mesma ascendência real registada. Ficha individual no Geneall.net.",
+      "bio": "Nascido em 1991. Partilha com Maria Rita os pais, João de Magalhães e Morais de Abreu Coutinho e Mafalda Telles de Faria Cerveira Bastos, e com eles a mesma ascendência real registada. Ficha individual no Geneall.net.",
       "location": "Portugal",
       "verification": "geneall_verified",
       "isRoyal": true,
@@ -2974,7 +2942,7 @@
       "house": "abreu_coutinho",
       "generation": 0,
       "role": "Geração de Maria Rita · Casa de Abreu Coutinho e Bastos",
-      "bio": "Nascimento em 1998. Partilha com Maria Rita os pais, João de Magalhães e Morais de Abreu Coutinho e Mafalda Telles de Faria Cerveira Bastos, e com eles a mesma ascendência real registada. Ficha individual no Geneall.net.",
+      "bio": "Nascida em 1998. Partilha com Maria Rita os pais, João de Magalhães e Morais de Abreu Coutinho e Mafalda Telles de Faria Cerveira Bastos, e com eles a mesma ascendência real registada. Ficha individual no Geneall.net.",
       "location": "Portugal",
       "verification": "geneall_verified",
       "isRoyal": true,
@@ -3585,7 +3553,7 @@
       "isAnchor": false,
       "sources": [
         {
-          "label": "FamilySearch",
+          "label": "FamilySearch — Registo familiar Nogueira de Sousa Lopes (GXZ4-V58)",
           "url": "https://ancestors.familysearch.org/pt/GXZ4-V58/maria-manuela-nogueira-sousa-lopes-"
         }
       ],
@@ -3718,7 +3686,7 @@
       "isAnchor": false,
       "sources": [
         {
-          "label": "FamilySearch",
+          "label": "FamilySearch — Registo familiar Nogueira de Sousa Lopes (GXZ4-V58)",
           "url": "https://ancestors.familysearch.org/pt/GXZ4-V58/maria-manuela-nogueira-sousa-lopes-"
         }
       ],
@@ -3918,7 +3886,7 @@
       "house": "silva_sanches",
       "generation": -28,
       "role": "Guilherme I o Conquistador · Rei de Inglaterra e Duque da Normandia (* 1025)",
-      "bio": "Duque da Normandia que venceu a Batalha de Hastings em 1066 e se tornou o primeiro rei normando de Inglaterra. Ancestral verificado a 28 gerações de Lourenço e a 28 gerações de Maria Rita. Nascimento: Falaise, c. 1025. Óbito: Ruão, Normandia, 1087.",
+      "bio": "Duque da Normandia que venceu a Batalha de Hastings em 1066 e se tornou o primeiro rei normando de Inglaterra. Documentado no Geneall como ancestral a 28 gerações de Lourenço e a 28 gerações de Maria Rita. A linha de Lourenço passa pela filiação de D. Pedro Gil de Albuquerque, que o próprio Geneall aconselha a encarar «com sérias reservas». Nascimento: Falaise, c. 1025. Óbito: Ruão, Normandia, 1087.",
       "location": "Falaise → Ruão, Normandia",
       "verification": "geneall_verified",
       "isRoyal": true,
@@ -4018,7 +3986,7 @@
       "house": "silva_sanches",
       "generation": -21,
       "role": "Rei de Aragão e Conde de Barcelona (1267–1327)",
-      "bio": "Rei de Aragão, Valência e Conde de Barcelona ('o Justo'). Ancestral catalão-aragonês verificado a apenas 21 gerações de Lourenço pelo ramo dos Condes de Prades e Silva Sanches. Nascimento: Valência, 1267. Óbito: Barcelona, Coroa de Aragão, 1327.",
+      "bio": "Rei de Aragão, Valência e Conde de Barcelona ('o Justo'). Ancestral catalão-aragonês documentado no Geneall a apenas 21 gerações de Lourenço, pelo ramo dos Condes de Prades e Silva Sanches. A linha passa por Juana Fernandez de Prades, e o Geneall adverte que as fontes sobre os pais dela não são totalmente seguras. Nascimento: Valência, 1267. Óbito: Barcelona, Coroa de Aragão, 1327.",
       "location": "Valência → Barcelona, Coroa de Aragão",
       "verification": "geneall_verified",
       "isRoyal": true,
@@ -4893,7 +4861,7 @@
       "house": "abreu_coutinho",
       "generation": -24,
       "role": "Rei de Castela e Leão ('el Bravo', 1258–1295)",
-      "bio": "Rei de Castela e Leão (1284–1295). Ancestral comum verificado tanto de Lourenço (22 gerações) como de Maria Rita (23–24 gerações pelos ramos Lobo Bandeira e Abreu Coutinho). Nascimento: Valladolid, 1258. Óbito: Toledo, Castela, 1295.",
+      "bio": "Rei de Castela e Leão (1284–1295). Ancestral comum documentado no Geneall tanto de Lourenço (22 gerações) como de Maria Rita (23–24 gerações, pelos ramos Claudino de Morais e Abreu Coutinho). A linha de Lourenço passa pela filiação de D. Pedro Gil de Albuquerque, que o próprio Geneall aconselha a encarar «com sérias reservas». Nascimento: Valladolid, 1258. Óbito: Toledo, Castela, 1295.",
       "location": "Valladolid → Toledo, Castela",
       "verification": "geneall_verified",
       "isRoyal": true,
@@ -7913,7 +7881,7 @@
     },
     {
       "id": "g_8582",
-      "name": "Constança de Hohenstauffen, rainha da Sicília",
+      "name": "Constança de Hohenstaufen, rainha da Sicília",
       "birthYear": 1249,
       "deathYear": 1302,
       "house": "silva_sanches",

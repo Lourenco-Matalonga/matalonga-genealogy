@@ -1,4 +1,5 @@
 import { ChartGantt, Rows3 } from 'lucide-react';
+import { count } from '../domain/format';
 import { people } from '../domain/graph';
 import { ERAS, MILESTONES, eraOf } from '../domain/eras';
 import { HOUSES } from '../domain/houses';
@@ -23,7 +24,7 @@ function Scrubber() {
       <div className="scrubber__track">
         <div className="scrubber__text">
           <span>{eraOf(year).name}</span>
-          <span className="num">{born} pessoas nascidas até este ano</span>
+          <span className="num">{count(born, 'pessoa nascida', 'pessoas nascidas')} até este ano</span>
         </div>
         <input
           type="range"

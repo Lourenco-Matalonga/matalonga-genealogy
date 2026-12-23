@@ -47,7 +47,7 @@ function useKeyboard() {
         if (!useStore.getState().searchOpen) actions.dismiss();
         return;
       }
-      const typing = (e.target as Element).closest?.('input, textarea, select, [contenteditable], [role="dialog"]');
+      const typing = (e.target as Element).closest?.('input:not([type="range"]), textarea, select, [contenteditable], [role="dialog"]');
       if (typing || e.metaKey || e.ctrlKey || e.altKey) return;
       const inScrollablePanel = (e.target as Element).closest?.('.dossier, .atlas, .feed, .pathfinder');
       if (!inScrollablePanel && walk(e.key)) return e.preventDefault();

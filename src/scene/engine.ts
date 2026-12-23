@@ -43,6 +43,8 @@ const GIVEN_FROM = 0.3;
 const FULL_FROM = 0.9;
 /** Labels this close to the selected person give way to that person's relatives. */
 const HUSH_RADIUS = 140;
+/** Height of the desktop top bar: 16px of padding around its 38px tools. */
+const TOP_BAR = 70;
 const LANE_FONT = `600 13px ${SANS}`;
 
 interface Node {
@@ -706,13 +708,20 @@ export class SceneEngine {
       } else n.alpha = goal;
     }
 
-    if (!this.state.motion && !this.dirty && !settling && !morphing) return;
+    // Behind a page there is nothing to animate: draw only what changed.
+    if ((!this.state.motion || this.covered) && !this.dirty && !settling && !morphing) return;
     this.dirty = false;
     this.drawSky(dt);
-    if (this.state.view !== 'atlas' || settling || this.state.motion) this.draw();
+    this.draw();
     if (this.state.igniting) this.emitTelemetry({ x: this.width / 2, y: this.height / 2 });
     for (const f of this.afterFrame) f();
   };
+
+  /** The Atlas, or the era feed on phones, lies over the whole mesh. */
+  private get covered(): boolean {
+    const { view, chronosMode } = this.state;
+    return view === 'atlas' || (view === 'chronos' && chronosMode === 'feed' && this.mobile);
+  }
 
   private drawSky(dt: number): void {
     // The backdrop follows the camera every frame but idles at about 12 fps.
@@ -1153,12 +1162,16 @@ export class SceneEngine {
 
   // ── Labels ────────────────────────────────────────────────────────────
 
+  private isPathEnd(id: string): boolean {
+    const { pathOpen, pathA, pathB } = this.state;
+    return pathOpen && (id === pathA || id === pathB);
+  }
+
   private labelPriority(n: Node): number {
     const { person: p } = n;
     const s = this.state;
     if (p.id === s.selected || p.id === this.hovered) return 1000;
-    const ends = this.kinship ? p.id === this.kinship.from || p.id === this.kinship.to : false;
-    if (ends) return 900;
+    if (this.isPathEnd(p.id)) return 900;
     let score = n.labelAlpha > 0.4 ? 25 : 0;
     if (p.isAnchor) score += 300;
     if (this.focus.has(p.id) || this.pathNodes.has(p.id)) score += 220;
@@ -1173,7 +1186,7 @@ export class SceneEngine {
 
   /** How far a name may move from its node to find room. */
   private labelReach({ person: { id, isAnchor } }: Node): number {
-    if (this.focus.has(id) || id === this.kinship?.from || id === this.kinship?.to) return 4;
+    if (this.focus.has(id) || this.isPathEnd(id)) return 4;
     if (this.camera.k < GIVEN_FROM && (isAnchor || MONARCHS.has(id))) return 12;
     if (isAnchor || LANDMARKS.has(id)) return 3;
     if ((depthsFromLourenco.get(id) ?? 9) <= 2) return 3;
@@ -1183,7 +1196,8 @@ export class SceneEngine {
   /** Screen areas covered by floating chrome. */
   private chromeBoxes(): Box[] {
     const { state: s, width: w, height: h } = this;
-    if (s.igniting) return [[0, h - 270, this.mobile ? w : 620, h]];
+    // The title card, and «Parar» in the other corner.
+    if (s.igniting) return this.mobile ? [[0, h - 270, w, h]] : [[0, h - 270, 620, h], [w - 160, h - 96, w, h]];
     const i = this.insets();
     if (this.mobile) {
       const covered = s.dossierExpanded || (s.view === 'chronos' && s.chronosMode === 'feed' && !s.selected);
@@ -1192,7 +1206,7 @@ export class SceneEngine {
       if (s.view === 'astrolabe' && !s.selected && !s.pathOpen) boxes.push([w - ZOOM_BAR.width, h - i.bottom - ZOOM_BAR.height, w, h]);
       return boxes;
     }
-    const boxes: Box[] = [[0, 0, w, 60]];
+    const boxes: Box[] = [[0, 0, w, TOP_BAR]];
     if (s.pathOpen) boxes.push([0, 0, 400, h]);
     if (s.selected) boxes.push([w - 412, 0, w, h]);
     if (s.view === 'chronos') boxes.push([0, 0, w, 158], [0, h - 112, w, h]);
@@ -1219,7 +1233,7 @@ export class SceneEngine {
     const { state: s, camera } = this;
     const id = n.person.id;
     const chosenHere = id === s.selected || id === this.hovered;
-    const end = id === this.kinship?.from || id === this.kinship?.to;
+    const end = this.isPathEnd(id);
     const strong = chosenHere || end;
     const near = this.focus.has(id) || this.pathNodes.has(id) || (s.soloHouse !== null && n.person.house === s.soloHouse);
     if (!strong && !near) {
@@ -1230,8 +1244,9 @@ export class SceneEngine {
     }
     // Half a phone screen has no room for two full names, and the Traçador spells them out below.
     const brief = this.mobile && end && !chosenHere;
-    const full = (strong && !brief) || timeline || camera.k >= FULL_FROM;
-    const years = (strong && !brief) || timeline || (full && (!this.mobile || this.focus.has(id)));
+    const roomy = !brief && (strong || timeline);
+    const full = roomy || camera.k >= FULL_FROM;
+    const years = roomy || (full && (!this.mobile || this.focus.has(id)));
     const main = strong || n.person.isAnchor;
     return { n, text: full ? n.label : n.given, caption: years ? n.caption : '', px: main ? 14.5 : 13 };
   }
@@ -1242,7 +1257,7 @@ export class SceneEngine {
     const obstacles: Obstacle[] = [...this.chromeBoxes(), ...this.laneTags().map((t) => t.box)].map((box) => ({ box }));
     const pills = new Map<string, Pill>();
     const candidates: LabelCandidate[] = [];
-    const top = this.insets().top;
+    const { top, bottom } = this.insets();
     for (const n of this.nodes.values()) {
       const id = n.person.id;
       const p = this.project(n.at);
@@ -1258,7 +1273,7 @@ export class SceneEngine {
         );
         const chosen = id === s.selected;
         const gap = chosen || id === this.hovered ? r * 0.75 + 9 : r * 0.24 + 4;
-        const onScreen = p.x > 0 && p.x < this.width && p.y > top && p.y < this.height - this.insets().bottom;
+        const onScreen = p.x > 0 && p.x < this.width && p.y > top && p.y < this.height - bottom;
         pills.set(id, pill);
         candidates.push({
           id,
@@ -1272,7 +1287,7 @@ export class SceneEngine {
           score: this.labelPriority(n),
           anchor: n.anchor,
           reach: this.labelReach(n),
-          pinned: chosen && onScreen,
+          pinned: (chosen || this.isPathEnd(id)) && onScreen,
         });
       } else {
         n.labelAlpha = 0;
@@ -1335,8 +1350,9 @@ export class SceneEngine {
   private laneTags(): { house: HouseId; name: string; box: Box }[] {
     if (this.chronosAmount <= 0.5) return [];
     const left = this.mobile ? 10 : this.state.pathOpen ? 412 : 22;
-    const ceiling = this.insets().top + 82;
-    const floor = this.height - this.insets().bottom;
+    const i = this.insets();
+    const ceiling = i.top + 82;
+    const floor = this.height - i.bottom;
     return chronos.lanes.flatMap(({ house, top: laneTop, height }) => {
       const top = laneTop * this.camera.k + this.camera.y;
       const y = clamp(top + 15, ceiling, top + height * this.camera.k - 12);

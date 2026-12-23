@@ -33,7 +33,8 @@ export const REGIONS: Record<RegionId, Region> = {
   normandia: { id: 'normandia', name: 'Normandia', short: 'Normandia', at: [0.4, 49.3], places: /Normandia|Falaise|Domfront|Hauteville/ },
   inglaterra: { id: 'inglaterra', name: 'Inglaterra e Escócia', short: 'Inglaterra e Escócia', at: [-1.2, 52], places: /Inglaterra|Escócia|Edimburgo|Wessex|Hastings|Saxões|Londres|Yorkshire/ },
   austrasia: { id: 'austrasia', name: 'Metz e Austrásia', short: 'Metz', at: [6.2, 49.6], places: /Metz|Austrásia|Aquisgrão|Ingelheim|Jupille|Quierzy/ },
-  alemanha: { id: 'alemanha', name: 'Alemanha', short: 'Alemanha', at: [9.6, 51.6], places: /Alemanha|Sacro Império|Hohenstaufen|Suábia|Baviera|Nuremberga|Bamberga|Nimega|Germânia|Saxónia|Quedlimburgo|Altenburgo|Altdorf|Artlenburg|Everstein/ },
+  // Constança is a Hohenstaufen by name and Queen of Sicily by title: again the title places her.
+  alemanha: { id: 'alemanha', name: 'Alemanha', short: 'Alemanha', at: [9.6, 51.6], places: /Alemanha|Sacro Império|Hohenstaufen(?!, rainha da Sicília)|Suábia|Baviera|Nuremberga|Bamberga|Nimega|Germânia|Saxónia|Quedlimburgo|Altenburgo|Altdorf|Artlenburg|Everstein/ },
   italia: { id: 'italia', name: 'Itália', short: 'Itália', at: [9.2, 45.2], places: /Itália|Sicília|Apúlia|Calábria|Palermo|Mileto|Nápoles|Ancona|Lucera|Pisa|Turim/ },
   bizancio: { id: 'bizancio', name: 'Bizâncio e Levante', short: 'Bizâncio', at: [28.97, 41.01], places: /Bizâncio|Bizantin|Constantinopla|Saleph|Anatólia|Jerusalém|Acra|Cefalónia/ },
   nordicos: { id: 'nordicos', name: 'Noruega e Suécia', short: 'Escandinávia', at: [10.75, 59.91], places: /Noruega|Suécia|Ringerike|Stiklestad|Escandinávia/ },

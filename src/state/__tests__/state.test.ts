@@ -1,9 +1,9 @@
 import * as fc from 'fast-check';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ID, people } from '../../domain/graph';
 import { PRESETS } from '../../domain/presets';
 import { actions, initialState, useStore, VIEWS, type AppState } from '../store';
-import { parseUrl, toUrl } from '../url';
+import { parseUrl, startUrlSync, toUrl } from '../url';
 
 const CONTEXT = 'ctx_terrassa_matalonga';
 const state = () => useStore.getState();
@@ -32,21 +32,76 @@ describe('url state', () => {
         fc.option(fc.tuple(id, id)),
         fc.boolean(),
         (view, selected, path, royal) => {
-          const s: AppState = {
-            ...initialState,
-            view,
-            selected,
-            royal: royal && !path,
-            ...(path ? { pathOpen: true, pathA: path[0], pathB: path[1] } : {}),
-          };
+          // The Atlas has no record, path or royal line, and a path on the timeline needs the chart.
+          const s: AppState =
+            view === 'atlas'
+              ? { ...initialState, view }
+              : {
+                  ...initialState,
+                  view,
+                  selected,
+                  royal: royal && !path,
+                  ...(path ? { pathOpen: true, pathA: path[0], pathB: path[1] } : {}),
+                  ...(path && view === 'chronos' ? { chronosMode: 'chart' } : {}),
+                };
           expect({ ...initialState, ...parseUrl(toUrl(s)) }).toEqual(s);
         },
       ),
     );
   });
+  it('opens a path on the timeline as the chart, since the era feed would hide it', () => {
+    const path = `path=${ID.lourenco}..${ID.charlemagne}`;
+    expect(parseUrl(`?view=chronos&${path}`)).toMatchObject({ view: 'chronos', pathOpen: true, chronosMode: 'chart' });
+    expect(parseUrl('?view=chronos')).toEqual({ view: 'chronos' });
+    expect(parseUrl(`?${path}`)).not.toHaveProperty('chronosMode');
+  });
+  it('never opens a record, a path or the royal line over the Atlas', () => {
+    expect(parseUrl(`?view=atlas&p=${ID.dinis}`)).toEqual({ view: 'atlas' });
+    expect(parseUrl(`?view=atlas&path=${ID.lourenco}..${ID.dinis}&royal=1&verified=1`)).toEqual({ view: 'atlas', verifiedOnly: true });
+  });
   it('ignores unknown or hidden values', () => {
     expect(parseUrl('?view=nope&p=__proto__&path=x..y&royal=yes')).toEqual({});
     expect(parseUrl(`?p=${CONTEXT}&verified=1`)).toEqual({ verifiedOnly: true });
+  });
+});
+
+describe('url sync', () => {
+  afterEach(() => vi.unstubAllGlobals());
+  it('survives Safari refusing to write the address, and catches up on the next change', () => {
+    const location = { search: '', pathname: '/' };
+    let refuse = true;
+    vi.stubGlobal('window', {
+      location,
+      history: {
+        replaceState: (_: unknown, __: string, url: string) => {
+          if (refuse) throw new Error('SecurityError: more than 100 calls in 30 seconds');
+          location.search = url.slice(1);
+        },
+      },
+    });
+    const stop = startUrlSync();
+    const later = vi.fn();
+    const unsubscribe = useStore.subscribe(later);
+    expect(() => actions.select(ID.dinis)).not.toThrow();
+    expect(later).toHaveBeenCalledOnce();
+    refuse = false;
+    actions.setView('chronos');
+    expect(location.search).toBe(`?view=chronos&p=${ID.dinis}`);
+    unsubscribe();
+    stop();
+  });
+});
+
+describe('path on the timeline', () => {
+  it('always shows on the chart, whichever opens first', () => {
+    actions.openPath(ID.lourenco, ID.dinis);
+    actions.setView('chronos');
+    expect(state()).toMatchObject({ pathOpen: true, chronosMode: 'chart' });
+    useStore.setState(initialState, true);
+    actions.setView('chronos');
+    expect(state().chronosMode).toBe('feed');
+    actions.openPath(ID.lourenco, ID.dinis);
+    expect(state().chronosMode).toBe('chart');
   });
 });
 
@@ -92,6 +147,14 @@ describe('verified only', () => {
     expect(state()).toMatchObject({ verifiedOnly: true, selected: null, pathA: null, pathB: ID.lourenco });
     actions.select(CONTEXT);
     expect(state().selected).toBeNull();
+  });
+  it('closes the sheet of a record it clears, and leaves any other as it was', () => {
+    useStore.setState({ selected: CONTEXT, dossierExpanded: true });
+    actions.toggleVerified();
+    expect(state()).toMatchObject({ selected: null, dossierExpanded: false });
+    useStore.setState({ ...initialState, selected: ID.dinis, dossierExpanded: true });
+    actions.toggleVerified();
+    expect(state()).toMatchObject({ selected: ID.dinis, dossierExpanded: true });
   });
 });
 

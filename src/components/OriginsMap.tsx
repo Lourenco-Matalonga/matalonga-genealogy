@@ -4,7 +4,7 @@ import { count } from '../domain/format';
 import { people } from '../domain/graph';
 import { HOUSES } from '../domain/houses';
 import { baseName, lifespan } from '../domain/names';
-import { regionGroups, type LonLat, type RegionGroup, type RegionId } from '../domain/origins';
+import { REGIONS, regionGroups, type LonLat, type RegionGroup, type RegionId } from '../domain/origins';
 import { isVerified } from '../domain/provenance';
 import { arc, FRAMES, LAND, PINS, PORTUGAL_BORDER, PORTUGAL_PIN, project, type MapView, type Pin } from '../layout/originsMap';
 import { actions, useStore } from '../state/store';
@@ -21,6 +21,7 @@ const EDGE_LABEL: Partial<Record<RegionId, string>> = {
   nordicos: 'Escandinávia ↑',
   leste_europeu: 'Kiev e Leste →',
 };
+const inView = (region: RegionId, view: MapView): boolean => (view === 'portugal') === !!REGIONS[region].portugal;
 const pessoas = (n: number) => count(n, 'pessoa', 'pessoas');
 const pinRadius = (n: number) => 9.5 + Math.sqrt(n) * 0.65;
 
@@ -95,10 +96,14 @@ export function OriginsMap() {
   const [view, setView] = useState<MapView>('europa');
   const [chosen, setChosen] = useState<RegionId | null>(null);
   const groups = useMemo(() => regionGroups(people.filter((p) => !verifiedOnly || isVerified(p.verification))), [verifiedOnly]);
+  const show = (next: MapView) => {
+    setView(next);
+    if (chosen && !inView(chosen, next)) setChosen(null);
+  };
   const group = groups.find((g) => g.region.id === chosen);
   const home = groups.filter((g) => g.region.portugal);
   const inPortugal = home.reduce((sum, g) => sum + g.people.length, 0);
-  const shown = groups.filter((g) => (view === 'portugal') === !!g.region.portugal);
+  const shown = groups.filter((g) => inView(g.region.id, view));
   const f = FRAMES[view];
   const destination: LonLat = view === 'portugal' ? PINS.lisboa.at : PORTUGAL_PIN.at;
 
@@ -108,7 +113,7 @@ export function OriginsMap() {
         <h2 id="origins">Mapa das Origens</h2>
         <div className="segmented origins__views" role="group" aria-label="Área do mapa">
           {VIEWS.map((v) => (
-            <button key={v.id} type="button" aria-pressed={view === v.id} onClick={() => setView(v.id)}>{v.label}</button>
+            <button key={v.id} type="button" aria-pressed={view === v.id} onClick={() => show(v.id)}>{v.label}</button>
           ))}
         </div>
       </div>
@@ -121,22 +126,20 @@ export function OriginsMap() {
           <svg viewBox={`${f.x} ${f.y} ${f.w} ${f.h}`} aria-hidden="true">
             <path className="origins__land" d={LAND} />
             <path className="origins__border" d={PORTUGAL_BORDER} />
-            {groups
-              .filter((g) => (view === 'portugal') === !!g.region.portugal)
-              .flatMap(({ region, houses }) =>
-                region.id === 'lisboa'
-                  ? []
-                  : houses.map(({ house }, lane) => (
-                      <path
-                        key={`${region.id}-${house}`}
-                        className="origins__arc"
-                        data-on={chosen === region.id || undefined}
-                        data-off={(group && chosen !== region.id) || undefined}
-                        d={arc(PINS[region.id].at, destination, lane)}
-                        stroke={HOUSES[house].color}
-                      />
-                    )),
-              )}
+            {shown.flatMap(({ region, houses }) =>
+              region.id === 'lisboa'
+                ? []
+                : houses.map(({ house }, lane) => (
+                    <path
+                      key={`${region.id}-${house}`}
+                      className="origins__arc"
+                      data-on={chosen === region.id || undefined}
+                      data-off={(group && chosen !== region.id) || undefined}
+                      d={arc(PINS[region.id].at, destination, lane)}
+                      stroke={HOUSES[house].color}
+                    />
+                  )),
+            )}
             {view === 'portugal' &&
               home.map(({ region }) => {
                 const [a, b] = [project(region.at), project(PINS[region.id].at)];
@@ -170,8 +173,8 @@ export function OriginsMap() {
               name="Abrir as regiões de Portugal"
               n={inPortugal}
               color="#ECE8DF"
-              pressed={!!group?.region.portugal}
-              onClick={() => setView('portugal')}
+              pressed={false}
+              onClick={() => show('portugal')}
             />
           )}
         </div>

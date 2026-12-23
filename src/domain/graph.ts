@@ -29,6 +29,9 @@ export const ID = {
   afonsoIII: 'g_221',
   dinis: 'g_409',
   albuquerque: 'g_689',
+  /** Geneall itself advises caution about the parents of these two. */
+  pedroGil: 'g_19337',
+  juanaPrades: 'g_19339',
   guilhermeI: 'g_24',
   jaimeII: 'g_411',
   sanchoIV: 'g_396',

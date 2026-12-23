@@ -19,6 +19,9 @@ This folder is its own pnpm workspace, so run every command from here.
 What the app will not claim:
 
 - **Heritage context** (one person, one link) is never drawn or described as parentage.
+- **Geneall's own reservations** are repeated, not hidden. All of Lourenço's royal ancestry passes through one of two
+  14th-century links that Geneall advises treating with caution: the parentage of D. Pedro Gil de Albuquerque and that of
+  Juana Fernandez de Prades. The royal audit, the house page and the dossiers say so.
 - **Royal crowns** appear only where a recorded chain reaches a sovereign. The dataset flags
   7 more people as royal without holding a chain; their dossier says so. Ancestors of sovereigns with no sovereign
   above them (Santo Arnulfo, the counts of Barcelona, the dukes of Normandy and Aquitaine, El Cid, Vladimir I of Kiev) belong

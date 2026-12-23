@@ -100,6 +100,7 @@ export function Pathfinder() {
   const verifiedOnly = useStore((s) => s.verifiedOnly);
   const engine = useEngine();
   const [step, setStep] = useState(0);
+  const body = useRef<HTMLDivElement>(null);
   const chips = useRef<HTMLOListElement>(null);
   const ready = open && a && b;
   const k = useMemo(() => (ready ? findKinship(a, b, verifiedOnly) : null), [ready, a, b, verifiedOnly]);
@@ -107,6 +108,8 @@ export function Pathfinder() {
   useEffect(() => {
     setStep(0);
     chips.current?.scrollTo({ left: 0, top: 0 });
+    // The suggestions sit under the answer: choosing one brings the new answer back into view.
+    if (body.current) body.current.scrollTop = 0;
   }, [k]);
   if (!open) return null;
 
@@ -125,7 +128,7 @@ export function Pathfinder() {
           <X size={18} aria-hidden="true" />
         </button>
       </header>
-      <div className="pathfinder__body">
+      <div className="pathfinder__body" ref={body}>
         <div className="pathfinder__ends">
           <PersonField end="A" value={a} />
           <PersonField end="B" value={b} />
@@ -133,16 +136,6 @@ export function Pathfinder() {
             <ArrowDownUp size={16} aria-hidden="true" />
           </button>
         </div>
-        <ul className="presets">
-          {PRESETS.map((p) => (
-            <li key={p.label}>
-              <button type="button" aria-pressed={a === p.a && b === p.b} onClick={() => actions.openPath(p.a, p.b)}>
-                {p.label} <span>{p.note}</span>
-              </button>
-            </li>
-          ))}
-        </ul>
-
         {a && b && a === b && <p className="hint">Escolha duas pessoas diferentes.</p>}
         {ready && !k && (
           <p className="notice">
@@ -154,7 +147,7 @@ export function Pathfinder() {
             <p className="result__lede">{shortName(b)}, em relação a {shortName(a)}</p>
             <p className="result__term">{k.term}</p>
             <p className="result__bond" data-blood={k.kind === 'blood' || undefined}>{bondKind(k)}</p>
-            {bond && bond.steps.length < k.steps.length && (
+            {bond && bond.term !== k.term && bond.steps.length < k.steps.length && (
               <p className="result__also">Também {bond.term}, a {count(bond.steps.length - 1, 'ligação', 'ligações')} de distância.</p>
             )}
             <dl className="facts">
@@ -182,6 +175,11 @@ export function Pathfinder() {
               </p>
             )}
             <p className="audit" data-ok={k.audit.gaps === 0 || undefined}>{k.audit.summary}</p>
+            {k.steps.some((s) => s.link?.id === 'g_689--parent_child--g_19337' || s.link?.id === 'g_17581--parent_child--g_19339') && (
+              <p className="hint">
+                Nota do Geneall: este caminho passa por uma ligação do século XIV assinalada com reserva arquivística no próprio Geneall (D. Pedro Gil de Albuquerque ou Juana Fernández de Prades).
+              </p>
+            )}
 
             <ol className="chips" ref={chips}>
               {k.steps.map((s, i) => (
@@ -206,6 +204,16 @@ export function Pathfinder() {
             </ol>
           </div>
         )}
+
+        <ul className="presets" aria-label="Caminhos sugeridos">
+          {PRESETS.map((p) => (
+            <li key={p.label}>
+              <button type="button" aria-pressed={a === p.a && b === p.b} onClick={() => actions.openPath(p.a, p.b)}>
+                {p.label} <span>{p.note}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
       </div>
     </aside>
   );

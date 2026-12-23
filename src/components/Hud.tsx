@@ -34,7 +34,8 @@ function Minimap() {
     canvas.height = H * dpr;
     let skip = 0;
     const draw = () => {
-      if (skip++ % 3) return;
+      // In calm mode a change draws a single frame, which must not be skipped.
+      if (useStore.getState().motion && skip++ % 3) return;
       const { nodes, viewport: v } = engine.minimapData();
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, W, H);
@@ -47,6 +48,7 @@ function Minimap() {
       ctx.strokeStyle = '#ECE8DF';
       ctx.strokeRect(v.x * frame.k + frame.x, v.y * frame.k + frame.y, v.w * frame.k, v.h * frame.k);
     };
+    draw();
     engine.afterFrame.add(draw);
     return () => void engine.afterFrame.delete(draw);
   }, [engine, frame]);

@@ -63,7 +63,8 @@ export const actions = {
       view,
       igniting: false,
       legendOpen: false,
-      ...(view === 'atlas' ? { selected: null, pathOpen: false, royal: false } : {}),
+      ...(view === 'atlas' ? { selected: null, dossierExpanded: false, pathOpen: false, royal: false } : {}),
+      ...(view === 'chronos' && get().pathOpen ? { chronosMode: 'chart' } : {}),
     });
   },
   select(id: string | null) {
@@ -125,9 +126,11 @@ export const actions = {
   toggleVerified() {
     const verifiedOnly = !get().verifiedOnly;
     const s = get();
+    const selected = visible(s.selected, verifiedOnly) ? s.selected : null;
     set({
       verifiedOnly,
-      selected: visible(s.selected, verifiedOnly) ? s.selected : null,
+      selected,
+      dossierExpanded: selected !== null && s.dossierExpanded,
       pathA: visible(s.pathA, verifiedOnly) ? s.pathA : null,
       pathB: visible(s.pathB, verifiedOnly) ? s.pathB : null,
     });

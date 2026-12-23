@@ -1,4 +1,5 @@
 import { Command } from 'cmdk';
+import { X } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { ID, person } from '../domain/graph';
 import { lifespan, shortName } from '../domain/names';
@@ -53,7 +54,19 @@ function Palette() {
       className="palette panel"
       overlayClassName="palette-overlay"
     >
-      <Command.Input value={query} onValueChange={setQuery} placeholder="Nome, lugar, ano ou ID" />
+      <div className="palette__head">
+        <Command.Input value={query} onValueChange={setQuery} placeholder="Nome, lugar, ano ou ID" />
+        <button
+          type="button"
+          className="icon-button"
+          aria-label="Fechar pesquisa"
+          onClick={() => actions.setSearch(false)}
+          // Otherwise the palette takes Enter and opens the highlighted person.
+          onKeyDown={(e) => { if (e.key === 'Enter') e.stopPropagation(); }}
+        >
+          <X size={18} aria-hidden="true" />
+        </button>
+      </div>
       <Command.List>
         <Command.Empty>Ninguém corresponde a «{query}».</Command.Empty>
         {found.length > 0 && (

@@ -54,8 +54,9 @@ export function TopBar() {
         <button
           type="button"
           className="toggle toggle--motion"
-          aria-label={motion ? 'Movimento ligado. Mudar para calmo' : 'Modo calmo ligado. Retomar movimento'}
-          title={motion ? 'Parar o movimento (M)' : 'Retomar o movimento (M)'}
+          aria-label="Modo calmo"
+          title={motion ? 'Ativar modo calmo (M)' : 'Desativar modo calmo (M)'}
+          aria-pressed={!motion}
           onClick={actions.toggleMotion}
         >
           {motion ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}

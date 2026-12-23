@@ -106,7 +106,7 @@ export function RoyalAudit() {
         </table>
       </div>
 
-      <h2>Convergências verificadas</h2>
+      <h2>Convergências documentadas</h2>
       <ol className="audit-card__convergences">
         {[closest, second].map((c) => (
           <li key={c.ancestor}>
@@ -130,6 +130,11 @@ export function RoyalAudit() {
       <p className="hint">
         Valores calculados a partir das ligações registadas nesta base de dados. Um avô sem coroa não tem aqui uma cadeia até um
         monarca, o que não prova que ela não exista.
+      </p>
+      <p className="hint">
+        Na linha paterna de Lourenço, o próprio Geneall pede cautela em duas filiações do século XIV: a de {shortName(ID.pedroGil)},
+        que aconselha a encarar «com sérias reservas», e a de {shortName(ID.juanaPrades)}, cujas fontes não considera totalmente
+        seguras. Toda a ascendência real de Lourenço aqui registada passa por uma destas duas ligações.
       </p>
     </section>
   );
