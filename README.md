@@ -1,6 +1,6 @@
 # Arquivo Matalonga · Malha Genealógica
 
-An interactive genealogy of 384 people and 476 links, from 580 to 2025. The interface is in European Portuguese.
+An interactive genealogy of 384 people and 477 links, from 580 to 2025. The interface is in European Portuguese.
 
     pnpm install
     pnpm dev         # local development
@@ -20,11 +20,12 @@ This folder is its own pnpm workspace, so run every command from here.
 What the app will not claim:
 
 - **Heritage context** (one person, one link) is never drawn or described as parentage.
-- **Geneall's own reservations** are repeated, not hidden. All of Lourenço's royal ancestry passes through one of two
-  14th-century links that Geneall advises treating with caution: the parentage of D. Pedro Gil de Albuquerque and that of
-  Juana Fernandez de Prades. The royal audit, the house page and the dossiers say so.
-  Scholarship is harsher: Braamcamp Freire (*Brasões da Sala de Sintra*, II, pp. 219–238) calls the letter behind the first a
-  forgery, and FMG *Medieval Lands* lists no Juana among the count of Prades' children. Read his royal line as unproven tradition.
+- **Doubtful parentages** are drawn dashed, counted apart and left out of "verified only" (`disputed` in the data, reasons in
+  `src/domain/disputed.ts`). All of Lourenço's recorded royal ancestry depends on them; Maria Rita's does not. Parish registers
+  prove his Sanches line from 1629 to 1802. Nothing found links António Sanches of Tancos to Vila Viçosa. Above that, Braamcamp
+  Freire (*Brasões da Sala de Sintra*, II, pp. 219–238) calls the letter behind D. Pedro Gil de Albuquerque a forgery, the
+  earliest statement found that Maria Gil was his daughter dates from 1890, and FMG *Medieval Lands* lists no Juana among the
+  count of Prades' children. Read the line as unproven tradition.
 - **Royal crowns** appear only where a recorded chain reaches a sovereign. The dataset flags
   7 more people as royal without holding a chain; their dossier says so. Ancestors of sovereigns with no sovereign
   above them (Santo Arnulfo, the counts of Barcelona, the dukes of Normandy and Aquitaine, El Cid, Vladimir I of Kiev) belong

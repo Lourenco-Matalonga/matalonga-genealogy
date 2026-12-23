@@ -39,7 +39,7 @@ export function RoyalAudit() {
       <p className="audit-card__verdict">
         <strong>Maria Rita</strong> tem maior amplitude e densidade de ascendência real ({mariaRita.royalGrandparents} de{' '}
         {mariaRita.grandparents.length} avós), enquanto <strong>Lourenço</strong> está {nearestGap} a {mostAhead} gerações mais
-        próximo dos monarcas na sua linha direta, mas só se for verdadeira uma de duas filiações contestadas do século XIV.
+        próximo dos monarcas na sua linha direta, mas essa linha não está provada: assenta em várias filiações duvidosas.
       </p>
 
       <div className="audit-card__scroll">
@@ -131,19 +131,29 @@ export function RoyalAudit() {
         Valores calculados a partir das ligações registadas nesta base de dados. Um avô sem coroa não tem aqui uma cadeia até um
         monarca, o que não prova que ela não exista.
       </p>
+      <h2>O que está provado na linha de Lourenço</h2>
       <p className="hint">
-        Na linha paterna de Lourenço, o próprio Geneall pede cautela em duas filiações do século XIV: a de {shortName(ID.pedroGil)},
-        que aconselha a encarar «com sérias reservas», e a de {shortName(ID.juanaPrades)}, cujas fontes não considera totalmente
-        seguras. Toda a ascendência real de Lourenço aqui registada passa por uma destas duas ligações.
+        <strong>De 1629 a 1802, com documentos.</strong> Os livros paroquiais de Ribafeita, no Arquivo Distrital de Viseu, provam
+        cada geração, de António Sanches da Veiga ao ministro Júlio Gomes da Silva Sanches. Os assentos estão nas fontes de cada ficha.
       </p>
       <p className="hint">
-        A bibliografia consultada é mais severa. Em{' '}
+        <strong>De Tancos para Vila Viçosa, sem prova.</strong> O casamento de 1629 diz que os pais do noivo moravam em Tancos. O
+        batismo de 1580 em Vila Viçosa é de um António, filho de um Francisco Sanches, mas nada mostra que seja a mesma pessoa.
+      </p>
+      <p className="hint">
+        <strong>De Vila Viçosa para Albuquerque, provavelmente falsa.</strong> Em{' '}
         <a href="https://archive.org/details/brasesdasaladesi02braa" target="_blank" rel="noreferrer">«Brasões da Sala de Sintra»</a>{' '}
-        (vol. II, pp. 219–238), Braamcamp Freire duvida que Pedro Gil tenha existido como filho de D. João Afonso e declara falsa a
-        carta que o legitimava: datada de 1389, chama-lhe vassalo da casa do infante D. Pedro, que só nasceu em 1392. Quanto a Juana, a{' '}
+        (vol. II, pp. 219–238), Braamcamp Freire declara falsa a carta que legitimava {shortName(ID.pedroGil)}: datada de 1389,
+        chama-lhe vassalo da casa do infante D. Pedro, que só nasceu em 1392. O cronista{' '}
+        <a href="https://archive.org/details/bub_gb_9-s97PAswgsC" target="_blank" rel="noreferrer">Ayala</a> dá a D. João Afonso um
+        só filho legítimo, Martín Gil, e um bastardo, Diego Alfonso. E a ligação de Pedro Gil aos Sanches, pela filha Maria Gil, só a
+        encontrámos afirmada em 1890, sem documento.
+      </p>
+      <p className="hint">
+        <strong>A Casa de Prades, sem apoio.</strong> A{' '}
         <a href="https://fmg.ac/Projects/MedLands/ARAGON%20&%20CATALONIA.htm" target="_blank" rel="noreferrer">Medieval Lands</a>{' '}
-        não regista nenhuma filha com esse nome entre os filhos de Juan, conde de Prades. A ascendência real de Lourenço deve, por
-        isso, ler-se como tradição genealógica por provar. A de Maria Rita não depende destas ligações.
+        não regista {shortName(ID.juanaPrades)} entre os filhos de Juan, conde de Prades. Toda a ascendência real de Lourenço aqui
+        registada depende destas ligações e deve ler-se como tradição. A de Maria Rita não passa por nenhuma delas.
       </p>
     </section>
   );

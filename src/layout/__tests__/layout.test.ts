@@ -97,7 +97,7 @@ describe('astrolabe layout', () => {
     const turn = (a: Point, b: Point, c: Point) => Math.sign((b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x));
     for (const [i, l] of lines.entries())
       for (const m of lines.slice(i + 1)) {
-        if (l.target === m.target || l.source === m.target || l.target === m.source) continue;
+        if (l.source === m.source || l.target === m.target || l.source === m.target || l.target === m.source) continue;
         const [a, b, c, d] = [at(l.source), at(l.target), at(m.source), at(m.target)];
         expect(turn(a, b, c) !== turn(a, b, d) && turn(c, d, a) !== turn(c, d, b), `${l.id} × ${m.id}`).toBe(false);
       }
@@ -200,7 +200,7 @@ describe('lines of descent on the astrolabe', () => {
       if (key.includes(',')) families.set(key, (families.get(key) ?? new Set()).add(target));
     }
     const large = [...families].filter(([, children]) => children.size > 1);
-    expect(large.length).toBe(8);
+    expect(large.length).toBe(9);
     expect(large.map(([, children]) => children.size)).toContain(9);
     for (const [key, children] of large) {
       const [a, b] = key.split(',') as [string, string];

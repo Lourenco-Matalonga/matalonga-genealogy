@@ -5,7 +5,7 @@
     "earliestYear": 580,
     "latestYear": 2025,
     "totalPeople": 384,
-    "totalLinks": 476,
+    "totalLinks": 477,
     "convergenceAncestorId": "g_221",
     "closestConvergenceId": "g_689",
     "anchorId": "g_4140463",
@@ -243,7 +243,7 @@
       "house": "silva_sanches",
       "generation": -2,
       "role": "Avó paterna · Farmacêutica e herdeira da linhagem real Silva Sanches",
-      "bio": "Nascida em 1920, falecida em 1990. Farmacêutica registada no Sindicato Nacional dos Farmacêuticos. Filha do Coronel Álvaro Duarte da Silva Sanches (Presidente da Câmara de Arganil) e de Arminda das Neves Alves Caetano (irmã de Marcelo Caetano). Transmite a descendência real documentada no Geneall de D. Dinis, Jaime II de Aragão, D. Afonso III, D. Afonso Henriques, Guilherme I o Conquistador, Fernando I de Leão e Castela, Hugo Capeto e Carlos Magno, a que se juntam Frederico I Barbarossa, Aleixo I Comneno, Alfredo, o Grande, o Cid, Vladimir I de Kiev, Olavo II da Noruega, Henrique I, o Passarinheiro, Rogério II da Sicília e Haroldo II de Inglaterra. O próprio Geneall pede cautela em duas ligações do século XIV por onde essa descendência passa: a filiação de D. Pedro Gil de Albuquerque e a de Juana Fernandez de Prades. Documentada em «Os Sanches de Vila Viçosa» (p. 122).",
+      "bio": "Nascida em 1920, falecida em 1990. Farmacêutica registada no Sindicato Nacional dos Farmacêuticos. Filha do Coronel Álvaro Duarte da Silva Sanches (Presidente da Câmara de Arganil) e de Arminda das Neves Alves Caetano (irmã de Marcelo Caetano). Transmite a descendência real documentada no Geneall de D. Dinis, Jaime II de Aragão, D. Afonso III, D. Afonso Henriques, Guilherme I o Conquistador, Fernando I de Leão e Castela, Hugo Capeto e Carlos Magno, a que se juntam Frederico I Barbarossa, Aleixo I Comneno, Alfredo, o Grande, o Cid, Vladimir I de Kiev, Olavo II da Noruega, Henrique I, o Passarinheiro, Rogério II da Sicília e Haroldo II de Inglaterra. Essa descendência não está provada: falha na passagem de Vila Viçosa para Tancos, por volta de 1580, e na ligação aos senhores de Albuquerque e à casa de Prades, nos séculos XIV e XV. Documentada em «Os Sanches de Vila Viçosa» (p. 122).",
       "location": "Arganil / Lisboa, Portugal",
       "verification": "geneall_verified",
       "isRoyal": true,
@@ -1021,7 +1021,7 @@
       "house": "silva_sanches",
       "generation": -7,
       "role": "Ministro do Reino, Presidente da Câmara dos Deputados e Par do Reino",
-      "bio": "Nascido em 1802 em Gumiei (Viseu), falecido em 1866 em Lisboa. Combatente liberal na Ilha Terceira, deputado, Ministro do Reino no governo de Sá da Bandeira, Presidente da Câmara dos Deputados, Conselheiro de Estado e Par do Reino (1853). A sua viúva recebeu o título de 1.ª Condessa de Silva Sanches em 1871. Nascimento: Ribafeita, Viseu, 1802. Óbito: Lisboa, 1866.",
+      "bio": "Nascido a 3 de janeiro de 1802 no Casal, Ribafeita (Viseu), e batizado a 12, falecido em 1866 em Lisboa. Combatente liberal na Ilha Terceira, deputado, Ministro do Reino no governo de Sá da Bandeira, Presidente da Câmara dos Deputados, Conselheiro de Estado e Par do Reino (1853). A sua viúva recebeu o título de 1.ª Condessa de Silva Sanches em 1871. Nascimento: Ribafeita, Viseu, 1802. Óbito: Lisboa, 1866. O assento de batismo corrige as biografias que o dão nascido em Gumiei ou em 1803.",
       "location": "Ribafeita, Viseu → Lisboa, Portugal",
       "verification": "geneall_verified",
       "isRoyal": true,
@@ -1035,6 +1035,10 @@
         {
           "label": "Wikipédia",
           "url": "https://pt.wikipedia.org/wiki/J%C3%BAlio_Gomes_da_Silva_Sanches"
+        },
+        {
+          "label": "Batismo, Ribafeita, 12.01.1802, f. 214 (imagem 215)",
+          "url": "https://digitarq.arquivos.pt/fileViewer/b2796c861f6c40a2a325b9c50d3713f7?isRepresentation=false"
         }
       ],
       "tags": [
@@ -1075,7 +1079,7 @@
       "house": "silva_sanches",
       "generation": -8,
       "role": "Proprietário em Ribafeita, Viseu (G8 · Silva Sanches)",
-      "bio": "Filho de José Gomes da Silva Sanches e de Maria Teresa de Oliveira, foi batizado em 1762 no Casal de Gumiei, Ribafeita, Viseu. Foi proprietário. Casou em Ribafeita, Viseu, com Páscoa Maria de Jesus Machado da Rocha. Pai de Júlio Gomes da Silva Sanches (1802–1866, ministro) e de Maria Rosa Machado Sanches da Rocha. Documentado em «Os Sanches de Vila Viçosa» (p. 117).",
+      "bio": "Filho de José Gomes da Silva Sanches e de Maria Teresa de Oliveira, foi batizado em Ribafeita a 7 de março de 1762, num assento que nomeia os quatro avós. Foi proprietário. Casou em Ribafeita, a 17 de julho de 1785, com Páscoa Maria de Jesus Machado da Rocha. Pai de Júlio Gomes da Silva Sanches (1802–1866, ministro) e de Maria Rosa Machado Sanches da Rocha. Documentado em «Os Sanches de Vila Viçosa» (p. 117).",
       "location": "Casal de Gumiei, Ribafeita, Viseu, Portugal",
       "verification": "geneall_verified",
       "isRoyal": true,
@@ -1085,6 +1089,14 @@
         {
           "label": "Perfil Geneall.net",
           "url": "https://geneall.net/pt/nome/32372/manuel-gomes-da-silva-sanches/"
+        },
+        {
+          "label": "Batismo, Ribafeita, 07.03.1762, f. 77 (imagem 82)",
+          "url": "https://digitarq.arquivos.pt/fileViewer/9ea6a699e54846ad80a3aec1e90f11c2?isRepresentation=false"
+        },
+        {
+          "label": "Casamento, Ribafeita, 17.07.1785, f. 68 (imagem 70)",
+          "url": "https://digitarq.arquivos.pt/fileViewer/3d81335bbe9b439e9147599e67296f6f?isRepresentation=false"
         }
       ],
       "tags": [
@@ -1099,7 +1111,7 @@
       "house": "silva_sanches",
       "generation": -9,
       "role": "Ramo Silva Sanches · Ribafeita, Viseu (G9)",
-      "bio": "Nascido em 1700 no Casal de Gumiei, Ribafeita, Viseu, filho de José João da Rocha e de Maria Gomes Sanches. Casou com Maria Teresa de Oliveira. Pai de Manuel Gomes da Silva Sanches. Documentado em «Os Sanches de Vila Viçosa» (p. 115).",
+      "bio": "Batizado em Ribafeita a 24 de setembro de 1700, filho de José João da Rocha e de Maria Gomes Sanches, de Gumiei. Casou com Maria Teresa de Oliveira. Pai de Manuel Gomes da Silva Sanches. Documentado em «Os Sanches de Vila Viçosa» (p. 115).",
       "location": "Casal de Gumiei, Ribafeita, Viseu, Portugal",
       "verification": "geneall_verified",
       "isRoyal": true,
@@ -1109,6 +1121,10 @@
         {
           "label": "Perfil Geneall.net",
           "url": "https://geneall.net/pt/nome/32370/jose-gomes-da-silva-sanches/"
+        },
+        {
+          "label": "Batismo, Ribafeita, 24.09.1700 (imagem 117)",
+          "url": "https://digitarq.arquivos.pt/fileViewer/b08e7ac8eccd49f4b5a27f5e5f273c74?isRepresentation=false"
         }
       ],
       "tags": [
@@ -1123,7 +1139,7 @@
       "house": "silva_sanches",
       "generation": -10,
       "role": "Ramo Silva Sanches · Ribafeita, Viseu (G10)",
-      "bio": "Nascida c. 1670 em Gumiei, Ribafeita, Viseu, filha de Manuel Sanches e de Maria Rodrigues Gomes. Casou em 1696, em Ribafeita, Viseu, com José João da Rocha. Mãe de José Gomes da Silva Sanches. Morreu em 1750. Documentada em «Os Sanches de Vila Viçosa» (p. 115).",
+      "bio": "Nascida c. 1670 em Gumiei, Ribafeita, Viseu, filha de Manuel Sanches e de Maria Rodrigues Gomes. Casou a 30 de abril de 1696, em Ribafeita, com José João da Rocha. Mãe de José Gomes da Silva Sanches. Morreu em Gumiei, viúva, a 27 de novembro de 1750, com testamento. Documentada em «Os Sanches de Vila Viçosa» (p. 115).",
       "location": "Gumiei, Ribafeita, Viseu, Portugal",
       "verification": "geneall_verified",
       "isRoyal": true,
@@ -1133,6 +1149,14 @@
         {
           "label": "Perfil Geneall.net",
           "url": "https://geneall.net/pt/nome/32368/maria-gomes-sanches/"
+        },
+        {
+          "label": "Casamento, Ribafeita, 30.04.1696 (imagem 198)",
+          "url": "https://digitarq.arquivos.pt/fileViewer/b08e7ac8eccd49f4b5a27f5e5f273c74?isRepresentation=false"
+        },
+        {
+          "label": "Óbito, Ribafeita, 27.11.1750 (imagem 98)",
+          "url": "https://digitarq.arquivos.pt/fileViewer/810d18a246314ef698df327ff3e4ae94?isRepresentation=false"
         }
       ],
       "tags": [
@@ -1147,7 +1171,7 @@
       "house": "silva_sanches",
       "generation": -11,
       "role": "Ramo Silva Sanches · Ribafeita, Viseu (G11)",
-      "bio": "Filho de António Sanches da Veiga e de Beatriz Rodrigues, foi batizado em 1640 em Gumiei, Ribafeita, Viseu. Casou em 1668, em Ribafeita, Viseu, com Maria Rodrigues Gomes. Pai de Maria Gomes Sanches. O Geneall indica óbito em 1668, o ano do casamento, em conflito com o nascimento aproximado da filha (c. 1670), pelo que a data de óbito permanece incerta. Documentado em «Os Sanches de Vila Viçosa» (p. 115).",
+      "bio": "Filho de António Sanches da Veiga e de Beatriz Rodrigues, foi batizado em Ribafeita a 9 de dezembro de 1640; os pais moravam em Gumiei. Casou a 31 de maio de 1668, em Ribafeita, com Maria Rodrigues Gomes. Pai de Maria Gomes Sanches. O Geneall indica óbito em 1668, o ano do casamento, em conflito com o nascimento aproximado da filha (c. 1670), pelo que essa data não é de fiar; já tinha morrido quando a filha casou, em abril de 1696. Documentado em «Os Sanches de Vila Viçosa» (p. 115).",
       "location": "Gumiei, Ribafeita, Viseu, Portugal",
       "verification": "geneall_verified",
       "isRoyal": true,
@@ -1157,6 +1181,10 @@
         {
           "label": "Perfil Geneall.net",
           "url": "https://geneall.net/pt/nome/32366/manuel-sanches/"
+        },
+        {
+          "label": "Batismo, 09.12.1640 (imagem 4), e casamento, 31.05.1668 (imagem 96), Ribafeita",
+          "url": "https://digitarq.arquivos.pt/fileViewer/67e9d5626f95456a89fc68efb5bc8ac3?isRepresentation=false"
         }
       ],
       "tags": [
@@ -1171,7 +1199,7 @@
       "house": "silva_sanches",
       "generation": -12,
       "role": "Ramo Silva Sanches · Lourosa e Ribafeita (G12)",
-      "bio": "Nascido c. 1605 em Lourosa, São Miguel do Mato, Vouzela, filho de António Sanches e de Isabel Pires da Veiga. Viveu em Lourosa. Casou em 1629, em Ribafeita, Viseu, com Beatriz Rodrigues. Pai de Manuel Sanches. Morreu em 1651 no Casal de Gumiei, Ribafeita, Viseu. Documentado em «Os Sanches de Vila Viçosa» (p. 114).",
+      "bio": "Nascido c. 1605, filho de António Sanches e de Isabel Pires da Veiga, moradores em Tancos. Quando casou, a 15 de janeiro de 1629, em Ribafeita, com Beatriz Rodrigues, morava em Lourosa, São Miguel do Mato; o assento pede ainda os pregões «de sua terra», pelo que não seria natural dali. Pai de Manuel Sanches. Morreu em Gumiei a 15 de março de 1651. Referido em «Os Sanches de Vila Viçosa» (p. 114).",
       "location": "Lourosa, São Miguel do Mato, Vouzela → Casal de Gumiei, Ribafeita, Viseu, Portugal",
       "verification": "geneall_verified",
       "isRoyal": true,
@@ -1181,6 +1209,14 @@
         {
           "label": "Perfil Geneall.net",
           "url": "https://geneall.net/pt/nome/32364/antonio-sanches-da-veiga/"
+        },
+        {
+          "label": "Casamento, Ribafeita, 15.01.1629 (imagens 115 e 116)",
+          "url": "https://digitarq.arquivos.pt/fileViewer/26833995376148c888e782fce29af7cf?isRepresentation=false"
+        },
+        {
+          "label": "Óbito, Ribafeita, 15.03.1651 (imagem 126)",
+          "url": "https://digitarq.arquivos.pt/fileViewer/67e9d5626f95456a89fc68efb5bc8ac3?isRepresentation=false"
         }
       ],
       "tags": [
@@ -1194,9 +1230,9 @@
       "deathYear": null,
       "house": "silva_sanches",
       "generation": -13,
-      "role": "Ramo Silva Sanches · Vila Viçosa e Tancos (G13)",
-      "bio": "Nascido em 1580 em Vila Viçosa, Évora, filho de Francisco Sanches e de Maria Dias. Viveu em Tancos, Vila Nova da Barquinha. Casou com Isabel Pires da Veiga. Pai de António Sanches da Veiga. Documentado em «Os Sanches de Vila Viçosa» (p. 114).",
-      "location": "Vila Viçosa, Évora, Portugal",
+      "role": "Ramo Silva Sanches · Tancos (G13)",
+      "bio": "Viveu em Tancos, Vila Nova da Barquinha, com a mulher, Isabel Pires da Veiga, e já tinha morrido em janeiro de 1629, segundo o assento de casamento do filho, António Sanches da Veiga. O Geneall identifica-o com o António batizado em Vila Viçosa a 27 de janeiro de 1580, filho de Francisco Sanches, mas nenhum documento encontrado liga os dois: o assento de 1629 não fala de Vila Viçosa. Referido em «Os Sanches de Vila Viçosa» (p. 114).",
+      "location": "Tancos, Vila Nova da Barquinha, Portugal",
       "verification": "geneall_verified",
       "isRoyal": true,
       "isConvergence": false,
@@ -1205,6 +1241,14 @@
         {
           "label": "Perfil Geneall.net",
           "url": "https://geneall.net/pt/nome/32362/antonio-sanches/"
+        },
+        {
+          "label": "Casamento do filho, Ribafeita, 15.01.1629 (imagens 115 e 116)",
+          "url": "https://digitarq.arquivos.pt/fileViewer/26833995376148c888e782fce29af7cf?isRepresentation=false"
+        },
+        {
+          "label": "Batismo de 1580, Conceição de Vila Viçosa, f. 156 (imagem 169)",
+          "url": "https://digitarq.arquivos.pt/fileViewer/7ee6bf55ef734764b170aacb7a0c4ffe?isRepresentation=false"
         }
       ],
       "tags": [
@@ -1219,7 +1263,7 @@
       "house": "silva_sanches",
       "generation": -14,
       "role": "Prelado do Convento de Santo Agostinho de Vila Viçosa (G14 · Silva Sanches)",
-      "bio": "Nascido c. 1545, filho de Manuel Pires e de Catarina Álvares Sanches. Casou com Maria Dias. Pai de António Sanches. Depois de enviuvar, foi prelado do Convento de Santo Agostinho, em Vila Viçosa; outros linhagistas referem que foi frade graciano. Documentado em «Os Sanches de Vila Viçosa» (p. 113).",
+      "bio": "Nascido c. 1545, filho de Manuel Pires e de Catarina Álvares Sanches. Casou com Maria Dias. Pai de António Sanches. Depois de enviuvar, foi prelado do Convento de Santo Agostinho, em Vila Viçosa; outros linhagistas referem que foi frade graciano. Documentado em «Os Sanches de Vila Viçosa» (p. 113). O batismo de um António, filho de Francisco Sanches e de Maria (o padre esqueceu o apelido), está no registo da Conceição de Vila Viçosa, a 27 de janeiro de 1580. Nada prova que seja o António Sanches de Tancos.",
       "location": "Vila Viçosa, Évora, Portugal",
       "verification": "geneall_verified",
       "isRoyal": true,
@@ -1229,6 +1273,10 @@
         {
           "label": "Perfil Geneall.net",
           "url": "https://geneall.net/pt/nome/32360/francisco-sanches/"
+        },
+        {
+          "label": "Batismos, Conceição de Vila Viçosa, f. 156 (imagem 169)",
+          "url": "https://digitarq.arquivos.pt/fileViewer/7ee6bf55ef734764b170aacb7a0c4ffe?isRepresentation=false"
         }
       ],
       "tags": [
@@ -1267,7 +1315,7 @@
       "house": "silva_sanches",
       "generation": -16,
       "role": "Cavaleiro da Ordem de Santiago · Fundador do ramo de Vila Viçosa (G16 · Silva Sanches)",
-      "bio": "Nascido c. 1460 em Albuquerque, Castela, filho de D. Pedro Alvarez Sanchez e de D. Maria Gil de Prades. Foi cavaleiro da Ordem de Santiago. Segundo o Geneall, matou em desafronta da sua honra uma pessoa da nobreza e passou a Portugal, fixando-se em Vila Viçosa sob a proteção do duque de Bragança D. Jaime. Acompanhou o duque ao Norte de África, na conquista de Azamor (1513). Casou com Catarina (ou Guiomar) de Landim. Pai de Catarina Álvares Sanches. Morreu em Vila Viçosa. Jaz na Igreja de Santa Maria do Castelo, em Vila Viçosa. Documentado em «Os Sanches de Vila Viçosa» (p. 10).",
+      "bio": "Nascido c. 1460 em Albuquerque, Castela, filho de D. Pedro Alvarez Sanchez e de D. Maria Gil de Prades. Foi cavaleiro da Ordem de Santiago. Segundo a tradição, publicada pelo visconde de Sanches de Baena em 1872 sem citar documento, matou em desafronta da sua honra uma pessoa da nobreza e passou a Portugal, fixando-se em Vila Viçosa sob a proteção do duque de Bragança D. Jaime. Acompanhou o duque ao Norte de África, na conquista de Azamor (1513). Casou com Catarina (ou Guiomar) de Landim. Pai de Catarina Álvares Sanches. Morreu em Vila Viçosa. Jaz na Igreja de Santa Maria do Castelo, em Vila Viçosa. Documentado em «Os Sanches de Vila Viçosa» (p. 10). Um registo de armas de 1613, resumido por Sanches de Baena, já o nomeia como filho de Pedro Álvares Sanches. As datas são aproximadas e podem estar recuadas várias décadas.",
       "location": "Albuquerque, Castela → Vila Viçosa, Portugal",
       "verification": "geneall_verified",
       "isRoyal": true,
@@ -1277,6 +1325,10 @@
         {
           "label": "Perfil Geneall.net",
           "url": "https://geneall.net/pt/nome/31813/d-gil-alvarez-sanchez/"
+        },
+        {
+          "label": "Sanches de Baena, «Archivo Heraldico-Genealogico», 1872, n.º 2149 e p. CLIX",
+          "url": "https://archive.org/details/archivo-heraldico-genealogico-contendo-n"
         }
       ],
       "tags": [
@@ -1291,7 +1343,7 @@
       "house": "silva_sanches",
       "generation": -17,
       "role": "Ramo Prades · Elo entre Albuquerque e Silva Sanches (G17)",
-      "bio": "Nascida c. 1420, filha de D. Pedro Gil de Albuquerque e de Juana Fernandez de Prades. Casou com D. Pedro Alvarez Sanchez. Mãe de D. Gil Alvarez Sanchez. Alguns autores chamam-lhe Maria Gil de Paredes; o Geneall considera Prades o nome original, em Aragão. Documentada em «Os Sanches de Vila Viçosa» (p. 9).",
+      "bio": "Nascida c. 1420, filha de D. Pedro Gil de Albuquerque e de Juana Fernandez de Prades. Casou com D. Pedro Alvarez Sanchez. Mãe de D. Gil Alvarez Sanchez. Alguns autores chamam-lhe Maria Gil de Paredes; o Geneall considera Prades o nome original, em Aragão. Referida em «Os Sanches de Vila Viçosa» (p. 9). Esta filiação não está provada. A menção mais antiga que encontrámos à mulher de Pedro Álvares Sanches como filha de Pedro Gil é de 1890, na «Resenha das Famílias Titulares», que não cita documento.",
       "location": "Albuquerque, Castela",
       "verification": "geneall_verified",
       "isRoyal": true,
@@ -1301,6 +1353,10 @@
         {
           "label": "Perfil Geneall.net",
           "url": "https://geneall.net/pt/nome/31810/d-maria-gil-de-prades/"
+        },
+        {
+          "label": "«Resenha das Famílias Titulares», t. II, 1890, p. 198 (sem documento citado)",
+          "url": "https://archive.org/details/resenhadasfamili02silvuoft"
         }
       ],
       "tags": [
@@ -1315,7 +1371,7 @@
       "house": "silva_sanches",
       "generation": -18,
       "role": "Filho do 6.º Senhor de Albuquerque · Filiação debatida (G18 · Albuquerque)",
-      "bio": "Nascido c. 1350, filho de D. João Afonso de Albuquerque, 6.º Senhor de Albuquerque. Casou com Maria Gil de Jaques e com Juana Fernandez de Prades. Pai de D. Maria Gil de Prades. A sua filiação é contestada por alguns autores, com destaque para Braamcamp Freire e o Marquês de São Payo, e defendida por outros; o próprio Geneall aconselha que esta ascendência seja encarada com sérias reservas. Em «Brasões da Sala de Sintra» (vol. II, pp. 219–238), Braamcamp Freire duvida que este filho tenha existido e declara falsa a carta de legitimação que o sustentava: datada de 1389, di-lo vassalo da casa do infante D. Pedro, nascido só em 1392. Referido em «Armas e Troféus» (1963, p. 9) e em «Mouzinho de Albuquerque» (vol. I, p. 81).",
+      "bio": "Nascido c. 1350, filho de D. João Afonso de Albuquerque, 6.º Senhor de Albuquerque. Casou com Maria Gil de Jaques e com Juana Fernandez de Prades. Pai de D. Maria Gil de Prades. A sua filiação é contestada por alguns autores, com destaque para Braamcamp Freire e o Marquês de São Payo, e defendida por outros; o próprio Geneall aconselha que esta ascendência seja encarada com sérias reservas. Em «Brasões da Sala de Sintra» (vol. II, pp. 219–238), Braamcamp Freire duvida que este filho tenha existido e declara falsa a carta de legitimação que o sustentava: datada de 1389, di-lo vassalo da casa do infante D. Pedro, nascido só em 1392. Referido em «Armas e Troféus» (1963, p. 9) e em «Mouzinho de Albuquerque» (vol. I, p. 81). O cronista Pero López de Ayala, em 1353, diz que D. João Afonso não tinha outro filho legítimo além de Martín Gil, e nomeia um bastardo, Diego Alfonso; não menciona Pedro Gil. A cópia da carta em Madrid (Real Academia de la Historia, D-16, f. 85v) é da mão de Luis de Salazar, tirada da Torre do Tombo, e por isso não serve de prova independente.",
       "location": "Portugal / Península Ibérica",
       "verification": "geneall_verified",
       "isRoyal": true,
@@ -1329,6 +1385,14 @@
         {
           "label": "Braamcamp Freire, «Brasões da Sala de Sintra», vol. II, pp. 219–238 (contesta a filiação)",
           "url": "https://archive.org/details/brasesdasaladesi02braa"
+        },
+        {
+          "label": "Ayala, «Crónica del rey don Pedro», ano 1353 (só Martín Gil e Diego Alfonso)",
+          "url": "https://archive.org/details/bub_gb_9-s97PAswgsC"
+        },
+        {
+          "label": "Índice de la Colección Salazar y Castro, n.º 20828 (cópia da carta)",
+          "url": "https://archive.org/details/salazary-castro-22-nov-2016"
         }
       ],
       "tags": [
@@ -6551,7 +6615,7 @@
       "house": "silva_sanches",
       "generation": -8,
       "role": "Ramo Machado da Rocha · Ribafeita, Viseu (G8)",
-      "bio": "Nascida c. 1755 em Ribafeita, Viseu. Casou em Ribafeita, Viseu, com Manuel Gomes da Silva Sanches. Mãe de Maria Rosa Machado Sanches da Rocha. Documentada em «Os Sanches de Vila Viçosa» (p. 117).",
+      "bio": "Nascida c. 1755 em Ribafeita, Viseu. Era do Casal, filha de Manuel Machado e de Rosa Maria. Casou em Ribafeita, a 17 de julho de 1785, com Manuel Gomes da Silva Sanches. Mãe de Maria Rosa Machado Sanches da Rocha. Documentada em «Os Sanches de Vila Viçosa» (p. 117).",
       "location": "Ribafeita, Viseu, Portugal",
       "verification": "geneall_verified",
       "isRoyal": false,
@@ -6561,6 +6625,10 @@
         {
           "label": "Perfil Geneall.net",
           "url": "https://geneall.net/pt/nome/32373/pascoa-maria-de-jesus-machado-da-rocha/"
+        },
+        {
+          "label": "Casamento, Ribafeita, 17.07.1785, f. 68 (imagem 70)",
+          "url": "https://digitarq.arquivos.pt/fileViewer/3d81335bbe9b439e9147599e67296f6f?isRepresentation=false"
         }
       ],
       "tags": [
@@ -6609,6 +6677,10 @@
         {
           "label": "Perfil Geneall.net",
           "url": "https://geneall.net/pt/nome/32369/jose-joao-da-rocha/"
+        },
+        {
+          "label": "Casamento, Ribafeita, 30.04.1696 (imagem 198)",
+          "url": "https://digitarq.arquivos.pt/fileViewer/b08e7ac8eccd49f4b5a27f5e5f273c74?isRepresentation=false"
         }
       ],
       "tags": [
@@ -7665,6 +7737,10 @@
         {
           "label": "Perfil Geneall.net",
           "url": "https://geneall.net/pt/nome/32365/beatriz-rodrigues/"
+        },
+        {
+          "label": "Casamento, Ribafeita, 15.01.1629 (imagens 115 e 116)",
+          "url": "https://digitarq.arquivos.pt/fileViewer/26833995376148c888e782fce29af7cf?isRepresentation=false"
         }
       ],
       "tags": [
@@ -10180,7 +10256,15 @@
       "target": "p_julio_liberal_minister",
       "type": "parent_child",
       "label": "Pai",
-      "verification": "verified"
+      "verification": "archival_verified"
+    },
+    {
+      "id": "g_32373--parent_child--p_julio_liberal_minister",
+      "source": "g_32373",
+      "target": "p_julio_liberal_minister",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "archival_verified"
     },
     {
       "id": "g_32376--sibling--p_julio_liberal_minister",
@@ -10212,7 +10296,7 @@
       "target": "g_32372",
       "type": "parent_child",
       "label": "Linha real direta",
-      "verification": "verified"
+      "verification": "archival_verified"
     },
     {
       "id": "g_32368--parent_child--g_32370",
@@ -10220,7 +10304,7 @@
       "target": "g_32370",
       "type": "parent_child",
       "label": "Linha real direta",
-      "verification": "verified"
+      "verification": "archival_verified"
     },
     {
       "id": "g_32366--parent_child--g_32368",
@@ -10228,7 +10312,7 @@
       "target": "g_32368",
       "type": "parent_child",
       "label": "Linha real direta",
-      "verification": "verified"
+      "verification": "archival_verified"
     },
     {
       "id": "g_32364--parent_child--g_32366",
@@ -10236,7 +10320,7 @@
       "target": "g_32366",
       "type": "parent_child",
       "label": "Linha real direta",
-      "verification": "verified"
+      "verification": "archival_verified"
     },
     {
       "id": "g_32362--parent_child--g_32364",
@@ -10244,7 +10328,7 @@
       "target": "g_32364",
       "type": "parent_child",
       "label": "Linha real direta",
-      "verification": "verified"
+      "verification": "archival_verified"
     },
     {
       "id": "g_32360--parent_child--g_32362",
@@ -10252,7 +10336,7 @@
       "target": "g_32362",
       "type": "parent_child",
       "label": "Linha real direta",
-      "verification": "verified"
+      "verification": "disputed"
     },
     {
       "id": "g_31817--parent_child--g_32360",
@@ -10284,7 +10368,7 @@
       "target": "g_31810",
       "type": "parent_child",
       "label": "Linha real direta",
-      "verification": "verified"
+      "verification": "disputed"
     },
     {
       "id": "g_689--parent_child--g_19337",
@@ -11548,7 +11632,7 @@
       "target": "g_31810",
       "type": "parent_child",
       "label": "Linha real (Aragão)",
-      "verification": "verified"
+      "verification": "disputed"
     },
     {
       "id": "g_17581--parent_child--g_19339",
@@ -12732,7 +12816,7 @@
       "target": "g_32362",
       "type": "parent_child",
       "label": "Mãe",
-      "verification": "geneall_verified"
+      "verification": "disputed"
     },
     {
       "id": "g_32363--parent_child--g_32364",
@@ -12740,7 +12824,7 @@
       "target": "g_32364",
       "type": "parent_child",
       "label": "Mãe",
-      "verification": "geneall_verified"
+      "verification": "archival_verified"
     },
     {
       "id": "g_4154621--parent_child--g_32365",
@@ -12764,7 +12848,7 @@
       "target": "g_32366",
       "type": "parent_child",
       "label": "Mãe",
-      "verification": "geneall_verified"
+      "verification": "archival_verified"
     },
     {
       "id": "g_4154623--parent_child--g_32367",
@@ -12788,7 +12872,7 @@
       "target": "g_32368",
       "type": "parent_child",
       "label": "Mãe",
-      "verification": "geneall_verified"
+      "verification": "archival_verified"
     },
     {
       "id": "g_1138021--parent_child--g_32369",
@@ -12812,7 +12896,7 @@
       "target": "g_32370",
       "type": "parent_child",
       "label": "Pai",
-      "verification": "geneall_verified"
+      "verification": "archival_verified"
     },
     {
       "id": "g_32371--parent_child--g_32372",
@@ -12820,7 +12904,7 @@
       "target": "g_32372",
       "type": "parent_child",
       "label": "Mãe",
-      "verification": "geneall_verified"
+      "verification": "archival_verified"
     },
     {
       "id": "g_32373--parent_child--g_32376",

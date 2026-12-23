@@ -1,6 +1,6 @@
 import { ChevronUp, Crosshair, Route, X } from 'lucide-react';
 import { useEffect, useRef, type CSSProperties, type PointerEvent } from 'react';
-import { crossesDisputed, DISPUTED_NOTE } from '../domain/disputed';
+import { disputedNote } from '../domain/disputed';
 import { ID, isPresumedLiving, person, related, siblingsOf, neighbors, recheckedLinks, auditDate } from '../domain/graph';
 import { count, longDate } from '../domain/format';
 import { quickSteps } from '../domain/family';
@@ -29,7 +29,7 @@ function Relations({ title, list, contested }: { title: string; list: Person[]; 
               <HouseMark house={p.house} size={16} />
               <span>
                 {shortName(p.id)}
-                {contested?.has(p.id) && <small className="relations__contested">filiação contestada</small>}
+                {contested?.has(p.id) && <small className="relations__contested">filiação duvidosa</small>}
               </span>
               <span className="num">{p.birthYear ?? '–'}</span>
             </button>
@@ -207,9 +207,9 @@ export function Dossier() {
           <section className="dossier__section">
             <h3>Integridade da cadeia desde Lourenço</h3>
             <p className="audit" data-ok={(chain.audit.gaps === 0 && chain.audit.disputed === 0) || undefined}>{chain.audit.summary}</p>
-            {crossesDisputed(chain.steps) && (
+            {disputedNote(chain.steps) && (
               <p className="hint">
-                {DISPUTED_NOTE}
+                {disputedNote(chain.steps)}
               </p>
             )}
           </section>

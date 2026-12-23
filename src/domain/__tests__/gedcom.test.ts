@@ -115,10 +115,10 @@ describe('GEDCOM contents', () => {
   it('holds everyone, and leaves heritage context out when only verified entries are asked for', () => {
     expect(count(all, 'INDI')).toBe(384);
     expect(count(verified, 'INDI')).toBe(383);
-    // The count of Prades has no other child here, so without the contested one he has no family.
-    expect(count(verified, 'FAM')).toBe(count(all, 'FAM') - 1);
-    expect(FILES[0][1]).toContain('Filiação contestada');
-    expect(FILES[1][1]).not.toContain('Filiação contestada');
+    // Three couples or parents have no other child here than the doubtful one, so they lose their family.
+    expect(count(verified, 'FAM')).toBe(count(all, 'FAM') - 3);
+    expect(FILES[0][1]).toContain('Filiação duvidosa');
+    expect(FILES[1][1]).not.toContain('Filiação duvidosa');
     expect(FILES[0][1]).toContain('\n1 ASSO @');
     expect(FILES[1][1]).not.toContain('ASSO');
     for (const p of people.filter((x) => !isVerified(x.verification))) {

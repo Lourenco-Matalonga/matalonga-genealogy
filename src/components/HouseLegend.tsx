@@ -11,7 +11,7 @@ import { HouseMark } from './ui';
 const LINKS = [
   ['descent', 'Progenitor → filho'],
   ['marriage', 'Casamento (dupla hélice)'],
-  ['disputed', 'Filiação contestada'],
+  ['disputed', 'Filiação duvidosa'],
   ['sibling', 'Irmãos'],
   ['heritage', 'Contexto histórico'],
   ['royal', 'Via real'],

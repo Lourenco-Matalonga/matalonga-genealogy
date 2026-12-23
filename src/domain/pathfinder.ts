@@ -119,7 +119,7 @@ const TIER_SHORT: Record<LinkTier, string> = {
   geneall_verified: 'Geneall',
   archival_verified: 'arquivo',
   heritage_context: 'contexto histórico',
-  disputed: 'contestada',
+  disputed: 'duvidosa',
 };
 
 function auditChain(chain: readonly Link[]): ChainAudit {
@@ -138,7 +138,7 @@ function auditChain(chain: readonly Link[]): ChainAudit {
       : [
           `${verified}/${chain.length} ligações verificadas`,
           ...(breakdown ? [breakdown] : []),
-          ...(disputed ? [`${disputed} ${disputed === 1 ? 'contestada' : 'contestadas'}`] : []),
+          ...(disputed ? [`${disputed} ${disputed === 1 ? 'duvidosa' : 'duvidosas'}`] : []),
           `${gaps} ${gaps === 1 ? 'lacuna' : 'lacunas'} por verificar`,
         ].join(' · ');
   return { total: chain.length, verified, gaps, disputed, byTier, summary };

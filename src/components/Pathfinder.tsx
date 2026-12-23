@@ -1,6 +1,6 @@
 import { ArrowDownUp, X } from 'lucide-react';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
-import { crossesDisputed, DISPUTED_NOTE } from '../domain/disputed';
+import { disputedNote } from '../domain/disputed';
 import { count } from '../domain/format';
 import { person, type Relation } from '../domain/graph';
 import { shortName } from '../domain/names';
@@ -140,7 +140,7 @@ export function Pathfinder() {
         {a && b && a === b && <p className="hint">Escolha duas pessoas diferentes.</p>}
         {ready && !k && (
           <p className="notice">
-            Nenhum caminho verificado une estas duas pessoas.{verifiedOnly && ' Desligue «Apenas verificados» para incluir o contexto histórico e as filiações contestadas.'}
+            Nenhum caminho verificado une estas duas pessoas.{verifiedOnly && ' Desligue «Apenas verificados» para incluir o contexto histórico e as filiações duvidosas.'}
           </p>
         )}
         {k && k.kind !== 'self' && a && b && (
@@ -176,9 +176,9 @@ export function Pathfinder() {
               </p>
             )}
             <p className="audit" data-ok={(k.audit.gaps === 0 && k.audit.disputed === 0) || undefined}>{k.audit.summary}</p>
-            {crossesDisputed(k.steps) && (
+            {disputedNote(k.steps) && (
               <p className="hint">
-                {DISPUTED_NOTE}
+                {disputedNote(k.steps)}
               </p>
             )}
 

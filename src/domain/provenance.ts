@@ -23,7 +23,7 @@ export const TIER_INFO: Record<LinkTier, TierInfo> & Record<Tier, { rim: string 
     label: 'Verificado em arquivo',
     short: 'Arquivo',
     rim: 'Contorno em cantos',
-    detail: 'Consta de um jornal oficial, de uma associação comercial ou de um registo institucional.',
+    detail: 'Consta de um registo paroquial, de um jornal oficial ou de um registo institucional.',
   },
   heritage_context: {
     label: 'Contexto histórico',
@@ -32,9 +32,9 @@ export const TIER_INFO: Record<LinkTier, TierInfo> & Record<Tier, { rim: string 
     detail: 'Apenas contexto de origem histórica. Não é filiação direta comprovada.',
   },
   disputed: {
-    label: 'Filiação contestada',
-    short: 'Contestada',
-    detail: 'O Geneall publica esta filiação com reservas. A bibliografia rejeita-a ou não a apoia.',
+    label: 'Filiação duvidosa',
+    short: 'Duvidosa',
+    detail: 'O Geneall publica esta filiação, mas nenhum documento encontrado a prova, ou a bibliografia rejeita-a.',
   },
 };
 
