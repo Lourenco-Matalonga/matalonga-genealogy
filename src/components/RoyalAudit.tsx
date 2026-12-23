@@ -137,6 +137,13 @@ export function RoyalAudit() {
         cada geração, de António Sanches da Veiga ao ministro Júlio Gomes da Silva Sanches. Os assentos estão nas fontes de cada ficha.
       </p>
       <p className="hint">
+        <strong>Depois de 1802, só em parte.</strong> Lourenço descende da irmã do ministro, Maria Rosa. Um livro de 1899, escrito por
+        um neto dela,{' '}
+        <a href="https://archive.org/details/pombeirodabeiram00fria" target="_blank" rel="noreferrer">«Pombeiro da Beira»</a>,
+        confirma-a a ela e à filha Maria José. Daí até ao Coronel Álvaro, só o Geneall o afirma: faltam os livros paroquiais de
+        Arganil, que não conseguimos consultar.
+      </p>
+      <p className="hint">
         <strong>De Tancos para Vila Viçosa, sem prova.</strong> O casamento de 1629 diz que os pais do noivo moravam em Tancos. O
         batismo de 1580 em Vila Viçosa é de um António, filho de um Francisco Sanches, mas nada mostra que seja a mesma pessoa.
       </p>

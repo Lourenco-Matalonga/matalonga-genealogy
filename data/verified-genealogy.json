@@ -744,7 +744,7 @@
       "house": "silva_sanches",
       "generation": -6,
       "role": "Ramo Silva Sanches · Descendência de D. Dinis (G6)",
-      "bio": "Nascida c. 1820, filha de Bernardo António Pais da Rocha e de Maria Rosa Machado Sanches da Rocha. Casou com Manuel Gomes da Silva. Mãe de Júlio Gomes da Silva Sanches. Documentada em «Os Sanches de Vila Viçosa» (p. 119).",
+      "bio": "Nascida c. 1820, filha de Bernardo António Pais da Rocha e de Maria Rosa Machado Sanches da Rocha. Casou com Manuel Gomes da Silva. Mãe de Júlio Gomes da Silva Sanches. Documentada em «Os Sanches de Vila Viçosa» (p. 119). O livro «Pombeiro da Beira» (1899) confirma os pais e diz que teve descendência, mas não nomeia o marido. Coloca-a antes da irmã Ana, nascida em 1816, pelo que pode ser anterior a 1820.",
       "location": "Arganil, Beira, Portugal",
       "verification": "geneall_verified",
       "isRoyal": true,
@@ -754,6 +754,10 @@
         {
           "label": "Perfil Geneall.net",
           "url": "https://geneall.net/pt/nome/32378/maria-jose-sanches-da-rocha/"
+        },
+        {
+          "label": "Visconde de Sanches de Frias, «Pombeiro da Beira», 1899, pp. XV–XVI",
+          "url": "https://archive.org/details/pombeirodabeiram00fria"
         }
       ],
       "tags": [
@@ -1050,13 +1054,13 @@
     {
       "id": "g_32376",
       "name": "Maria Rosa Machado Sanches da Rocha",
-      "birthYear": 1800,
-      "deathYear": null,
+      "birthYear": 1789,
+      "deathYear": 1853,
       "house": "silva_sanches",
       "generation": -7,
       "role": "Ramo Silva Sanches · Ribafeita, Viseu (G7)",
-      "bio": "Nascida c. 1800, filha de Manuel Gomes da Silva Sanches e de Páscoa Maria de Jesus Machado da Rocha. Irmã de Júlio Gomes da Silva Sanches, ministro do Reino e presidente da Câmara dos Deputados. Casou com Bernardo António Pais da Rocha. Mãe de Maria José Sanches da Rocha. Documentada em «Os Sanches de Vila Viçosa» (p. 119).",
-      "location": "Ribafeita, Viseu, Portugal",
+      "bio": "Natural do Casal de Gumiei, Ribafeita, filha de Manuel Gomes da Silva Sanches e de Páscoa Maria de Jesus Machado da Rocha. É provavelmente a Maria batizada a 27 de dezembro de 1789. Irmã de Júlio Gomes da Silva Sanches, ministro do Reino e presidente da Câmara dos Deputados. Casou com Bernardo António Pais da Rocha. Mãe de Maria José Sanches da Rocha. Morreu em Pombeiro da Beira a 12 de dezembro de 1853. Um neto seu, o visconde de Sanches de Frias, publicou esta família em 1899. Documentada em «Os Sanches de Vila Viçosa» (p. 119).",
+      "location": "Casal de Gumiei, Ribafeita, Viseu → Pombeiro da Beira, Arganil, Portugal",
       "verification": "geneall_verified",
       "isRoyal": true,
       "isConvergence": false,
@@ -1065,6 +1069,14 @@
         {
           "label": "Perfil Geneall.net",
           "url": "https://geneall.net/pt/nome/32376/maria-rosa-machado-sanches-da-rocha/"
+        },
+        {
+          "label": "Visconde de Sanches de Frias, «Pombeiro da Beira», 1899, pp. XV–XVI",
+          "url": "https://archive.org/details/pombeirodabeiram00fria"
+        },
+        {
+          "label": "Batismo de Maria, Ribafeita, 27.12.1789, f. 56 (imagem 57)",
+          "url": "https://digitarq.arquivos.pt/fileViewer/b2796c861f6c40a2a325b9c50d3713f7?isRepresentation=false"
         }
       ],
       "tags": [
@@ -6542,12 +6554,12 @@
     {
       "id": "g_32377",
       "name": "Bernardo António Pais da Rocha",
-      "birthYear": 1800,
+      "birthYear": 1786,
       "deathYear": 1830,
       "house": "silva_sanches",
       "generation": -7,
       "role": "Alferes de Milícias · Monteiro-mor da Casa Real (G7 · Silva Sanches)",
-      "bio": "Nascido c. 1800 em Abraveses, Viseu, filho de Manuel Machado da Rocha e de Rosa Maria Simões. Foi alferes de Milícias e monteiro-mor da Casa Real. Casou com Maria Rosa Machado Sanches da Rocha. Pai de Maria José Sanches da Rocha. Morreu em 1830 em Pombeiro da Beira, Arganil. Documentado em «Os Sanches de Vila Viçosa» (p. 119).",
+      "bio": "Natural de Abraveses, Viseu. É provavelmente o Bernardo nascido a 29 de junho de 1786, filho do cirurgião José Pais e de Maria Rosa, do Casal de Gumiei, e nesse caso primo direito da mulher. O Geneall dá-lhe como pais Manuel Machado e Rosa Maria, que eram os avós maternos desse Bernardo. Foi alferes de Milícias e monteiro-mor da Casa Real. Casou com Maria Rosa Machado Sanches da Rocha. Pai de Maria José Sanches da Rocha. Morreu em Pombeiro da Beira, Arganil, a 8 de agosto de 1830, da queda de um cavalo. Documentado em «Os Sanches de Vila Viçosa» (p. 119).",
       "location": "Abraveses, Viseu → Pombeiro da Beira, Arganil, Portugal",
       "verification": "geneall_verified",
       "isRoyal": false,
@@ -6557,6 +6569,14 @@
         {
           "label": "Perfil Geneall.net",
           "url": "https://geneall.net/pt/nome/32377/bernardo-antonio-pais-da-rocha/"
+        },
+        {
+          "label": "Visconde de Sanches de Frias, «Pombeiro da Beira», 1899, pp. XV–XVI",
+          "url": "https://archive.org/details/pombeirodabeiram00fria"
+        },
+        {
+          "label": "Batismo de Bernardo, Sé de Viseu, 10.07.1786, f. 75 (imagens 76 e 77)",
+          "url": "https://digitarq.arquivos.pt/fileViewer/cf16ca37a16643ff972ffa6bd5ac97ae?isRepresentation=false"
         }
       ],
       "tags": [
@@ -6569,9 +6589,9 @@
       "birthYear": null,
       "deathYear": null,
       "house": "silva_sanches",
-      "generation": -8,
-      "role": "Ramo Pais da Rocha · Ribafeita, Viseu (G8)",
-      "bio": "Nascido no Casal de Gumiei, Ribafeita, Viseu. Casou com Rosa Maria Simões. Pai de Bernardo António Pais da Rocha. Ficha individual no Geneall.net.",
+      "generation": -9,
+      "role": "Ramo Machado da Rocha · Ribafeita, Viseu (G9)",
+      "bio": "Natural do Casal de Gumiei, Ribafeita, Viseu, filho de Manuel Simões e de Catarina Francisca. Casou com Rosa Maria. Pai de Páscoa Maria de Jesus Machado da Rocha e de Maria Rosa, casada em 1784 com José Pais, de Abraveses. O Geneall dá-o como pai de Bernardo António Pais da Rocha, mas os assentos mostram que era, com toda a probabilidade, o avô materno.",
       "location": "Casal de Gumiei, Ribafeita, Viseu, Portugal",
       "verification": "geneall_verified",
       "isRoyal": false,
@@ -6581,6 +6601,10 @@
         {
           "label": "Perfil Geneall.net",
           "url": "https://geneall.net/pt/nome/1524343/manuel-machado-da-rocha/"
+        },
+        {
+          "label": "Casamentos das filhas, Ribafeita, 1784 (imagem 67) e 1785 (imagem 70)",
+          "url": "https://digitarq.arquivos.pt/fileViewer/3d81335bbe9b439e9147599e67296f6f?isRepresentation=false"
         }
       ],
       "tags": [
@@ -6593,9 +6617,9 @@
       "birthYear": null,
       "deathYear": null,
       "house": "silva_sanches",
-      "generation": -8,
-      "role": "Ramo Pais da Rocha · Ribafeita, Viseu (G8)",
-      "bio": "Nascida no Casal de Gumiei, Ribafeita, Viseu. Casou com Manuel Machado da Rocha. Mãe de Bernardo António Pais da Rocha. Ficha individual no Geneall.net.",
+      "generation": -9,
+      "role": "Ramo Machado da Rocha · Ribafeita, Viseu (G9)",
+      "bio": "Natural do Casal de Gumiei, Ribafeita, Viseu, filha de Manuel João da Rocha e de Maria Álvares. Casou com Manuel Machado. Mãe de Páscoa Maria de Jesus Machado da Rocha e de Maria Rosa, casada em 1784 com José Pais, de Abraveses. Os assentos chamam-lhe só Rosa Maria; Simões era o apelido do sogro.",
       "location": "Casal de Gumiei, Ribafeita, Viseu, Portugal",
       "verification": "geneall_verified",
       "isRoyal": false,
@@ -6605,6 +6629,10 @@
         {
           "label": "Perfil Geneall.net",
           "url": "https://geneall.net/pt/nome/1523646/rosa-maria-simoes/"
+        },
+        {
+          "label": "Casamentos das filhas, Ribafeita, 1784 (imagem 67) e 1785 (imagem 70)",
+          "url": "https://digitarq.arquivos.pt/fileViewer/3d81335bbe9b439e9147599e67296f6f?isRepresentation=false"
         }
       ],
       "tags": [
@@ -12919,20 +12947,20 @@
       "verification": "geneall_verified"
     },
     {
-      "id": "g_1524343--parent_child--g_32377",
+      "id": "g_1524343--parent_child--g_32373",
       "source": "g_1524343",
-      "target": "g_32377",
+      "target": "g_32373",
       "type": "parent_child",
       "label": "Pai",
-      "verification": "geneall_verified"
+      "verification": "archival_verified"
     },
     {
-      "id": "g_1523646--parent_child--g_32377",
+      "id": "g_1523646--parent_child--g_32373",
       "source": "g_1523646",
-      "target": "g_32377",
+      "target": "g_32373",
       "type": "parent_child",
       "label": "Mãe",
-      "verification": "geneall_verified"
+      "verification": "archival_verified"
     },
     {
       "id": "g_32377--parent_child--g_32378",

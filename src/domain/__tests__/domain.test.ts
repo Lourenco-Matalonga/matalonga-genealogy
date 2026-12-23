@@ -219,7 +219,7 @@ describe('provenance', () => {
   });
   it('lists only real parent links in the live parentage audit', () => {
     const parentLinks = new Set(links.filter((l) => l.type === 'parent_child').map((l) => l.id));
-    expect(recheckedLinks.size).toBe(345);
+    expect(recheckedLinks.size).toBe(343);
     for (const id of recheckedLinks) expect(parentLinks.has(id), id).toBe(true);
   });
 });
@@ -627,6 +627,11 @@ describe('disputed parentages', () => {
       expect(links.find((l) => l.id === `${line[i]}--parent_child--${child}`)?.verification, child).toBe('archival_verified');
       expect(person(child).sources.some((s) => s.url.startsWith('https://digitarq.arquivos.pt/')), child).toBe(true);
     }
+  });
+  it('follow the registers, not Geneall, on whose parents Manuel Machado and Rosa Maria were', () => {
+    // The 1785 marriage names them as Páscoa's parents; a 1786 baptism makes them a Bernardo's maternal grandparents.
+    const childrenOf = (id: string) => links.filter((l) => l.type === 'parent_child' && l.source === id).map((l) => l.target);
+    for (const id of ['g_1524343', 'g_1523646']) expect(childrenOf(id), id).toEqual(['g_32373']);
   });
   it('leave no blood path when only verified links count', () => {
     const verified = findKinship(ID.lourenco, ID.charlemagne, true);
