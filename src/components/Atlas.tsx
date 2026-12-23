@@ -101,7 +101,9 @@ export function Atlas() {
     [id, verifiedOnly],
   );
   const memberIds = useMemo(() => new Set(members.map((p) => p.id)), [members]);
-  const houseLinks = links.filter((l) => memberIds.has(l.source) || memberIds.has(l.target));
+  const houseLinks = links.filter(
+    (l) => (memberIds.has(l.source) || memberIds.has(l.target)) && (!verifiedOnly || isVerified(l.verification)),
+  );
   const rechecked = houseLinks.filter((l) => recheckedLinks.has(l.id)).length;
   const years = members.map((p) => p.birthYear).filter((y): y is number => y !== null);
   const needle = fold(query);

@@ -48,12 +48,13 @@ const printed = (verifiedOnly: boolean) => people.filter((p) => !verifiedOnly ||
 /** Title of the printed monograph. */
 export function PrintCover() {
   const verifiedOnly = useStore((s) => s.verifiedOnly);
+  const shown = links.filter((l) => !verifiedOnly || isVerified(l.verification));
   return (
     <header className="print-cover only-print">
       <h1>Arquivo Matalonga</h1>
       <p>
-        Monografia familiar, {FIRST_YEAR}–{LAST_YEAR}. {count(printed(verifiedOnly).length, 'pessoa', 'pessoas')} e {links.filter((l) => !verifiedOnly || isVerified(l.verification)).length} ligações,
-        com {recheckedLinks.size} filiações confrontadas com o Geneall em {longDate(auditDate)}.
+        Monografia familiar, {FIRST_YEAR}–{LAST_YEAR}. {count(printed(verifiedOnly).length, 'pessoa', 'pessoas')} e {shown.length} ligações,
+        com {shown.filter((l) => recheckedLinks.has(l.id)).length} filiações confrontadas com o Geneall em {longDate(auditDate)}.
       </p>
     </header>
   );

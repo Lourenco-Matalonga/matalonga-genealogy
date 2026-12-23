@@ -35,7 +35,7 @@ const AtlasFailed = () => (
 function walk(key: string): boolean {
   const { selected, verifiedOnly } = useStore.getState();
   if (!selected) return false;
-  const lateral = [...siblingsOf(selected), ...related(selected, 'spouse')];
+  const lateral = [...siblingsOf(selected, verifiedOnly), ...related(selected, 'spouse')];
   const options = {
     ArrowUp: related(selected, 'parent', verifiedOnly),
     ArrowDown: related(selected, 'child', verifiedOnly),

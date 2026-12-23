@@ -91,7 +91,10 @@ export function Dossier() {
   const shares = ancestralShares(id, verifiedOnly);
   const chain = id === ID.lourenco ? null : findKinship(ID.lourenco, id, verifiedOnly);
   const bond = id === ID.lourenco ? null : closestBond(ID.lourenco, id, verifiedOnly);
-  const royal = royalStatus(id);
+  const royal = royalStatus(id, verifiedOnly);
+  const onlyByDoubt = verifiedOnly && royal !== 'recorded' && royalStatus(id) === 'recorded';
+  const surely = new Set(siblingsOf(id, true).map((s) => s.id));
+  const doubtfulSiblings = new Set(siblingsOf(id).flatMap((s) => (surely.has(s.id) ? [] : [s.id])));
   const contestedParent = neighbors(id).some((n) => n.relation === 'parent' && n.link.verification === 'disputed');
   const rechecked = !contestedParent && neighbors(id).some((n) => n.relation === 'parent' && recheckedLinks.has(n.link.id));
   const contested = new Set(neighbors(id).flatMap((n) => (n.link.verification === 'disputed' ? [n.id] : [])));
@@ -180,7 +183,12 @@ export function Dossier() {
         )}
 
         <p className="dossier__bio">{p.bio}</p>
-        {royal === 'claimed' && (
+        {onlyByDoubt && (
+          <p className="hint">
+            A ascendência real registada passa por filiações duvidosas, que o filtro «Verificados» exclui. Por isso não se desenha coroa.
+          </p>
+        )}
+        {royal === 'claimed' && !onlyByDoubt && (
           <p className="notice">
             Os dados de origem assinalam aqui ascendência real, mas esta base de dados não contém uma cadeia que a demonstre. Por isso não se desenha coroa.
           </p>
@@ -195,7 +203,7 @@ export function Dossier() {
         <Relations title="Pais" list={related(id, 'parent')} contested={contested} />
         <Relations title="Cônjuge" list={related(id, 'spouse')} />
         <Relations title="Filhos" list={related(id, 'child')} contested={contested} />
-        <Relations title="Irmãos" list={siblingsOf(id)} />
+        <Relations title="Irmãos" list={siblingsOf(id)} contested={doubtfulSiblings} />
         <Relations title="Contexto histórico" list={related(id, 'heritage')} />
 
         <section className="dossier__section">

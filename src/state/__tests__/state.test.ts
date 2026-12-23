@@ -1,7 +1,7 @@
 import * as fc from 'fast-check';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ID, people } from '../../domain/graph';
-import { PRESETS } from '../../domain/presets';
+import { presets } from '../../domain/presets';
 import { actions, initialState, useStore, VIEWS, type AppState } from '../store';
 import { parseUrl, startUrlSync, titleFor, toUrl } from '../url';
 
@@ -322,7 +322,7 @@ describe('verified only', () => {
 
 describe('path presets', () => {
   it('stay reachable by shared link with only verified links shown', () => {
-    for (const { a, b, label } of PRESETS)
+    for (const { a, b, label } of presets(false))
       expect(parseUrl(`?path=${a}..${b}&verified=1`), label).toMatchObject({ pathOpen: true, pathA: a, pathB: b });
   });
 });

@@ -42,7 +42,7 @@ const at = (id: string): number => lourencoLine.indexOf(id);
 const born = (id: string): number => person(id).birthYear!;
 const closest = royalAudit.convergences[0]!;
 const CARDS: { index: number; card: TitleCard }[] = [
-  { index: 0, card: { year: 580, title: 'Santo Arnulfo de Metz', subtitle: 'O antepassado mais recuado desta malha' } },
+  { index: 0, card: { year: 580, title: 'Santo Arnulfo de Metz', subtitle: 'O antepassado mais recuado desta malha, segundo o Geneall' } },
   { index: at(ID.charlesMartel), card: { year: 690, title: 'Carlos Martel', subtitle: 'Vencedor de Poitiers em 732' } },
   { index: at(ID.charlemagne), card: { year: 747, title: 'Carlos Magno', subtitle: 'Imperador em Aquisgrão' } },
   { index: generationOnTrunk(ID.rollo), card: { year: 845, title: 'Wifredo e Rollo', subtitle: 'Barcelona, Normandia e Alfredo, o Grande em Wessex juntam-se à malha' } },
@@ -50,10 +50,11 @@ const CARDS: { index: number; card: TitleCard }[] = [
   { index: generationOnTrunk(ID.guilhermeI), card: { year: 1025, title: 'Guilherme I, o Conquistador', subtitle: 'Inglaterra, Bizâncio (Aleixo I), El Cid e a Sicília normanda convergem' } },
   { index: at(ID.afonsoHenriques), card: { year: 1109, title: 'D. Afonso Henriques', subtitle: 'Primeiro rei de Portugal; Barbarossa e Frederico II juntam-se à linhagem' } },
   { index: SPLIT_INDEX, card: { year: 1210, title: 'D. Afonso III', subtitle: 'Daqui partem as linhas de Lourenço e de Maria Rita' } },
-  { index: SPLIT_INDEX + 1, card: { year: 1261, title: 'D. Dinis e Jaime II de Aragão', subtitle: `Os monarcas mais próximos de Lourenço, a ${royalAudit.lourenco.nearest.generations} gerações` } },
-  { index: at(ID.albuquerque), card: { year: 1310, title: 'D. João Afonso de Albuquerque', subtitle: 'O antepassado comum mais próximo' } },
+  { index: SPLIT_INDEX + 1, card: { year: 1261, title: 'D. Dinis e Jaime II de Aragão', subtitle: `Os monarcas mais próximos de Lourenço, a ${royalAudit.lourenco.nearest.generations} gerações, por uma linha não provada` } },
+  { index: at(ID.albuquerque), card: { year: 1310, title: 'D. João Afonso de Albuquerque', subtitle: 'O antepassado comum mais próximo; a linha até Lourenço não está provada' } },
+  { index: at('g_32364'), card: { year: 1605, title: 'António Sanches da Veiga', subtitle: 'O primeiro da linha provado por assentos paroquiais, em 1629' } },
   { index: at('g_32341') - 0.8, card: { year: 1895, title: 'Cor. Álvaro da Silva Sanches', subtitle: 'Presidente da Câmara de Arganil' } },
-  { index: at(ID.lourenco) - 0.5, card: { year: 1993, title: 'Lourenço e Maria Rita', subtitle: `Primos em ${degreeLabel(closest)}` } },
+  { index: at(ID.lourenco) - 0.5, card: { year: 1993, title: 'Lourenço e Maria Rita', subtitle: `Primos em ${degreeLabel(closest)}, segundo a tradição` } },
 ];
 const FINALE: TitleCard = {
   year: 2025,

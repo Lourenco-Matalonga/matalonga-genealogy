@@ -18,11 +18,13 @@ import { ancestorDepths, ancestralShares, depthsFromLourenco, depthsFromMariaRit
 import { crossesDisputed, DISPUTED_REASONS, disputedNote } from '../disputed';
 import { inLawTerm, relativeTerm } from '../kinship';
 import { lifespan, sexOf, shortName } from '../names';
+import { partnersOf, quickSteps } from '../family';
 import { HOUSES } from '../houses';
 import { closestBond, findKinship } from '../pathfinder';
-import { PRESETS } from '../presets';
+import { presets } from '../presets';
 import { hasDirectRecord, isVerified, sourceKind, sourceLedger, verifiedPeopleCount } from '../provenance';
 import {
+  highway,
   highwayLinks,
   highwayNodes,
   isSovereign,
@@ -400,7 +402,7 @@ describe('kinship terms', () => {
 
 describe('path presets', () => {
   it('opens the requested paths with notes taken from the graph', () => {
-    expect(PRESETS.map((p) => [p.a, p.b, p.note])).toEqual([
+    expect(presets(false).map((p) => [p.a, p.b, p.note])).toEqual([
       [ID.lourenco, ID.charlemagne, '37 gerações'],
       [ID.lourenco, ID.arnulf, '42 gerações'],
       [ID.lourenco, ID.mariaRita, 'prima em 18.º grau (2.ª remoção) · por D. João Afonso de Albuquerque'],
@@ -632,6 +634,24 @@ describe('disputed parentages', () => {
     // The 1785 marriage names them as Páscoa's parents; a 1786 baptism makes them a Bernardo's maternal grandparents.
     const childrenOf = (id: string) => links.filter((l) => l.type === 'parent_child' && l.source === id).map((l) => l.target);
     for (const id of ['g_1524343', 'g_1523646']) expect(childrenOf(id), id).toEqual(['g_32373']);
+  });
+  it('vanish with the filter from crowns, the royal way, siblings, partners and quick steps', () => {
+    const way = highway(true);
+    for (const id of [ID.lourenco, ID.fernanda, ID.pedroGil, ID.juanaPrades]) {
+      expect(royalStatus(id), id).toBe('recorded');
+      expect(royalStatus(id, true), id).not.toBe('recorded');
+      expect(way.nodes.has(id), id).toBe(false);
+    }
+    for (const id of [ID.benedita, ID.mariaRita, ID.afonsoIII]) expect(way.nodes.has(id), id).toBe(true);
+    for (const id of Object.keys(DISPUTED_REASONS)) expect(way.links.has(id), id).toBe(false);
+    const ids = (list: { id: string }[]) => list.map((p) => p.id);
+    expect(ids(siblingsOf(ID.pedroGil))).toContain('g_856');
+    expect(siblingsOf(ID.pedroGil, true)).toEqual([]);
+    expect(ids(siblingsOf('g_856', true))).not.toContain(ID.pedroGil);
+    expect(partnersOf('g_32360').map((p) => p.person.id)).toEqual(['g_32361']);
+    expect(partnersOf('g_32360', true)).toEqual([]);
+    expect(ids(quickSteps(ID.pedroGil, true))).not.toContain('g_856');
+    expect(presets(true).find((p) => p.b === ID.charlemagne)!.note).toMatch(/cônjuge/);
   });
   it('leave no blood path when only verified links count', () => {
     const verified = findKinship(ID.lourenco, ID.charlemagne, true);

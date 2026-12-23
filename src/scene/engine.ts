@@ -6,7 +6,7 @@ import { ID, isPresumedLiving, links, neighbors, people } from '../domain/graph'
 import { HOUSES } from '../domain/houses';
 import { givenName, initials, lifespan, shortName } from '../domain/names';
 import { isVerified } from '../domain/provenance';
-import { highwayLinks, highwayNodes, isSovereign, lourencoLine, mariaRitaLine, royalStatus } from '../domain/royal';
+import { highway, highwayNodes, isSovereign, lourencoLine, mariaRitaLine, royalStatus } from '../domain/royal';
 import type { Kinship } from '../domain/pathfinder';
 import type { HouseId, Link, Person } from '../domain/schema';
 import { astrolabe, depthAtRadius } from '../layout/astrolabe';
@@ -155,6 +155,7 @@ export class SceneEngine {
   private pathNodes = new Set<string>();
   private pathLinks = new Set<string>();
   private focus = new Set<string>();
+  private highway = highway(false);
 
   private morphStart = -Infinity;
   private chronosFrom = 0;
@@ -221,7 +222,7 @@ export class SceneEngine {
         given: givenName(p.id),
         caption: lifespan(p.id),
         living: isPresumedLiving(p),
-        crowned: p.id !== ID.benedita && royalStatus(p.id) === 'recorded',
+        crowned: false,
         alpha: 0,
         labelAlpha: 0,
         anchor: ANCHOR[p.id] ?? 0,
@@ -232,7 +233,7 @@ export class SceneEngine {
       link,
       a: this.nodes.get(link.source)!,
       b: this.nodes.get(link.target)!,
-      royal: highwayLinks.has(link.id),
+      royal: false,
       stem: [],
       branch: [],
     }));
@@ -245,6 +246,8 @@ export class SceneEngine {
     }
     for (const e of this.edges)
       if (e.link.type === 'parent_child') this.edgeBetween.set(`${e.link.source}>${e.link.target}`, e);
+
+    this.crown();
 
     this.zoomer = zoom<HTMLCanvasElement, unknown>()
       .scaleExtent([MIN_ZOOM, MAX_ZOOM])
@@ -345,7 +348,7 @@ export class SceneEngine {
         0.8,
       );
     // A line or a house is always framed whole, to its furthest ancestor.
-    if (s.royal && s.view === 'astrolabe') return this.shotOf(highwayNodes, 120, 0.9);
+    if (s.royal && s.view === 'astrolabe') return this.shotOf(this.highway.nodes, 120, 0.9);
     if (s.soloHouse) return this.shotOf(people.filter((p) => p.house === s.soloHouse).map((p) => p.id), 120, 0.9);
     return this.homeShot();
   }
@@ -457,6 +460,7 @@ export class SceneEngine {
       this.morphStart = next.motion ? performance.now() : -Infinity;
       this.hovered = null;
     }
+    if (prev.verifiedOnly !== next.verifiedOnly || prev.igniting !== next.igniting) this.crown();
     this.refreshFocus();
     if (prev.motion !== next.motion) this.igniteFollow = true;
 
@@ -483,7 +487,9 @@ export class SceneEngine {
     this.kinship = activeKinship(s);
     this.pathNodes = new Set(this.kinship?.steps.map((p) => p.id));
     this.pathLinks = new Set(this.kinship?.steps.flatMap((p) => (p.link ? [p.link.id] : [])));
-    this.focus = new Set(s.selected ? [s.selected, ...neighbors(s.selected).map((n) => n.id)] : []);
+    const near = s.selected ? neighbors(s.selected) : [];
+    const shown = near.filter((n) => !(s.verifiedOnly && n.link.verification === 'disputed'));
+    this.focus = new Set(s.selected ? [s.selected, ...shown.map((n) => n.id)] : []);
   }
 
   private hidden(p: Person): boolean {
@@ -498,8 +504,8 @@ export class SceneEngine {
     if (s.igniting) a = highwayNodes.has(p.id) ? (this.lit(p.id) ? 1 : 0.4) : 0.1;
     else if (this.pathNodes.size) a = this.pathNodes.has(p.id) ? 1 : 0.13;
     else if (s.view === 'atlas') a = p.house === s.atlasHouse ? 0.55 : 0.1;
-    else if (s.selected) a = this.focus.has(p.id) ? 1 : s.royal && highwayNodes.has(p.id) ? 0.7 : 0.32;
-    else if (s.royal) a = highwayNodes.has(p.id) ? 1 : 0.16;
+    else if (s.selected) a = this.focus.has(p.id) ? 1 : s.royal && this.highway.nodes.has(p.id) ? 0.7 : 0.32;
+    else if (s.royal) a = this.highway.nodes.has(p.id) ? 1 : 0.16;
     else if (s.soloHouse) a = p.house === s.soloHouse ? 1 : 0.12;
     if (s.view === 'chronos' && placementYear(p.id) > s.scrubYear) a = Math.min(a, 0.1);
     return a;
@@ -510,6 +516,14 @@ export class SceneEngine {
   }
 
   // ── Ignite ────────────────────────────────────────────────────────────
+
+  /** Crowns and gold lines follow the filter, except in the tour, which tells the whole tradition. */
+  private crown(): void {
+    const verifiedOnly = this.state.verifiedOnly && !this.state.igniting;
+    this.highway = highway(verifiedOnly);
+    for (const [id, n] of this.nodes) n.crowned = id !== ID.benedita && royalStatus(id, verifiedOnly) === 'recorded';
+    for (const e of this.edges) e.royal = this.highway.links.has(e.link.id);
+  }
 
   private startIgnite(): void {
     this.flight = null;
@@ -858,7 +872,9 @@ export class SceneEngine {
   /** How brightly a link shows, and whether it is being pointed out. */
   private emphasis(e: Edge): { alpha: number; active: boolean } {
     const { selected, verifiedOnly } = this.state;
-    if (verifiedOnly && !isVerified(e.link.verification)) return { alpha: 0, active: false };
+    // The tour follows doubtful links too: it tells the whole tradition, and its cards say what is proven.
+    const shown = !verifiedOnly || isVerified(e.link.verification) || (this.state.igniting && e.link.verification === 'disputed');
+    if (!shown) return { alpha: 0, active: false };
     const onPath = this.pathLinks.has(e.link.id);
     const touchesSelected = selected !== null && (e.link.source === selected || e.link.target === selected);
     let alpha = Math.min(e.a.alpha, e.b.alpha);
@@ -1111,7 +1127,7 @@ export class SceneEngine {
     if (n.living && s.motion) r *= 1 + 0.045 * Math.sin((this.time / 4) * TAU + n.phase);
 
     ctx.globalAlpha = n.alpha * (strong ? 0.8 : 0.34);
-    drawGlow(ctx, highwayNodes.has(id) && (s.royal || s.igniting) ? GOLD : n.color, p.x, p.y, r * (strong ? 3.6 : 2.8));
+    drawGlow(ctx, this.highway.nodes.has(id) && (s.royal || s.igniting) ? GOLD : n.color, p.x, p.y, r * (strong ? 3.6 : 2.8));
 
     if (r < 3.6) {
       ctx.globalAlpha = n.alpha;

@@ -30,10 +30,10 @@ export interface Partner {
   married: boolean;
 }
 
-export function partnersOf(id: string): Partner[] {
+export function partnersOf(id: string, verifiedOnly = false): Partner[] {
   const out = related(id, 'spouse').map((p): Partner => ({ person: p, married: true }));
-  for (const child of related(id, 'child'))
-    for (const other of related(child.id, 'parent'))
+  for (const child of related(id, 'child', verifiedOnly))
+    for (const other of related(child.id, 'parent', verifiedOnly))
       if (other.id !== id && !out.some((p) => p.person.id === other.id)) out.push({ person: other, married: false });
   return out;
 }
@@ -57,8 +57,8 @@ export function quickSteps(id: string, verifiedOnly: boolean): QuickStep[] {
   });
   return [
     ...parentsOf(id, verifiedOnly).map((p) => step(p.person, '↑', bySex(p.sex, 'Pai', 'Mãe', 'Progenitor'))),
-    ...partnersOf(id).map((p) => step(p.person, p.married ? '⚭' : '+', p.married ? 'Cônjuge' : 'Descendência com')),
+    ...partnersOf(id, verifiedOnly).map((p) => step(p.person, p.married ? '⚭' : '+', p.married ? 'Cônjuge' : 'Descendência com')),
     ...related(id, 'child', verifiedOnly).map((p) => step(p, '↓', bySex(sexOf(p.id), 'Filho', 'Filha', 'Filho ou filha'))),
-    ...siblingsOf(id).map((p) => step(p, '↔', bySex(sexOf(p.id), 'Irmão', 'Irmã', 'Irmão ou irmã'))),
+    ...siblingsOf(id, verifiedOnly).map((p) => step(p, '↔', bySex(sexOf(p.id), 'Irmão', 'Irmã', 'Irmão ou irmã'))),
   ].filter((s) => !verifiedOnly || isVerified(person(s.id).verification));
 }

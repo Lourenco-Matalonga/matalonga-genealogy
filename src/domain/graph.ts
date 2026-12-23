@@ -98,7 +98,7 @@ export const related = (id: string, relation: Relation, verifiedOnly = false): P
     .map((n) => person(n.id));
 
 /** Siblings from explicit sibling links, followed from one to the next, and from shared recorded parents. */
-export function siblingsOf(id: string): Person[] {
+export function siblingsOf(id: string, verifiedOnly = false): Person[] {
   const out = new Map<string, Person>();
   const queue = [id];
   for (const current of queue)
@@ -107,8 +107,8 @@ export function siblingsOf(id: string): Person[] {
         out.set(p.id, p);
         queue.push(p.id);
       }
-  for (const parent of related(id, 'parent'))
-    for (const child of related(parent.id, 'child')) if (child.id !== id) out.set(child.id, child);
+  for (const parent of related(id, 'parent', verifiedOnly))
+    for (const child of related(parent.id, 'child', verifiedOnly)) if (child.id !== id) out.set(child.id, child);
   return [...out.values()];
 }
 

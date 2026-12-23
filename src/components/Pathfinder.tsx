@@ -5,7 +5,7 @@ import { count } from '../domain/format';
 import { person, type Relation } from '../domain/graph';
 import { shortName } from '../domain/names';
 import { closestBond, findKinship, type Kinship } from '../domain/pathfinder';
-import { PRESETS } from '../domain/presets';
+import { presets } from '../domain/presets';
 import { isVerified, TIER_INFO } from '../domain/provenance';
 import { searchPeople } from '../domain/search';
 import { useEngine } from '../scene/context';
@@ -207,7 +207,7 @@ export function Pathfinder() {
         )}
 
         <ul className="presets" aria-label="Caminhos sugeridos">
-          {PRESETS.map((p) => (
+          {presets(verifiedOnly).map((p) => (
             <li key={p.label}>
               <button type="button" aria-pressed={a === p.a && b === p.b} onClick={() => actions.openPath(p.a, p.b)}>
                 {p.label} <span>{p.note}</span>

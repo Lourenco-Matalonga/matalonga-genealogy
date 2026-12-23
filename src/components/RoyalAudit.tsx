@@ -2,7 +2,7 @@ import { Crown, Route } from 'lucide-react';
 import { ID, person } from '../domain/graph';
 import { baseName, shortName } from '../domain/names';
 import { degreeLabel, royalAudit, type RoyalProfile } from '../domain/royalAudit';
-import { actions } from '../state/store';
+import { actions, useStore } from '../state/store';
 
 const { lourenco, mariaRita, monarchs, convergences, beneditaBranches } = royalAudit;
 const [closest, second] = convergences as [(typeof convergences)[number], (typeof convergences)[number]];
@@ -33,6 +33,7 @@ const cell = (g: number | null) => (g === null ? <span className="audit-card__no
 
 /** "Who is more royal?", answered with figures computed from the recorded links. */
 export function RoyalAudit() {
+  const verifiedOnly = useStore((s) => s.verifiedOnly);
   return (
     <section className="audit-card" aria-labelledby="royal-audit">
       <h1 id="royal-audit">Auditoria Real · Lourenço vs. Maria Rita</h1>
@@ -41,6 +42,13 @@ export function RoyalAudit() {
         {mariaRita.grandparents.length} avós), enquanto <strong>Lourenço</strong> está {nearestGap} a {mostAhead} gerações mais
         próximo dos monarcas na sua linha direta, mas essa linha não está provada: assenta em várias filiações duvidosas.
       </p>
+
+      {verifiedOnly && (
+        <p className="notice">
+          O filtro «Verificados» está ligado, mas esta comparação conta também as filiações duvidosas. Sem elas, Lourenço não tem
+          aqui nenhum monarca entre os antepassados; os valores de Maria Rita não mudam.
+        </p>
+      )}
 
       <div className="audit-card__scroll">
         <table>
@@ -123,25 +131,28 @@ export function RoyalAudit() {
           </small>
         </li>
       </ol>
-      <button type="button" className="button" onClick={() => actions.openPath(ID.lourenco, ID.mariaRita)}>
-        <Route size={16} aria-hidden="true" />
-        Ver o caminho entre os dois
-      </button>
+      {!verifiedOnly && (
+        <button type="button" className="button" onClick={() => actions.openPath(ID.lourenco, ID.mariaRita)}>
+          <Route size={16} aria-hidden="true" />
+          Ver o caminho entre os dois
+        </button>
+      )}
       <p className="hint">
         Valores calculados a partir das ligações registadas nesta base de dados. Um avô sem coroa não tem aqui uma cadeia até um
         monarca, o que não prova que ela não exista.
       </p>
       <h2>O que está provado na linha de Lourenço</h2>
       <p className="hint">
-        <strong>De 1629 a 1802, com documentos.</strong> Os livros paroquiais de Ribafeita, no Arquivo Distrital de Viseu, provam
-        cada geração, de António Sanches da Veiga ao ministro Júlio Gomes da Silva Sanches. Os assentos estão nas fontes de cada ficha.
+        <strong>De 1629 a 1785, com documentos.</strong> Os livros paroquiais de Ribafeita, no Arquivo Distrital de Viseu, provam
+        cada geração, de António Sanches da Veiga a Manuel Gomes da Silva Sanches, pai do ministro Júlio. Os assentos estão nas
+        fontes de cada ficha.
       </p>
       <p className="hint">
-        <strong>Depois de 1802, só em parte.</strong> Lourenço descende da irmã do ministro, Maria Rosa. Um livro de 1899, escrito por
-        um neto dela,{' '}
+        <strong>De Manuel para cá, só em parte.</strong> Lourenço descende da irmã do ministro, Maria Rosa. Um livro de 1899,
+        escrito por um neto dela,{' '}
         <a href="https://archive.org/details/pombeirodabeiram00fria" target="_blank" rel="noreferrer">«Pombeiro da Beira»</a>,
-        confirma-a a ela e à filha Maria José. Daí até ao Coronel Álvaro, só o Geneall o afirma: faltam os livros paroquiais de
-        Arganil, que não conseguimos consultar.
+        confirma-lhe os pais e a filha Maria José. Daí até ao Coronel Álvaro, temos só o Geneall, que cita «Os Sanches de Vila
+        Viçosa» (1970). Não vimos esse livro nem os registos paroquiais de Arganil.
       </p>
       <p className="hint">
         <strong>De Tancos para Vila Viçosa, sem prova.</strong> O casamento de 1629 diz que os pais do noivo moravam em Tancos. O
@@ -151,9 +162,9 @@ export function RoyalAudit() {
         <strong>De Vila Viçosa para Albuquerque, provavelmente falsa.</strong> Em{' '}
         <a href="https://archive.org/details/brasesdasaladesi02braa" target="_blank" rel="noreferrer">«Brasões da Sala de Sintra»</a>{' '}
         (vol. II, pp. 219–238), Braamcamp Freire declara falsa a carta que legitimava {shortName(ID.pedroGil)}: datada de 1389,
-        chama-lhe vassalo da casa do infante D. Pedro, que só nasceu em 1392. O cronista{' '}
-        <a href="https://archive.org/details/bub_gb_9-s97PAswgsC" target="_blank" rel="noreferrer">Ayala</a> dá a D. João Afonso um
-        só filho legítimo, Martín Gil, e um bastardo, Diego Alfonso. E a ligação de Pedro Gil aos Sanches, pela filha Maria Gil, só a
+        chama-lhe vassalo da casa do infante D. Pedro, que só nasceu em 1392. A crónica de{' '}
+        <a href="https://archive.org/details/bub_gb_9-s97PAswgsC" target="_blank" rel="noreferrer">Ayala</a> nomeia dois filhos
+        de D. João Afonso, Martín Gil e Diego Alfonso, e não encontrámos lá Pedro Gil, embora o silêncio não seja prova. E a ligação de Pedro Gil aos Sanches, pela filha Maria Gil, só a
         encontrámos afirmada em 1890, sem documento.
       </p>
       <p className="hint">

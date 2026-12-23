@@ -1,7 +1,7 @@
 import { Crown, Shapes } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { HOUSE_LIST } from '../domain/houses';
-import { highwayNodes } from '../domain/royal';
+import { highway } from '../domain/royal';
 import { useEngine } from '../scene/context';
 import { actions, useStore } from '../state/store';
 import { countOf } from './HouseLegend';
@@ -43,7 +43,7 @@ export function HouseStrip() {
       ))}
       <button type="button" aria-pressed={royal} onClick={actions.toggleRoyal}>
         <Crown size={15} strokeWidth={1.7} color="#FFDF8C" aria-hidden="true" />
-        Via real <span className="num">{highwayNodes.size}</span>
+        Via real <span className="num">{highway(verifiedOnly).nodes.size}</span>
       </button>
       <button type="button" aria-expanded={legendOpen} aria-controls="legend" onClick={() => actions.setLegend(!legendOpen)}>
         <Shapes size={15} strokeWidth={1.7} aria-hidden="true" />

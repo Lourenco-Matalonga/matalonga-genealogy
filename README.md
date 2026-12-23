@@ -22,7 +22,7 @@ What the app will not claim:
 - **Heritage context** (one person, one link) is never drawn or described as parentage.
 - **Doubtful parentages** are drawn dashed, counted apart and left out of "verified only" (`disputed` in the data, reasons in
   `src/domain/disputed.ts`). All of Lourenço's recorded royal ancestry depends on them; Maria Rita's does not. Parish registers
-  prove his Sanches line from 1629 to 1802. Nothing found links António Sanches of Tancos to Vila Viçosa. Above that, Braamcamp
+  prove his Sanches line from 1629 to 1785. Nothing found links António Sanches of Tancos to Vila Viçosa. Above that, Braamcamp
   Freire (*Brasões da Sala de Sintra*, II, pp. 219–238) calls the letter behind D. Pedro Gil de Albuquerque a forgery, the
   earliest statement found that Maria Gil was his daughter dates from 1890, and FMG *Medieval Lands* lists no Juana among the
   count of Prades' children. Read the line as unproven tradition.
@@ -57,7 +57,7 @@ name decides only between the `HUSB` and `WIFE` slots the format requires.
 - Each view, record and path is an entry in the browser's history; the two filters only rewrite the current one.
 - On the mesh: `+` `-` zoom, `0` returns to the family, `F` fits everyone. Arrows move the view, or walk from relative
   to relative when someone is selected.
-- «Acender» plays 20 seconds in 13 chapters (`IGNITE_CHAPTERS`): space pauses, `←` `→` change chapter. In calm mode it
+- «Acender» plays 20 seconds in 14 chapters (`IGNITE_CHAPTERS`): space pauses, `←` `→` change chapter. In calm mode it
   opens paused, and playing turns a page every 4.5 seconds.
 
 ## Lines of descent

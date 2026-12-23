@@ -46,7 +46,7 @@ export function TopBar() {
           aria-label="Apenas verificados"
           aria-pressed={verifiedOnly}
           onClick={actions.toggleVerified}
-          title="Apenas verificados: ocultar a entrada de contexto histórico (V)"
+          title="Apenas verificados: ocultar as filiações duvidosas e o contexto histórico (V)"
         >
           <ShieldCheck size={16} aria-hidden="true" />
           <span className="only-desktop">Verificados</span>

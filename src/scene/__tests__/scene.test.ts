@@ -54,9 +54,9 @@ describe('ignite sequence', () => {
 
 describe('ignite chapters', () => {
   it('open at the exact millisecond their card appears', () => {
-    expect(IGNITE_CHAPTERS).toHaveLength(13);
+    expect(IGNITE_CHAPTERS).toHaveLength(14);
     expect(IGNITE_CHAPTERS[0]).toMatchObject({ ms: 0, card: { title: 'Santo Arnulfo de Metz' } });
-    expect(IGNITE_CHAPTERS[12]).toMatchObject({ ms: IMPACT_MS, card: { title: 'Benedita' } });
+    expect(IGNITE_CHAPTERS[13]).toMatchObject({ ms: IMPACT_MS, card: { title: 'Benedita' } });
     IGNITE_CHAPTERS.forEach(({ ms: opens, card }, i) => {
       expect(Number.isInteger(opens)).toBe(true);
       expect(igniteState(opens).card).toBe(card);

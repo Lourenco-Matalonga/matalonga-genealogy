@@ -8,32 +8,45 @@ const sovereigns = new Set(
 );
 export const isSovereign = (id: string): boolean => sovereigns.has(id);
 
-/** Everyone above a sovereign: Santo Arnulfo, the counts of Barcelona, the dukes of Normandy. */
-const aboveSovereigns = new Set([...sovereigns].flatMap((id) => [...ancestorDepths(id).keys()]));
-
 /**
  * `recorded`: a chain of parent links in this database reaches a sovereign.
  * `progenitor`: an ancestor of sovereigns, with none recorded above. Part of the line, but not crowned.
  * `claimed`: the dataset flags royal descent but holds no connecting chain, so no crown is drawn.
  */
 export type RoyalStatus = 'none' | 'recorded' | 'progenitor' | 'claimed';
-const statusIndex = new Map(
-  people.map((p): [string, RoyalStatus] => {
-    if ([...ancestorDepths(p.id).keys()].some(isSovereign)) return [p.id, 'recorded'];
-    return [p.id, aboveSovereigns.has(p.id) ? 'progenitor' : p.isRoyal ? 'claimed' : 'none'];
-  }),
-);
-export const royalStatus = (id: string): RoyalStatus => statusIndex.get(id) ?? 'none';
 
-/** Benedita, her ancestors on a recorded chain from a sovereign, and the sovereigns' own ancestors. */
-export const highwayNodes: ReadonlySet<string> = new Set(
-  [...ancestorDepths(ID.benedita).keys()].filter((id) => ['recorded', 'progenitor'].includes(royalStatus(id))),
-);
-export const highwayLinks: ReadonlySet<string> = new Set(
-  links
-    .filter((l) => l.type === 'parent_child' && highwayNodes.has(l.source) && highwayNodes.has(l.target))
-    .map((l) => l.id),
-);
+interface Highway {
+  status: ReadonlyMap<string, RoyalStatus>;
+  /** Benedita, her ancestors on a recorded chain from a sovereign, and the sovereigns' own ancestors. */
+  nodes: ReadonlySet<string>;
+  links: ReadonlySet<string>;
+}
+function buildHighway(verifiedOnly: boolean): Highway {
+  // Santo Arnulfo, the counts of Barcelona, the dukes of Normandy.
+  const aboveSovereigns = new Set([...sovereigns].flatMap((id) => [...ancestorDepths(id, verifiedOnly).keys()]));
+  const status = new Map(
+    people.map((p): [string, RoyalStatus] => {
+      if ([...ancestorDepths(p.id, verifiedOnly).keys()].some(isSovereign)) return [p.id, 'recorded'];
+      return [p.id, aboveSovereigns.has(p.id) ? 'progenitor' : p.isRoyal ? 'claimed' : 'none'];
+    }),
+  );
+  const nodes = new Set(
+    [...ancestorDepths(ID.benedita, verifiedOnly).keys()].filter((id) => ['recorded', 'progenitor'].includes(status.get(id)!)),
+  );
+  const onHighway = links.filter(
+    (l) =>
+      l.type === 'parent_child' && nodes.has(l.source) && nodes.has(l.target) && !(verifiedOnly && l.verification === 'disputed'),
+  );
+  return { status, nodes, links: new Set(onHighway.map((l) => l.id)) };
+}
+const everyLink = buildHighway(false);
+const verifiedLinks = buildHighway(true);
+
+/** The royal lines, with or without the doubtful parentages. */
+export const highway = (verifiedOnly: boolean): Highway => (verifiedOnly ? verifiedLinks : everyLink);
+export const royalStatus = (id: string, verifiedOnly = false): RoyalStatus => highway(verifiedOnly).status.get(id) ?? 'none';
+export const highwayNodes = everyLink.nodes;
+export const highwayLinks = everyLink.links;
 
 /** Santo Arnulfo → Lourenço, through Charlemagne, and D. Afonso III → Maria Rita, both closing on Benedita. */
 export const lourencoLine: readonly string[] = [

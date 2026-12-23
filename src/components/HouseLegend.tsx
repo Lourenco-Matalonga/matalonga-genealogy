@@ -2,7 +2,7 @@ import { Crown, X } from 'lucide-react';
 import { people } from '../domain/graph';
 import { HOUSE_LIST } from '../domain/houses';
 import { isVerified, TIER_INFO } from '../domain/provenance';
-import { highwayNodes } from '../domain/royal';
+import { highway } from '../domain/royal';
 import type { HouseId } from '../domain/schema';
 import { TIERS } from '../domain/vocabulary';
 import { actions, useStore } from '../state/store';
@@ -72,7 +72,7 @@ export function HouseLegend() {
           <button type="button" aria-pressed={royal} onClick={actions.toggleRoyal}>
             <Crown size={18} strokeWidth={1.6} color="#FFDF8C" aria-hidden="true" />
             <span>Linha real</span>
-            <span className="num">{highwayNodes.size}</span>
+            <span className="num">{highway(verifiedOnly).nodes.size}</span>
           </button>
         </li>
       </ul>
