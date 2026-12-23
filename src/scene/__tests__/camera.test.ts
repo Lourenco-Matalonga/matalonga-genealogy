@@ -38,8 +38,8 @@ describe.each(SCREENS)('on $width × $height', (screen) => {
     const covered = screen.mobile ? [...ids].filter((id) => underZoomBar(id, c)) : [];
     return [...outside(ids, c, screen, i), ...covered];
   };
-  it('«Ver toda a linhagem» holds all 384 people, none under the zoom buttons', () => {
-    expect(people).toHaveLength(384);
+  it('«Ver toda a linhagem» holds all 462 people, none under the zoom buttons', () => {
+    expect(people).toHaveLength(462);
     expect(frame({}, people.map((p) => p.id), 90)).toEqual([]);
   });
   it('a house or the royal line is framed whole', () => {

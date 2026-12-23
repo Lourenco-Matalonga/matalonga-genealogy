@@ -4,8 +4,8 @@
     "timeSpanYears": 1445,
     "earliestYear": 580,
     "latestYear": 2025,
-    "totalPeople": 384,
-    "totalLinks": 477,
+    "totalPeople": 462,
+    "totalLinks": 594,
     "convergenceAncestorId": "g_221",
     "closestConvergenceId": "g_689",
     "anchorId": "g_4140463",
@@ -270,7 +270,7 @@
       "house": "matalonga",
       "generation": -2,
       "role": "Tio-avô paterno · Ramo Matalonga Planas",
-      "bio": "Irmão de Luís Francisco João de Matalonga y Planas, documentado nos atos societários portugueses da família (FIAR — Fiandeira de Avelar e Tinturaria Egara em Famalicão, Diário do Governo). A FIAR foi fundada em Avelar em 1959 e a Tinturaria Egara constituída em 1955, em Calendário (Famalicão).",
+      "bio": "Irmão de Luís Francisco João de Matalonga y Planas e pai de Núria e de José Luís. Está documentado nos atos societários portugueses da família (FIAR — Fiandeira de Avelar e Tinturaria Egara em Famalicão, Diário do Governo). A FIAR foi fundada em Avelar em 1959 e a Tinturaria Egara constituída em 1955, em Calendário (Famalicão).",
       "location": "Catalunha / Avelar / Vila Nova de Famalicão",
       "verification": "archival_verified",
       "isRoyal": false,
@@ -297,9 +297,9 @@
       "birthYear": null,
       "deathYear": null,
       "house": "matalonga",
-      "generation": -2,
-      "role": "Tia-avó paterna · Professora fundadora do Externato Infante de Sagres (Avelar)",
-      "bio": "Irmã de Luís Francisco João de Matalonga y Planas. Integrou o grupo dos quatro professores fundadores do Externato Infante de Sagres, em Avelar, homenageado em 2012. Consta também dos atos societários portugueses da família.",
+      "generation": -1,
+      "role": "Prima direita do pai · Professora do Externato Infante de Sagres (Avelar)",
+      "bio": "Filha de Pelegrín José Jorge Matalonga Planas e irmã de José Luís, segundo a família. É sobrinha de Luís Francisco João de Matalonga y Planas e prima direita de José Maria, o pai de Lourenço. Foi um dos quatro professores dos primeiros nove anos do Externato Infante de Sagres, em Avelar, lembrados na homenagem de 2012.",
       "location": "Catalunha / Avelar / Vila Nova de Famalicão",
       "verification": "archival_verified",
       "isRoyal": false,
@@ -313,6 +313,10 @@
         {
           "label": "Diário do Governo — Arquivo DRE",
           "url": "https://diariodarepublica.pt/"
+        },
+        {
+          "label": "Registo familiar direto (filiação primária)",
+          "url": "https://justica.gov.pt/Servicos/Pedir-certidao-de-nascimento"
         }
       ],
       "tags": [
@@ -2071,11 +2075,11 @@
       "id": "p_manuel_sousa_lopes",
       "name": "Manuel de Sousa Lopes",
       "birthYear": 1899,
-      "deathYear": null,
+      "deathYear": 1967,
       "house": "sousa_lopes",
       "generation": -3,
       "role": "Bisavô materno · Industrial pioneiro, fundador da SEPOL (1927) e da Quinta do Cruzeiro",
-      "bio": "Nascido c. 1899. Industrial pioneiro do Norte de Portugal que fundou em 1927, na freguesia do Louro (Vila Nova de Famalicão), a empresa Manuel de Sousa Lopes, S.A. (marca SEPOL, referência nacional no fabrico de botões e acessórios têxteis). Adquiriu e desenvolveu a Quinta do Cruzeiro e a Quinta da Senra, origem da herança vitivinícola de Vinhos Verdes da família. Casado com Elvira Melo Nogueira, com quem teve nove filhos.",
+      "bio": "Nascido a 14 de agosto de 1899 no lugar do Monte, no Louro, filho do artífice Francisco da Silva Araújo Lopes e da costureira Adelina Pereira de Sousa. Industrial pioneiro do Norte de Portugal que fundou em 1927, na freguesia do Louro (Vila Nova de Famalicão), a empresa Manuel de Sousa Lopes, S.A. (marca SEPOL, referência nacional no fabrico de botões e acessórios têxteis). Adquiriu e desenvolveu a Quinta do Cruzeiro e a Quinta da Senra, origem da herança vitivinícola de Vinhos Verdes da família. Casou em Penafiel, a 31 de dezembro de 1930, com Elvira Melo Nogueira, com quem teve nove filhos. Morreu a 22 de agosto de 1967. Os passaportes do Governo Civil de Braga dão-lhe quatro irmãos: Clemente, Augusto, João e Maria das Dores.",
       "location": "Louro, Vila Nova de Famalicão (Minho), Portugal",
       "verification": "archival_verified",
       "isRoyal": false,
@@ -2097,6 +2101,18 @@
         {
           "label": "Geneall Páginas Familiares (CB vol. IX, p. 416)",
           "url": "https://pagfam.geneall.net/1180/pessoas.php?id=1062173"
+        },
+        {
+          "label": "Arquivo Distrital de Braga — Batismos de Louro, 1899 (n.º 19)",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1017976"
+        },
+        {
+          "label": "Arquivo Distrital do Porto — Batismos de Bustelo, 1905 (n.º 16)",
+          "url": "https://digitarq.arquivos.pt/fileViewer/27b20cf91f1e4449a2850c0978a48b3b?isRepresentation=false"
+        },
+        {
+          "label": "Arquivo Distrital de Braga — Passaporte, 1960",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1242128"
         }
       ],
       "tags": [
@@ -2113,7 +2129,7 @@
       "house": "sousa_lopes",
       "generation": -3,
       "role": "Bisavó materna · Matriarca da Casa do Cruzeiro e dos Nogueira de Sousa Lopes",
-      "bio": "Nascida em 1905, falecida em 1991. Matriarca da família Nogueira de Sousa Lopes (casada com o industrial Manuel de Sousa Lopes), mãe de nove filhos e principal acionista fundadora na escritura de constituição da Sociedade Agrícola da Casa do Cruzeiro, S.A.R.L. em 1971. Era natural de São Miguel de Bustelo, em Penafiel, como confirma o seu processo de passaporte de 1969, no Arquivo Distrital de Braga.",
+      "bio": "Nascida a 20 de maio de 1905 no lugar do Ribeiro, em São Miguel de Bustelo (Penafiel), filha dos lavradores Manuel Nogueira e Francisca da Rocha Melo. Morreu a 11 de setembro de 1991 em Mouquim, Vila Nova de Famalicão. Matriarca da família Nogueira de Sousa Lopes (casada com o industrial Manuel de Sousa Lopes), mãe de nove filhos e principal acionista fundadora na escritura de constituição da Sociedade Agrícola da Casa do Cruzeiro, S.A.R.L. em 1971. O passaporte de 1969 confirma a naturalidade.",
       "location": "São Miguel de Bustelo (Penafiel) → Louro, Vila Nova de Famalicão, Portugal",
       "verification": "archival_verified",
       "isRoyal": false,
@@ -2135,6 +2151,10 @@
         {
           "label": "Arquivo Distrital de Braga — Passaporte (1969)",
           "url": "https://pesquisa.adb.uminho.pt/descriptions/1250507"
+        },
+        {
+          "label": "Arquivo Distrital do Porto — Batismos de Bustelo, 1905 (n.º 16)",
+          "url": "https://digitarq.arquivos.pt/fileViewer/27b20cf91f1e4449a2850c0978a48b3b?isRepresentation=false"
         }
       ],
       "tags": [
@@ -3650,7 +3670,7 @@
       "house": "sousa_lopes",
       "generation": -2,
       "role": "Tia-avó materna · Registo Geneall Páginas Familiares (Mondim de Basto)",
-      "bio": "Nascida em 1938 em Mondim de Basto. Filha de Manuel de Sousa Lopes e de Elvira Melo Nogueira. Casou em 1961 em Mouquim (Vila Nova de Famalicão) com Alfredo Augusto Ferreira Pinto Coelho de Mendonça.",
+      "bio": "Nascida em 1938 em Mondim de Basto. Filha de Manuel de Sousa Lopes e de Elvira Melo Nogueira. Casou em 1961 em Mouquim (Vila Nova de Famalicão) com Alfredo Augusto Ferreira Pinto Coelho de Mendonça, de quem teve cinco filhos.",
       "location": "Mondim de Basto → Vila Nova de Famalicão / Porto, Portugal",
       "verification": "archival_verified",
       "isRoyal": false,
@@ -9831,6 +9851,2098 @@
         "Noruega",
         "Santos na família"
       ]
+    },
+    {
+      "id": "p_francisco_silva_araujo_lopes",
+      "name": "Francisco da Silva Araújo Lopes",
+      "birthYear": 1876,
+      "deathYear": 1939,
+      "house": "sousa_lopes",
+      "generation": -4,
+      "role": "Trisavô materno · Artífice do Louro",
+      "bio": "Nascido a 19 de dezembro de 1876 no lugar de Outeirinho, no Louro, e batizado a 22. Filho de António José da Silva Araújo Lopes e de Maria Rosa. Artífice. Casou no Louro, a 10 de junho de 1897, com a costureira Adelina Pereira de Sousa. O apelido Sousa Lopes nasce deste casal: Sousa vem dela e Lopes vem dele. Morreu a 19 de julho de 1939.",
+      "location": "Louro, Vila Nova de Famalicão, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital de Braga — Batismos de Louro, 1876 (n.º 27)",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1017975"
+        },
+        {
+          "label": "Arquivo Distrital de Braga — Casamentos de Louro, 1897 (n.º 5)",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1017983"
+        },
+        {
+          "label": "Arquivo Distrital de Braga — Batismos de Louro, 1899 (n.º 19)",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1017976"
+        }
+      ],
+      "tags": [
+        "Trisavô materno",
+        "Linha Sousa Lopes",
+        "Louro"
+      ]
+    },
+    {
+      "id": "p_adelina_pereira_sousa",
+      "name": "Adelina Pereira de Sousa",
+      "birthYear": 1877,
+      "deathYear": 1943,
+      "house": "sousa_lopes",
+      "generation": -4,
+      "role": "Trisavó materna · Costureira do Louro",
+      "bio": "Nascida a 27 de julho de 1877 no Louro e batizada a 2 de agosto. Filha de Manuel Joaquim de Sousa e de Joana Pereira. Costureira. Casou com Francisco da Silva Araújo Lopes em 1897. Morreu a 11 de novembro de 1943. Dela vem o Sousa de Sousa Lopes.",
+      "location": "Louro, Vila Nova de Famalicão, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital de Braga — Batismos de Louro, 1877 (n.º 20)",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1017975"
+        },
+        {
+          "label": "Arquivo Distrital de Braga — Casamentos de Louro, 1897 (n.º 5)",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1017983"
+        }
+      ],
+      "tags": [
+        "Trisavó materna",
+        "Linha Sousa Lopes",
+        "Louro"
+      ]
+    },
+    {
+      "id": "p_manuel_nogueira",
+      "name": "Manuel Nogueira",
+      "birthYear": 1862,
+      "deathYear": 1940,
+      "house": "sousa_lopes",
+      "generation": -4,
+      "role": "Trisavô materno · Lavrador de Bustelo",
+      "bio": "Nascido a 4 de dezembro de 1862 em Bustelo e batizado no dia seguinte. Filho de José Nogueira e de Maria Ribeiro, moradores no lugar dos Portos. Lavrador. Casou em Bustelo, a 20 de junho de 1889, com Francisca Rocha de Melo, e o casal assinou o assento pela própria mão. Uma nota à margem do batismo diz que morreu em Bustelo a 13 de abril de 1940.",
+      "location": "São Miguel de Bustelo, Penafiel, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital do Porto — Batismos de Bustelo, 1862 (n.º 33)",
+          "url": "https://digitarq.arquivos.pt/fileViewer/dc2f088239ea42d0adc7a8192b757175?isRepresentation=false"
+        },
+        {
+          "label": "Arquivo Distrital do Porto — Casamentos de Bustelo, 1889 (n.º 3)",
+          "url": "https://digitarq.arquivos.pt/fileViewer/a9e28aaa08474e0b9e1318e5dc276057?isRepresentation=false"
+        },
+        {
+          "label": "Arquivo Distrital do Porto — Batismos de Bustelo, 1905 (n.º 16)",
+          "url": "https://digitarq.arquivos.pt/fileViewer/27b20cf91f1e4449a2850c0978a48b3b?isRepresentation=false"
+        }
+      ],
+      "tags": [
+        "Trisavô materno",
+        "Linha Nogueira e Melo",
+        "Bustelo"
+      ]
+    },
+    {
+      "id": "p_francisca_rocha_melo",
+      "name": "Francisca da Rocha Melo",
+      "birthYear": 1869,
+      "deathYear": 1955,
+      "house": "sousa_lopes",
+      "generation": -4,
+      "role": "Trisavó materna · Lavradora de Bustelo",
+      "bio": "Nascida a 22 de dezembro de 1869 no lugar do Ribeiro, em Bustelo, e batizada no dia seguinte. Filha de José António de Melo e de Maria Coelho da Rocha. Casou aos 19 anos com Manuel Nogueira, em 1889. Uma nota à margem do batismo regista a morte em Bustelo a 1 de agosto de 1955, aos 85 anos.",
+      "location": "São Miguel de Bustelo, Penafiel, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital do Porto — Batismos de Bustelo, 1869 (n.º 36)",
+          "url": "https://digitarq.arquivos.pt/fileViewer/43a28799f465455b86b59433e7224982?isRepresentation=false"
+        },
+        {
+          "label": "Arquivo Distrital do Porto — Casamentos de Bustelo, 1889 (n.º 3)",
+          "url": "https://digitarq.arquivos.pt/fileViewer/a9e28aaa08474e0b9e1318e5dc276057?isRepresentation=false"
+        },
+        {
+          "label": "Arquivo Distrital do Porto — Batismos de Bustelo, 1905 (n.º 16)",
+          "url": "https://digitarq.arquivos.pt/fileViewer/27b20cf91f1e4449a2850c0978a48b3b?isRepresentation=false"
+        }
+      ],
+      "tags": [
+        "Trisavó materna",
+        "Linha Nogueira e Melo",
+        "Bustelo"
+      ]
+    },
+    {
+      "id": "p_antonio_jose_araujo_lopes",
+      "name": "António José da Silva Araújo Lopes",
+      "birthYear": 1843,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -5,
+      "role": "Tetravô materno · Carpinteiro",
+      "bio": "Nascido a 21 de julho de 1843 no lugar da Frescarreira, no Louro, e batizado no dia seguinte. Filho de Sebastião de Araújo Lopes e de Antónia Rodrigues da Costa. Carpinteiro. Dois pedidos de passaporte para o Rio de Janeiro, de 1882 e 1885, são provavelmente dele, mas a identificação não está provada.",
+      "location": "Louro, Vila Nova de Famalicão, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital de Braga — Batismos de Louro, 1820–1843",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1017974"
+        },
+        {
+          "label": "Arquivo Distrital de Braga — Batismos de Louro, 1876 (n.º 27)",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1017975"
+        },
+        {
+          "label": "Arquivo Distrital de Braga — Passaporte para o Rio de Janeiro, 1882 (provável)",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1325166"
+        }
+      ],
+      "tags": [
+        "Tetravô materno",
+        "Linha Sousa Lopes",
+        "Louro"
+      ]
+    },
+    {
+      "id": "p_maria_rosa_andiao",
+      "name": "Maria Rosa",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -5,
+      "role": "Tetravó materna · Jornaleira, filha de um galego",
+      "bio": "Jornaleira, moradora no Louro. O batismo do filho Francisco, em 1876, diz que era filha de Domingos António Andião, natural da Galiza, e de Margarida Rosa, de Brufe. O batismo e o casamento dela ainda não foram encontrados.",
+      "location": "Louro, Vila Nova de Famalicão, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital de Braga — Batismos de Louro, 1876 (n.º 27)",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1017975"
+        }
+      ],
+      "tags": [
+        "Tetravó materna",
+        "Linha Sousa Lopes",
+        "Ramo galego"
+      ]
+    },
+    {
+      "id": "p_manuel_joaquim_sousa",
+      "name": "Manuel Joaquim de Sousa",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -5,
+      "role": "Tetravô materno · Lavrador",
+      "bio": "Natural de Brufe, lavrador no lugar de Travassos, no Louro. Filho de Francisco José de Sousa e de Ana Maria Lopes. É por ele que o apelido Sousa entra na família.",
+      "location": "Brufe → Louro, Vila Nova de Famalicão, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital de Braga — Batismos de Louro, 1877 (n.º 20)",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1017975"
+        }
+      ],
+      "tags": [
+        "Tetravô materno",
+        "Linha Sousa Lopes",
+        "Brufe"
+      ]
+    },
+    {
+      "id": "p_joana_pereira_louro",
+      "name": "Joana Pereira",
+      "birthYear": 1835,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -5,
+      "role": "Tetravó materna · Do Louro",
+      "bio": "Nascida a 13 de março de 1835 no Louro e batizada a 15. Filha de José António Pereira e de Mariana Teresa da Costa. Casada com Manuel Joaquim de Sousa. Uma nota à margem indica que morreu já na década de 1920.",
+      "location": "Louro, Vila Nova de Famalicão, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital de Braga — Batismos de Louro, 1820–1843",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1017974"
+        },
+        {
+          "label": "Arquivo Distrital de Braga — Batismos de Louro, 1877 (n.º 20)",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1017975"
+        }
+      ],
+      "tags": [
+        "Tetravó materna",
+        "Linha Sousa Lopes",
+        "Louro"
+      ]
+    },
+    {
+      "id": "p_jose_nogueira_bustelo",
+      "name": "José Nogueira",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -5,
+      "role": "Tetravô materno · Lavrador de Bustelo",
+      "bio": "Natural de Bustelo, lavrador, morador no lugar dos Portos. Filho de Sebastião José Nogueira e de Maria de São José. Casou na freguesia de Nespereira (Lousada) com Maria Ribeiro. É o pai de Manuel Nogueira, de quem vem o apelido Nogueira da família.",
+      "location": "São Miguel de Bustelo, Penafiel, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital do Porto — Batismos de Bustelo, 1862 (n.º 33)",
+          "url": "https://digitarq.arquivos.pt/fileViewer/dc2f088239ea42d0adc7a8192b757175?isRepresentation=false"
+        },
+        {
+          "label": "Arquivo Distrital do Porto — Casamentos de Bustelo, 1889 (n.º 3)",
+          "url": "https://digitarq.arquivos.pt/fileViewer/a9e28aaa08474e0b9e1318e5dc276057?isRepresentation=false"
+        }
+      ],
+      "tags": [
+        "Tetravô materno",
+        "Linha Nogueira e Melo",
+        "Bustelo"
+      ]
+    },
+    {
+      "id": "p_maria_ribeiro_nespereira",
+      "name": "Maria Ribeiro",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -5,
+      "role": "Tetravó materna · De Nespereira, Lousada",
+      "bio": "Natural da freguesia de Nespereira, no concelho de Lousada. Filha de Manuel José Ribeiro e de Maria Pacheca. Casada com José Nogueira, viveu em Bustelo.",
+      "location": "Nespereira, Lousada → Bustelo, Penafiel, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital do Porto — Batismos de Bustelo, 1862 (n.º 33)",
+          "url": "https://digitarq.arquivos.pt/fileViewer/dc2f088239ea42d0adc7a8192b757175?isRepresentation=false"
+        },
+        {
+          "label": "Arquivo Distrital do Porto — Casamentos de Bustelo, 1889 (n.º 3)",
+          "url": "https://digitarq.arquivos.pt/fileViewer/a9e28aaa08474e0b9e1318e5dc276057?isRepresentation=false"
+        }
+      ],
+      "tags": [
+        "Tetravó materna",
+        "Linha Nogueira e Melo",
+        "Lousada"
+      ]
+    },
+    {
+      "id": "p_jose_antonio_melo",
+      "name": "José António de Melo",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -5,
+      "role": "Tetravô materno · Lavrador de Bustelo",
+      "bio": "Natural de Bustelo, lavrador no lugar do Ribeiro. Filho de António José de Melo e de Maria Joaquina da Rocha. Casou em Novelas com Maria Coelho da Rocha. No casamento da filha, em 1889, foi a mãe quem deu o consentimento.",
+      "location": "São Miguel de Bustelo, Penafiel, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital do Porto — Batismos de Bustelo, 1869 (n.º 36)",
+          "url": "https://digitarq.arquivos.pt/fileViewer/43a28799f465455b86b59433e7224982?isRepresentation=false"
+        },
+        {
+          "label": "Arquivo Distrital do Porto — Casamentos de Bustelo, 1889 (n.º 3)",
+          "url": "https://digitarq.arquivos.pt/fileViewer/a9e28aaa08474e0b9e1318e5dc276057?isRepresentation=false"
+        }
+      ],
+      "tags": [
+        "Tetravô materno",
+        "Linha Nogueira e Melo",
+        "Bustelo"
+      ]
+    },
+    {
+      "id": "p_maria_coelho_rocha",
+      "name": "Maria Coelho da Rocha",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -5,
+      "role": "Tetravó materna · De Novelas, Penafiel",
+      "bio": "Natural de Novelas, em Penafiel. Filha de António de Freitas e de Francisca Coelho da Rocha. Casada com José António de Melo, viveu no lugar do Ribeiro, em Bustelo. Em 1889 deu de viva voz o consentimento para o casamento da filha Francisca.",
+      "location": "Novelas → Bustelo, Penafiel, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital do Porto — Batismos de Bustelo, 1869 (n.º 36)",
+          "url": "https://digitarq.arquivos.pt/fileViewer/43a28799f465455b86b59433e7224982?isRepresentation=false"
+        },
+        {
+          "label": "Arquivo Distrital do Porto — Casamentos de Bustelo, 1889 (n.º 3)",
+          "url": "https://digitarq.arquivos.pt/fileViewer/a9e28aaa08474e0b9e1318e5dc276057?isRepresentation=false"
+        }
+      ],
+      "tags": [
+        "Tetravó materna",
+        "Linha Nogueira e Melo",
+        "Novelas"
+      ]
+    },
+    {
+      "id": "p_sebastiao_araujo_lopes",
+      "name": "Sebastião de Araújo Lopes",
+      "birthYear": 1821,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -6,
+      "role": "5.º avô materno · Do lugar das Fontes",
+      "bio": "Nascido a 18 de novembro de 1821 no lugar das Fontes, no Louro, e batizado a 20. Filho de Francisco de Araújo Lopes e de Luísa da Silva. O assento indica também os quatro avós, e um deles, António Lopes de Araújo, veio de Viatodos (Barcelos).",
+      "location": "Louro, Vila Nova de Famalicão, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital de Braga — Batismos de Louro, 1820–1843",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1017974"
+        }
+      ],
+      "tags": [
+        "5.º avô materno",
+        "Linha Sousa Lopes",
+        "Louro"
+      ]
+    },
+    {
+      "id": "p_antonia_rodrigues_costa",
+      "name": "Antónia Rodrigues da Costa",
+      "birthYear": 1822,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -6,
+      "role": "5.ª avó materna · Do Louro",
+      "bio": "Nascida a 3 de fevereiro de 1822 no Louro e batizada no dia seguinte. Filha de Inácio Rodrigues e de Joaquina Maria. Casada com Sebastião de Araújo Lopes.",
+      "location": "Louro, Vila Nova de Famalicão, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital de Braga — Batismos de Louro, 1820–1843",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1017974"
+        }
+      ],
+      "tags": [
+        "5.ª avó materna",
+        "Linha Sousa Lopes",
+        "Louro"
+      ]
+    },
+    {
+      "id": "p_domingos_antonio_andiao",
+      "name": "Domingos António Andião",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -6,
+      "role": "5.º avô materno · O antepassado galego",
+      "bio": "Natural da Galiza, de uma freguesia que o padre escreveu «São Martinho de Burel». Falta ainda identificar essa freguesia em Espanha. Os assentos escrevem o apelido Andian e Andião. Filho de Manuel Andian e de Melchora. Fixou-se no Louro, onde viveu com Margarida Rosa, de Brufe.",
+      "location": "Galiza, Espanha → Louro, Vila Nova de Famalicão, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital de Braga — Batismos de Louro, 1876 (n.º 27)",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1017975"
+        },
+        {
+          "label": "Arquivo Distrital de Braga — Batismos de Louro, 1820–1843",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1017974"
+        }
+      ],
+      "tags": [
+        "5.º avô materno",
+        "Linha Sousa Lopes",
+        "Ramo galego",
+        "Galiza"
+      ]
+    },
+    {
+      "id": "p_margarida_rosa_brufe",
+      "name": "Margarida Rosa",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -6,
+      "role": "5.ª avó materna · De Brufe",
+      "bio": "Natural de Brufe, em Vila Nova de Famalicão. Filha de Manuel José, que os assentos dão como de Araújo, e de Ana Maria. Mulher de Domingos António Andião.",
+      "location": "Brufe, Vila Nova de Famalicão, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital de Braga — Batismos de Louro, 1876 (n.º 27)",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1017975"
+        },
+        {
+          "label": "Arquivo Distrital de Braga — Batismos de Louro, 1820–1843",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1017974"
+        }
+      ],
+      "tags": [
+        "5.ª avó materna",
+        "Linha Sousa Lopes",
+        "Brufe"
+      ]
+    },
+    {
+      "id": "p_francisco_jose_sousa",
+      "name": "Francisco José de Sousa",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -6,
+      "role": "5.º avô materno · De Brufe",
+      "bio": "De Brufe, em Vila Nova de Famalicão. Pai de Manuel Joaquim de Sousa, segundo o batismo da neta Adelina, em 1877. É o Sousa mais antigo que se conhece nesta linha. Nenhum documento a liga à Casa medieval de Sousa.",
+      "location": "Brufe, Vila Nova de Famalicão, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital de Braga — Batismos de Louro, 1877 (n.º 20)",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1017975"
+        }
+      ],
+      "tags": [
+        "5.º avô materno",
+        "Linha Sousa Lopes",
+        "Brufe"
+      ]
+    },
+    {
+      "id": "p_ana_maria_lopes",
+      "name": "Ana Maria Lopes",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -6,
+      "role": "5.ª avó materna · De Brufe",
+      "bio": "De Brufe, em Vila Nova de Famalicão. Mulher de Francisco José de Sousa e mãe de Manuel Joaquim de Sousa. O seu apelido Lopes não tem ligação conhecida aos Lopes do Louro.",
+      "location": "Brufe, Vila Nova de Famalicão, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital de Braga — Batismos de Louro, 1877 (n.º 20)",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1017975"
+        }
+      ],
+      "tags": [
+        "5.ª avó materna",
+        "Linha Sousa Lopes",
+        "Brufe"
+      ]
+    },
+    {
+      "id": "p_jose_antonio_pereira",
+      "name": "José António Pereira",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -6,
+      "role": "5.º avô materno · De Vila Nova de Famalicão",
+      "bio": "Natural de Vila Nova de Famalicão. Filho de António José Pereira, de Brufe, e de Maria Josefa. Casado com Mariana Teresa da Costa, do Louro.",
+      "location": "Vila Nova de Famalicão, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital de Braga — Batismos de Louro, 1820–1843",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1017974"
+        }
+      ],
+      "tags": [
+        "5.º avô materno",
+        "Linha Sousa Lopes",
+        "Famalicão"
+      ]
+    },
+    {
+      "id": "p_mariana_teresa_costa",
+      "name": "Mariana Teresa da Costa",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -6,
+      "role": "5.ª avó materna · Do Louro",
+      "bio": "Natural do Louro. Filha de José Francisco da Costa, de Viatodos, e de Maria da Costa, do Louro. Mãe de Joana Pereira.",
+      "location": "Louro, Vila Nova de Famalicão, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital de Braga — Batismos de Louro, 1820–1843",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1017974"
+        }
+      ],
+      "tags": [
+        "5.ª avó materna",
+        "Linha Sousa Lopes",
+        "Louro"
+      ]
+    },
+    {
+      "id": "p_sebastiao_jose_nogueira",
+      "name": "Sebastião José Nogueira",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -6,
+      "role": "5.º avô materno · O Nogueira mais antigo conhecido",
+      "bio": "Avô paterno de Manuel Nogueira, segundo o batismo deste, em 1862. É o Nogueira mais antigo que se conhece nesta linha.",
+      "location": "São Miguel de Bustelo, Penafiel, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital do Porto — Batismos de Bustelo, 1862 (n.º 33)",
+          "url": "https://digitarq.arquivos.pt/fileViewer/dc2f088239ea42d0adc7a8192b757175?isRepresentation=false"
+        }
+      ],
+      "tags": [
+        "Linha Nogueira e Melo",
+        "São Miguel de Bustelo"
+      ]
+    },
+    {
+      "id": "p_maria_sao_jose",
+      "name": "Maria de São José",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -6,
+      "role": "5.ª avó materna · De Bustelo",
+      "bio": "Avó paterna de Manuel Nogueira, segundo o batismo deste, em 1862. Mulher de Sebastião José Nogueira.",
+      "location": "São Miguel de Bustelo, Penafiel, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital do Porto — Batismos de Bustelo, 1862 (n.º 33)",
+          "url": "https://digitarq.arquivos.pt/fileViewer/dc2f088239ea42d0adc7a8192b757175?isRepresentation=false"
+        }
+      ],
+      "tags": [
+        "Linha Nogueira e Melo",
+        "São Miguel de Bustelo"
+      ]
+    },
+    {
+      "id": "p_manuel_jose_ribeiro",
+      "name": "Manuel José Ribeiro",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -6,
+      "role": "5.º avô materno · De Nespereira, Lousada",
+      "bio": "Avô materno de Manuel Nogueira, segundo o batismo deste, em 1862. A filha Maria era natural de Nespereira, em Lousada.",
+      "location": "Nespereira, Lousada, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital do Porto — Batismos de Bustelo, 1862 (n.º 33)",
+          "url": "https://digitarq.arquivos.pt/fileViewer/dc2f088239ea42d0adc7a8192b757175?isRepresentation=false"
+        }
+      ],
+      "tags": [
+        "Linha Nogueira e Melo",
+        "Nespereira"
+      ]
+    },
+    {
+      "id": "p_maria_pacheca",
+      "name": "Maria Pacheca",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -6,
+      "role": "5.ª avó materna · De Nespereira, Lousada",
+      "bio": "Avó materna de Manuel Nogueira, segundo o batismo deste, em 1862. Mulher de Manuel José Ribeiro.",
+      "location": "Nespereira, Lousada, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital do Porto — Batismos de Bustelo, 1862 (n.º 33)",
+          "url": "https://digitarq.arquivos.pt/fileViewer/dc2f088239ea42d0adc7a8192b757175?isRepresentation=false"
+        }
+      ],
+      "tags": [
+        "Linha Nogueira e Melo",
+        "Nespereira"
+      ]
+    },
+    {
+      "id": "p_antonio_jose_melo",
+      "name": "António José de Melo",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -6,
+      "role": "5.º avô materno · O Melo mais antigo conhecido",
+      "bio": "De Bustelo. Avô paterno de Francisca da Rocha Melo, segundo o batismo desta, em 1869. É o Melo mais antigo que se conhece nesta linha.",
+      "location": "São Miguel de Bustelo, Penafiel, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital do Porto — Batismos de Bustelo, 1869 (n.º 36)",
+          "url": "https://digitarq.arquivos.pt/fileViewer/43a28799f465455b86b59433e7224982?isRepresentation=false"
+        }
+      ],
+      "tags": [
+        "Linha Nogueira e Melo",
+        "São Miguel de Bustelo"
+      ]
+    },
+    {
+      "id": "p_maria_joaquina_rocha",
+      "name": "Maria Joaquina da Rocha",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -6,
+      "role": "5.ª avó materna · De Bustelo",
+      "bio": "De Bustelo. Avó paterna de Francisca da Rocha Melo, segundo o batismo desta, em 1869. Mulher de António José de Melo.",
+      "location": "São Miguel de Bustelo, Penafiel, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital do Porto — Batismos de Bustelo, 1869 (n.º 36)",
+          "url": "https://digitarq.arquivos.pt/fileViewer/43a28799f465455b86b59433e7224982?isRepresentation=false"
+        }
+      ],
+      "tags": [
+        "Linha Nogueira e Melo",
+        "São Miguel de Bustelo"
+      ]
+    },
+    {
+      "id": "p_antonio_freitas_novelas",
+      "name": "António de Freitas",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -6,
+      "role": "5.º avô materno · Lavrador de Novelas",
+      "bio": "Lavrador no lugar do Serrado, em Novelas. Avô materno e padrinho de Francisca da Rocha Melo, em 1869: estava vivo e casado nessa data.",
+      "location": "Novelas, Penafiel, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital do Porto — Batismos de Bustelo, 1869 (n.º 36)",
+          "url": "https://digitarq.arquivos.pt/fileViewer/43a28799f465455b86b59433e7224982?isRepresentation=false"
+        }
+      ],
+      "tags": [
+        "Linha Nogueira e Melo",
+        "Novelas"
+      ]
+    },
+    {
+      "id": "p_francisca_coelho_rocha",
+      "name": "Francisca Coelho da Rocha",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -6,
+      "role": "5.ª avó materna · De Novelas",
+      "bio": "De Novelas, em Penafiel. Avó materna de Francisca da Rocha Melo, segundo o batismo desta, em 1869. Mulher de António de Freitas.",
+      "location": "Novelas, Penafiel, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital do Porto — Batismos de Bustelo, 1869 (n.º 36)",
+          "url": "https://digitarq.arquivos.pt/fileViewer/43a28799f465455b86b59433e7224982?isRepresentation=false"
+        }
+      ],
+      "tags": [
+        "Linha Nogueira e Melo",
+        "Novelas"
+      ]
+    },
+    {
+      "id": "p_francisco_araujo_lopes",
+      "name": "Francisco de Araújo Lopes",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -7,
+      "role": "6.º avô materno · Do lugar das Fontes",
+      "bio": "Pai de Sebastião de Araújo Lopes, batizado no Louro em 1821. Filho de António Lopes de Araújo, de Viatodos, e de Maria Josefa da Silva, do Louro. O casamento com Luísa da Silva não consta dos livros do Louro entre 1803 e 1822.",
+      "location": "Louro, Vila Nova de Famalicão, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital de Braga — Batismos de Louro, 1820–1843",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1017974"
+        }
+      ],
+      "tags": [
+        "Linha Sousa Lopes",
+        "Louro"
+      ]
+    },
+    {
+      "id": "p_luisa_silva_nine",
+      "name": "Luísa da Silva",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -7,
+      "role": "6.ª avó materna · Filha de pais de Nine",
+      "bio": "Mãe de Sebastião de Araújo Lopes. Filha de Domingos da Silva e de Joana Carvalho, de Nine.",
+      "location": "Nine, Vila Nova de Famalicão, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital de Braga — Batismos de Louro, 1820–1843",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1017974"
+        }
+      ],
+      "tags": [
+        "Linha Sousa Lopes",
+        "Nine"
+      ]
+    },
+    {
+      "id": "p_inacio_rodrigues",
+      "name": "Inácio Rodrigues",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -7,
+      "role": "6.º avô materno · De Cavalões",
+      "bio": "Pai de Antónia Rodrigues da Costa, batizada no Louro em 1822. Filho de António Rodrigues e de Rosa da Silva, de Cavalões.",
+      "location": "Cavalões, Vila Nova de Famalicão, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital de Braga — Batismos de Louro, 1820–1843",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1017974"
+        }
+      ],
+      "tags": [
+        "Linha Sousa Lopes",
+        "Cavalões"
+      ]
+    },
+    {
+      "id": "p_joaquina_maria",
+      "name": "Joaquina Maria",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -7,
+      "role": "6.ª avó materna · Filha de mãe solteira",
+      "bio": "Mãe de Antónia Rodrigues da Costa. O assento de 1822 diz que era filha de Maria Josefa, solteira, e não indica o pai.",
+      "location": "Louro, Vila Nova de Famalicão, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital de Braga — Batismos de Louro, 1820–1843",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1017974"
+        }
+      ],
+      "tags": [
+        "Linha Sousa Lopes",
+        "Louro"
+      ]
+    },
+    {
+      "id": "p_manuel_andian",
+      "name": "Manuel Andian",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -7,
+      "role": "6.º avô materno · Da Galiza",
+      "bio": "Pai de Domingos António Andião, natural da Galiza. Só se conhece pelos assentos do Louro.",
+      "location": "Galiza, Espanha",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital de Braga — Batismos de Louro, 1820–1843",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1017974"
+        }
+      ],
+      "tags": [
+        "Linha Sousa Lopes",
+        "Galiza"
+      ]
+    },
+    {
+      "id": "p_melchora_galiza",
+      "name": "Melchora",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -7,
+      "role": "6.ª avó materna · Da Galiza",
+      "bio": "Mãe de Domingos António Andião. O apelido parece ser «Taboada», mas a leitura do assento não é segura.",
+      "location": "Galiza, Espanha",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital de Braga — Batismos de Louro, 1820–1843",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1017974"
+        }
+      ],
+      "tags": [
+        "Linha Sousa Lopes",
+        "Galiza"
+      ]
+    },
+    {
+      "id": "p_manuel_jose_araujo_brufe",
+      "name": "Manuel José de Araújo",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -7,
+      "role": "6.º avô materno · De Brufe",
+      "bio": "De Brufe. Pai de Margarida Rosa. O assento traz um apelido intermédio abreviado, Alves ou Gonçalves, que não se lê com segurança.",
+      "location": "Brufe, Vila Nova de Famalicão, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital de Braga — Batismos de Louro, 1820–1843",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1017974"
+        }
+      ],
+      "tags": [
+        "Linha Sousa Lopes",
+        "Brufe"
+      ]
+    },
+    {
+      "id": "p_ana_maria_brufe",
+      "name": "Ana Maria",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -7,
+      "role": "6.ª avó materna · De Brufe",
+      "bio": "De Brufe. Mãe de Margarida Rosa e mulher de Manuel José de Araújo.",
+      "location": "Brufe, Vila Nova de Famalicão, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital de Braga — Batismos de Louro, 1820–1843",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1017974"
+        }
+      ],
+      "tags": [
+        "Linha Sousa Lopes",
+        "Brufe"
+      ]
+    },
+    {
+      "id": "p_antonio_jose_pereira",
+      "name": "António José Pereira",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -7,
+      "role": "6.º avô materno · De Brufe",
+      "bio": "De Brufe. Avô paterno de Joana Pereira, segundo o batismo desta, em 1835.",
+      "location": "Brufe, Vila Nova de Famalicão, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital de Braga — Batismos de Louro, 1820–1843",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1017974"
+        }
+      ],
+      "tags": [
+        "Linha Sousa Lopes",
+        "Brufe"
+      ]
+    },
+    {
+      "id": "p_maria_josefa_vila_nova",
+      "name": "Maria Josefa",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -7,
+      "role": "6.ª avó materna · De Vila Nova de Famalicão",
+      "bio": "De Vila Nova de Famalicão. Avó paterna de Joana Pereira, segundo o batismo desta, em 1835.",
+      "location": "Vila Nova de Famalicão, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital de Braga — Batismos de Louro, 1820–1843",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1017974"
+        }
+      ],
+      "tags": [
+        "Linha Sousa Lopes",
+        "Vila Nova de Famalicão"
+      ]
+    },
+    {
+      "id": "p_jose_francisco_costa",
+      "name": "José Francisco da Costa",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -7,
+      "role": "6.º avô materno · De Viatodos",
+      "bio": "De Viatodos, em Barcelos. Avô materno de Joana Pereira, segundo o batismo desta, em 1835.",
+      "location": "Viatodos, Barcelos, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital de Braga — Batismos de Louro, 1820–1843",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1017974"
+        }
+      ],
+      "tags": [
+        "Linha Sousa Lopes",
+        "Viatodos"
+      ]
+    },
+    {
+      "id": "p_maria_costa_louro",
+      "name": "Maria da Costa",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -7,
+      "role": "6.ª avó materna · Do Louro",
+      "bio": "Do Louro. Avó materna de Joana Pereira, segundo o batismo desta, em 1835. Também aparece como Maria Josefa da Costa.",
+      "location": "Louro, Vila Nova de Famalicão, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital de Braga — Batismos de Louro, 1820–1843",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1017974"
+        }
+      ],
+      "tags": [
+        "Linha Sousa Lopes",
+        "Louro"
+      ]
+    },
+    {
+      "id": "p_antonio_lopes_araujo",
+      "name": "António Lopes de Araújo",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -8,
+      "role": "7.º avô materno · De Viatodos para o Louro",
+      "bio": "Filho de João Lopes e de Joana de Araújo, de Viatodos. Casou em Viatodos, a 20 de fevereiro de 1783, com Maria Josefa, do Louro. É com ele que os Lopes passam de Barcelos para o Louro. Um viúvo com o mesmo nome, da Frescarreira, voltou a casar no Louro em 1821 e será provavelmente o mesmo homem.",
+      "location": "Viatodos, Barcelos → Louro, Vila Nova de Famalicão, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital de Braga — Casamentos de Viatodos, 1783",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1018892"
+        },
+        {
+          "label": "Arquivo Distrital de Braga — Batismos de Louro, 1820–1843",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1017974"
+        }
+      ],
+      "tags": [
+        "Linha Sousa Lopes",
+        "Viatodos"
+      ]
+    },
+    {
+      "id": "p_maria_josefa_araujo_silva",
+      "name": "Maria Josefa de Araújo Silva",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -8,
+      "role": "7.ª avó materna · Do Louro",
+      "bio": "Do Louro, filha de José de Araújo e de Maria da Silva. Casou com António Lopes de Araújo em 1783. No batismo do neto Sebastião, em 1821, aparece como Maria Josefa da Silva.",
+      "location": "Louro, Vila Nova de Famalicão, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital de Braga — Casamentos de Viatodos, 1783",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1018892"
+        },
+        {
+          "label": "Arquivo Distrital de Braga — Batismos de Louro, 1820–1843",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1017974"
+        }
+      ],
+      "tags": [
+        "Linha Sousa Lopes",
+        "Louro"
+      ]
+    },
+    {
+      "id": "p_domingos_silva_nine",
+      "name": "Domingos da Silva",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -8,
+      "role": "7.º avô materno · De Nine",
+      "bio": "De Nine. Avô materno de Sebastião de Araújo Lopes, segundo o batismo deste, em 1821.",
+      "location": "Nine, Vila Nova de Famalicão, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital de Braga — Batismos de Louro, 1820–1843",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1017974"
+        }
+      ],
+      "tags": [
+        "Linha Sousa Lopes",
+        "Nine"
+      ]
+    },
+    {
+      "id": "p_joana_carvalho_nine",
+      "name": "Joana Carvalho",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -8,
+      "role": "7.ª avó materna · De Nine",
+      "bio": "De Nine. Avó materna de Sebastião de Araújo Lopes, segundo o batismo deste, em 1821.",
+      "location": "Nine, Vila Nova de Famalicão, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital de Braga — Batismos de Louro, 1820–1843",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1017974"
+        }
+      ],
+      "tags": [
+        "Linha Sousa Lopes",
+        "Nine"
+      ]
+    },
+    {
+      "id": "p_antonio_rodrigues_calendario",
+      "name": "António Rodrigues",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -8,
+      "role": "7.º avô materno · De Calendário",
+      "bio": "Natural de Calendário, morador em Cavalões. Avô paterno de Antónia Rodrigues da Costa, segundo o batismo desta, em 1822.",
+      "location": "Calendário, Vila Nova de Famalicão, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital de Braga — Batismos de Louro, 1820–1843",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1017974"
+        }
+      ],
+      "tags": [
+        "Linha Sousa Lopes",
+        "Calendário"
+      ]
+    },
+    {
+      "id": "p_rosa_silva_outiz",
+      "name": "Rosa da Silva",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -8,
+      "role": "7.ª avó materna · De Outiz",
+      "bio": "Natural de Outiz, moradora em Cavalões. Avó paterna de Antónia Rodrigues da Costa, segundo o batismo desta, em 1822.",
+      "location": "Outiz, Vila Nova de Famalicão, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital de Braga — Batismos de Louro, 1820–1843",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1017974"
+        }
+      ],
+      "tags": [
+        "Linha Sousa Lopes",
+        "Outiz"
+      ]
+    },
+    {
+      "id": "p_maria_josefa_solteira",
+      "name": "Maria Josefa",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -8,
+      "role": "7.ª avó materna · Mãe solteira",
+      "bio": "Mãe de Joaquina Maria. O assento de 1822 regista-a como solteira e não indica o pai da filha.",
+      "location": "Louro, Vila Nova de Famalicão, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital de Braga — Batismos de Louro, 1820–1843",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1017974"
+        }
+      ],
+      "tags": [
+        "Linha Sousa Lopes",
+        "Louro"
+      ]
+    },
+    {
+      "id": "p_joao_lopes_viatodos",
+      "name": "João Lopes",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -9,
+      "role": "8.º avô materno · De Cambeses para Viatodos",
+      "bio": "Natural de São Tiago do Couto de Cambeses, em Barcelos. Filho de Damásio Lopes, já falecido, e de Eugénia Francisca. Casou em Viatodos, a 9 de abril de 1748, com Joana de Araújo.",
+      "location": "Cambeses → Viatodos, Barcelos, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital de Braga — Casamentos de Viatodos, 1748 e 1783",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1018892"
+        }
+      ],
+      "tags": [
+        "Linha Sousa Lopes",
+        "Cambeses"
+      ]
+    },
+    {
+      "id": "p_joana_araujo_viatodos",
+      "name": "Joana de Araújo",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -9,
+      "role": "8.ª avó materna · Do lugar do Sisto",
+      "bio": "Do lugar do Sisto, em Viatodos. Filha de Tristão de Araújo e de Águeda Francisca. Casou com João Lopes em 1748. É dela que vem o Araújo de Araújo Lopes.",
+      "location": "Viatodos, Barcelos, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital de Braga — Casamentos de Viatodos, 1748 e 1783",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1018892"
+        }
+      ],
+      "tags": [
+        "Linha Sousa Lopes",
+        "Viatodos"
+      ]
+    },
+    {
+      "id": "p_jose_araujo_louro",
+      "name": "José de Araújo",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -9,
+      "role": "8.º avô materno · Do Louro",
+      "bio": "Do Louro. Pai de Maria Josefa de Araújo Silva, segundo o casamento desta, em 1783.",
+      "location": "Louro, Vila Nova de Famalicão, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital de Braga — Casamentos de Viatodos, 1783",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1018892"
+        }
+      ],
+      "tags": [
+        "Linha Sousa Lopes",
+        "Louro"
+      ]
+    },
+    {
+      "id": "p_maria_silva_louro",
+      "name": "Maria da Silva",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -9,
+      "role": "8.ª avó materna · Do Louro",
+      "bio": "Do Louro. Mãe de Maria Josefa de Araújo Silva, segundo o casamento desta, em 1783.",
+      "location": "Louro, Vila Nova de Famalicão, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital de Braga — Casamentos de Viatodos, 1783",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1018892"
+        }
+      ],
+      "tags": [
+        "Linha Sousa Lopes",
+        "Louro"
+      ]
+    },
+    {
+      "id": "p_damasio_lopes",
+      "name": "Damásio Lopes",
+      "birthYear": 1694,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -10,
+      "role": "9.º avô materno · O filho que ficou com o apelido da mãe",
+      "bio": "Batizado a 25 de abril de 1694 em Cambeses, filho de Domingos da Costa e de Ana Leitoa, do lugar do Outeiro. Casou em Cambeses, a 4 de abril de 1712, com Eugénia Francisca. No assento, o padre escreveu «Damásio da Costa, digo Lopes»: em vez do apelido do pai, ficou com o do avô materno, João Lopes. Sem essa escolha, a família chamar-se-ia hoje Costa. Já tinha morrido em 1748.",
+      "location": "Cambeses, Barcelos, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital de Braga — Batismos de Cambeses, 1694",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1012107"
+        },
+        {
+          "label": "Arquivo Distrital de Braga — Casamentos de Cambeses, 1712",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1012118"
+        },
+        {
+          "label": "Arquivo Distrital de Braga — Casamentos de Viatodos, 1748",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1018892"
+        }
+      ],
+      "tags": [
+        "9.º avô materno",
+        "Linha Sousa Lopes",
+        "Cambeses"
+      ]
+    },
+    {
+      "id": "p_eugenia_francisca",
+      "name": "Eugénia Francisca",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -10,
+      "role": "9.ª avó materna · Do lugar da Lama",
+      "bio": "Do lugar da Lama, em Cambeses. Filha de Manuel Martins e de Madalena Francisca. Casou com Damásio Lopes em 1712.",
+      "location": "Cambeses, Barcelos, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital de Braga — Casamentos de Cambeses, 1712",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1012118"
+        },
+        {
+          "label": "Arquivo Distrital de Braga — Casamentos de Viatodos, 1748",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1018892"
+        }
+      ],
+      "tags": [
+        "Linha Sousa Lopes",
+        "Cambeses"
+      ]
+    },
+    {
+      "id": "p_tristao_araujo",
+      "name": "Tristão de Araújo",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -10,
+      "role": "9.º avô materno · Do lugar do Sisto",
+      "bio": "Do lugar do Sisto, em Viatodos. Filho de Pedro de Araújo e de Custódia, solteira. Casou em Viatodos, a 3 de janeiro de 1712, com Águeda Francisca.",
+      "location": "Viatodos, Barcelos, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital de Braga — Casamentos de Viatodos, 1712",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1018891"
+        },
+        {
+          "label": "Arquivo Distrital de Braga — Casamentos de Viatodos, 1748",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1018892"
+        }
+      ],
+      "tags": [
+        "Linha Sousa Lopes",
+        "Viatodos"
+      ]
+    },
+    {
+      "id": "p_agueda_francisca",
+      "name": "Águeda Francisca",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -10,
+      "role": "9.ª avó materna · De Viatodos",
+      "bio": "Filha de Marcos Francisco, de Barcelos, e de Domingas, solteira, do lugar da Venda. Casou com Tristão de Araújo em 1712.",
+      "location": "Viatodos, Barcelos, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital de Braga — Casamentos de Viatodos, 1712",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1018891"
+        },
+        {
+          "label": "Arquivo Distrital de Braga — Casamentos de Viatodos, 1748",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1018892"
+        }
+      ],
+      "tags": [
+        "Linha Sousa Lopes",
+        "Viatodos"
+      ]
+    },
+    {
+      "id": "p_domingos_costa_marchante",
+      "name": "Domingos da Costa",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -11,
+      "role": "10.º avô materno · Marchante de Cambeses",
+      "bio": "Marchante, isto é, negociante de gado e carne, do lugar do Outeiro, em Cambeses. Filho de Domingos da Costa e de Maria Antónia, de Gondifelos, já falecidos. Casou em Cambeses, a 4 de julho de 1683, com Ana Leitoa.",
+      "location": "Gondifelos, Vila Nova de Famalicão → Cambeses, Barcelos, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital de Braga — Casamentos de Cambeses, 1683",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1012117"
+        },
+        {
+          "label": "Arquivo Distrital de Braga — Batismos de Cambeses, 1694",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1012107"
+        },
+        {
+          "label": "Arquivo Distrital de Braga — Casamentos de Cambeses, 1712",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1012118"
+        }
+      ],
+      "tags": [
+        "Linha Sousa Lopes",
+        "Gondifelos"
+      ]
+    },
+    {
+      "id": "p_ana_leitoa_filha",
+      "name": "Ana Leitoa, a filha",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -11,
+      "role": "10.ª avó materna · De Cambeses",
+      "bio": "De Cambeses, filha de João Lopes e de outra Ana Leitoa. Casou com Domingos da Costa em 1683. É por ela que o apelido Lopes chega ao filho Damásio.",
+      "location": "Cambeses, Barcelos, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital de Braga — Casamentos de Cambeses, 1683",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1012117"
+        },
+        {
+          "label": "Arquivo Distrital de Braga — Batismos de Cambeses, 1694",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1012107"
+        }
+      ],
+      "tags": [
+        "Linha Sousa Lopes",
+        "Cambeses"
+      ]
+    },
+    {
+      "id": "p_manuel_martins_lama",
+      "name": "Manuel Martins",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -11,
+      "role": "10.º avô materno · Do lugar da Lama",
+      "bio": "Do lugar da Lama, em Cambeses. Pai de Eugénia Francisca. Os livros de Cambeses têm dois casais Manuel Martins e Madalena Francisca, casados em 1670 e em 1681. O lugar da Lama aponta para o segundo, o de 15 de junho de 1681, mas falta o batismo da filha para o confirmar. Por isso, a árvore não segue os pais dele.",
+      "location": "Cambeses, Barcelos, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital de Braga — Casamentos de Cambeses, 1712",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1012118"
+        },
+        {
+          "label": "Arquivo Distrital de Braga — Casamentos de Cambeses, 1670 e 1681",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1012117"
+        }
+      ],
+      "tags": [
+        "Linha Sousa Lopes",
+        "Cambeses"
+      ]
+    },
+    {
+      "id": "p_madalena_francisca",
+      "name": "Madalena Francisca",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -11,
+      "role": "10.ª avó materna · Do lugar da Lama",
+      "bio": "Do lugar da Lama, em Cambeses. Mãe de Eugénia Francisca. Há dois casais com os mesmos nomes na freguesia, casados em 1670 e em 1681. Provavelmente é a segunda, filha de Domingos Francisco e de Ana Fernandes, mas não está provado.",
+      "location": "Cambeses, Barcelos, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital de Braga — Casamentos de Cambeses, 1712",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1012118"
+        },
+        {
+          "label": "Arquivo Distrital de Braga — Casamentos de Cambeses, 1670 e 1681",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1012117"
+        }
+      ],
+      "tags": [
+        "Linha Sousa Lopes",
+        "Cambeses"
+      ]
+    },
+    {
+      "id": "p_pedro_araujo_sisto",
+      "name": "Pedro de Araújo",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -11,
+      "role": "10.º avô materno · O Araújo mais antigo conhecido",
+      "bio": "Pai de Tristão de Araújo, segundo o casamento deste, em 1712. É o Araújo mais antigo que se conhece nesta linha.",
+      "location": "Viatodos, Barcelos, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital de Braga — Casamentos de Viatodos, 1712",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1018891"
+        }
+      ],
+      "tags": [
+        "Linha Sousa Lopes",
+        "Viatodos"
+      ]
+    },
+    {
+      "id": "p_custodia_sisto",
+      "name": "Custódia",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -11,
+      "role": "10.ª avó materna · Do lugar do Sisto",
+      "bio": "Do lugar do Sisto, em Viatodos. Mãe de Tristão de Araújo. O assento de 1712 regista-a como solteira e já falecida, sem apelido.",
+      "location": "Viatodos, Barcelos, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital de Braga — Casamentos de Viatodos, 1712",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1018891"
+        }
+      ],
+      "tags": [
+        "Linha Sousa Lopes",
+        "Viatodos"
+      ]
+    },
+    {
+      "id": "p_marcos_francisco",
+      "name": "Marcos Francisco",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -11,
+      "role": "10.º avô materno · De Barcelos",
+      "bio": "De Barcelos. Pai de Águeda Francisca, segundo o casamento desta, em 1712.",
+      "location": "Barcelos, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital de Braga — Casamentos de Viatodos, 1712",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1018891"
+        }
+      ],
+      "tags": [
+        "Linha Sousa Lopes",
+        "Barcelos"
+      ]
+    },
+    {
+      "id": "p_domingas_venda",
+      "name": "Domingas",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -11,
+      "role": "10.ª avó materna · Do lugar da Venda",
+      "bio": "Do lugar da Venda, em Viatodos. Mãe de Águeda Francisca. O assento de 1712 regista-a como solteira e já falecida, sem apelido.",
+      "location": "Viatodos, Barcelos, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital de Braga — Casamentos de Viatodos, 1712",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1018891"
+        }
+      ],
+      "tags": [
+        "Linha Sousa Lopes",
+        "Viatodos"
+      ]
+    },
+    {
+      "id": "p_domingos_costa_gondifelos",
+      "name": "Domingos da Costa, de Gondifelos",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -12,
+      "role": "11.º avô materno · De Gondifelos",
+      "bio": "De Gondifelos. Pai do marchante Domingos da Costa. Já tinha morrido em 1683.",
+      "location": "Gondifelos, Vila Nova de Famalicão, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital de Braga — Casamentos de Cambeses, 1683",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1012117"
+        }
+      ],
+      "tags": [
+        "Linha Sousa Lopes",
+        "Gondifelos"
+      ]
+    },
+    {
+      "id": "p_maria_antonia_gondifelos",
+      "name": "Maria Antónia",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -12,
+      "role": "11.ª avó materna · De Gondifelos",
+      "bio": "De Gondifelos. Mãe do marchante Domingos da Costa. Já tinha morrido em 1683.",
+      "location": "Gondifelos, Vila Nova de Famalicão, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital de Braga — Casamentos de Cambeses, 1683",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1012117"
+        }
+      ],
+      "tags": [
+        "Linha Sousa Lopes",
+        "Gondifelos"
+      ]
+    },
+    {
+      "id": "p_joao_lopes_cambeses",
+      "name": "João Lopes, de Cambeses",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -12,
+      "role": "11.º avô materno · O primeiro Lopes conhecido",
+      "bio": "É o primeiro Lopes que se conhece nesta linha. Filho de Domingos Fernandes e de Bárbora Fernandes, de Cambeses. Casou a 23 de janeiro de 1645 com Ana Leitoa, no assento mais antigo da linha Sousa Lopes. Viúvo, do lugar de Boelhe, voltou a casar em 1677 com Isabel Francisca. Não se sabe de onde lhe veio o apelido, porque nenhum dos pais o usava.",
+      "location": "Cambeses, Barcelos, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital de Braga — Casamentos de Cambeses, 1645",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1012116"
+        },
+        {
+          "label": "Arquivo Distrital de Braga — Casamentos de Cambeses, 1677 e 1683",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1012117"
+        }
+      ],
+      "tags": [
+        "Linha Sousa Lopes",
+        "Cambeses"
+      ]
+    },
+    {
+      "id": "p_ana_leitoa_mae",
+      "name": "Ana Leitoa, a mãe",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -12,
+      "role": "11.ª avó materna · De Negreiros",
+      "bio": "Filha de Adrião Luís e de Grácia Leitoa, de Santa Eulália de Negreiros. Casou com João Lopes em 1645, em Cambeses. Já tinha morrido em 1677. O apelido Leitoa passou de mãe para filha durante três gerações.",
+      "location": "Negreiros, Barcelos → Cambeses, Barcelos, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital de Braga — Casamentos de Cambeses, 1645",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1012116"
+        },
+        {
+          "label": "Arquivo Distrital de Braga — Casamentos de Cambeses, 1683",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1012117"
+        }
+      ],
+      "tags": [
+        "Linha Sousa Lopes",
+        "Negreiros"
+      ]
+    },
+    {
+      "id": "p_domingos_fernandes_cambeses",
+      "name": "Domingos Fernandes",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -13,
+      "role": "12.º avô materno · Onde a linha começa",
+      "bio": "De Cambeses, em Barcelos. Pai de João Lopes, que casou em 1645, terá nascido por volta de 1600. É aqui que começa a parte documentada da linha Sousa Lopes. Os batismos de Cambeses só começam em 1593 e as páginas dessa época estão muito manchadas.",
+      "location": "Cambeses, Barcelos, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital de Braga — Casamentos de Cambeses, 1645",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1012116"
+        }
+      ],
+      "tags": [
+        "Linha Sousa Lopes",
+        "Cambeses"
+      ]
+    },
+    {
+      "id": "p_barbora_fernandes",
+      "name": "Bárbora Fernandes",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -13,
+      "role": "12.ª avó materna · Onde a linha começa",
+      "bio": "De Cambeses, em Barcelos. Mãe de João Lopes, segundo o casamento deste, em 1645. Com o marido, Domingos Fernandes, forma o casal mais antigo da linha Sousa Lopes.",
+      "location": "Cambeses, Barcelos, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital de Braga — Casamentos de Cambeses, 1645",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1012116"
+        }
+      ],
+      "tags": [
+        "Linha Sousa Lopes",
+        "Cambeses"
+      ]
+    },
+    {
+      "id": "p_adriao_luis",
+      "name": "Adrião Luís",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -13,
+      "role": "12.º avô materno · De Negreiros",
+      "bio": "De Santa Eulália de Negreiros, em Barcelos. Pai de Ana Leitoa, segundo o casamento desta, em 1645.",
+      "location": "Negreiros, Barcelos, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital de Braga — Casamentos de Cambeses, 1645",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1012116"
+        }
+      ],
+      "tags": [
+        "Linha Sousa Lopes",
+        "Negreiros"
+      ]
+    },
+    {
+      "id": "p_gracia_leitoa",
+      "name": "Grácia Leitoa",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -13,
+      "role": "12.ª avó materna · De Negreiros",
+      "bio": "De Santa Eulália de Negreiros, em Barcelos. Mãe de Ana Leitoa, segundo o casamento desta, em 1645. É a primeira a quem se conhece o apelido Leitoa.",
+      "location": "Negreiros, Barcelos, Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Arquivo Distrital de Braga — Casamentos de Cambeses, 1645",
+          "url": "https://pesquisa.adb.uminho.pt/descriptions/1012116"
+        }
+      ],
+      "tags": [
+        "Linha Sousa Lopes",
+        "Negreiros"
+      ]
+    },
+    {
+      "id": "p_alfredo_pinto_coelho",
+      "name": "Alfredo Augusto Ferreira Pinto Coelho de Mendonça",
+      "birthYear": 1932,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -2,
+      "role": "Tio-avô por afinidade · Marido de Maria Antónia",
+      "bio": "Nascido em 1932. Casou em 1961, em Mouquim (Vila Nova de Famalicão), com Maria Antónia Nogueira de Sousa Lopes. Pai de cinco filhos, primos direitos de Joana, a mãe de Lourenço.",
+      "location": "Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall Páginas Familiares (ID 1062173)",
+          "url": "https://pagfam.geneall.net/1180/pessoas.php?id=1062173"
+        }
+      ],
+      "tags": [
+        "Tio-avô por afinidade",
+        "Pinto Coelho de Mendonça"
+      ]
+    },
+    {
+      "id": "p_isabel_maria_pinto_coelho",
+      "name": "Isabel Maria Lopes Pinto Coelho",
+      "birthYear": 1961,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -1,
+      "role": "Prima direita da mãe · Filha de Maria Antónia",
+      "bio": "Nascida em 1961. Filha de Alfredo Augusto Ferreira Pinto Coelho de Mendonça e de Maria Antónia Nogueira de Sousa Lopes. Prima direita de Joana, a mãe de Lourenço.",
+      "location": "Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall Páginas Familiares (ID 1062173)",
+          "url": "https://pagfam.geneall.net/1180/pessoas.php?id=1062173"
+        }
+      ],
+      "tags": [
+        "Prima da mãe",
+        "Pinto Coelho de Mendonça"
+      ]
+    },
+    {
+      "id": "p_alfredo_manuel_pinto_coelho",
+      "name": "Alfredo Manuel Lopes Pinto Coelho",
+      "birthYear": 1962,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -1,
+      "role": "Primo direito da mãe · Filho de Maria Antónia",
+      "bio": "Nascido em 1962. Filho de Alfredo Augusto Ferreira Pinto Coelho de Mendonça e de Maria Antónia Nogueira de Sousa Lopes. Primo direito de Joana, a mãe de Lourenço.",
+      "location": "Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall Páginas Familiares (ID 1062173)",
+          "url": "https://pagfam.geneall.net/1180/pessoas.php?id=1062173"
+        }
+      ],
+      "tags": [
+        "Primo da mãe",
+        "Pinto Coelho de Mendonça"
+      ]
+    },
+    {
+      "id": "p_jose_gabriel_pinto_coelho",
+      "name": "José Gabriel Lopes Pinto Coelho",
+      "birthYear": 1965,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -1,
+      "role": "Primo direito da mãe · Filho de Maria Antónia",
+      "bio": "Nascido em 1965. Filho de Alfredo Augusto Ferreira Pinto Coelho de Mendonça e de Maria Antónia Nogueira de Sousa Lopes. Primo direito de Joana, a mãe de Lourenço.",
+      "location": "Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall Páginas Familiares (ID 1062173)",
+          "url": "https://pagfam.geneall.net/1180/pessoas.php?id=1062173"
+        }
+      ],
+      "tags": [
+        "Primo da mãe",
+        "Pinto Coelho de Mendonça"
+      ]
+    },
+    {
+      "id": "p_luis_bernardo_pinto_coelho",
+      "name": "Luís Bernardo Lopes Pinto Coelho",
+      "birthYear": 1966,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -1,
+      "role": "Primo direito da mãe · Filho de Maria Antónia",
+      "bio": "Nascido em 1966. Filho de Alfredo Augusto Ferreira Pinto Coelho de Mendonça e de Maria Antónia Nogueira de Sousa Lopes. Primo direito de Joana, a mãe de Lourenço.",
+      "location": "Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall Páginas Familiares (ID 1062173)",
+          "url": "https://pagfam.geneall.net/1180/pessoas.php?id=1062173"
+        }
+      ],
+      "tags": [
+        "Primo da mãe",
+        "Pinto Coelho de Mendonça"
+      ]
+    },
+    {
+      "id": "p_maria_margarida_pinto_coelho",
+      "name": "Maria Margarida Lopes Pinto Coelho",
+      "birthYear": 1968,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -1,
+      "role": "Prima direita da mãe · Filha de Maria Antónia",
+      "bio": "Nascida em 1968. Filha de Alfredo Augusto Ferreira Pinto Coelho de Mendonça e de Maria Antónia Nogueira de Sousa Lopes. Prima direita de Joana, a mãe de Lourenço.",
+      "location": "Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Geneall Páginas Familiares (ID 1062173)",
+          "url": "https://pagfam.geneall.net/1180/pessoas.php?id=1062173"
+        }
+      ],
+      "tags": [
+        "Prima da mãe",
+        "Pinto Coelho de Mendonça"
+      ]
+    },
+    {
+      "id": "p_jose_luis_matalonga",
+      "name": "José Luís Matalonga",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "matalonga",
+      "generation": -1,
+      "role": "Primo direito do pai · Filho de Pelegrín",
+      "bio": "Filho de Pelegrín José Jorge Matalonga Planas e irmão de Núria, segundo a família. Primo direito de José Maria, o pai de Lourenço.",
+      "location": "Portugal",
+      "verification": "primary_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Registo familiar direto (filiação primária)",
+          "url": "https://justica.gov.pt/Servicos/Pedir-certidao-de-nascimento"
+        }
+      ],
+      "tags": [
+        "Primo do pai",
+        "Ramo Catalão"
+      ]
     }
   ],
   "links": [
@@ -9934,14 +12046,6 @@
       "id": "g_32348--sibling--p_pelegrin_matalonga",
       "source": "g_32348",
       "target": "p_pelegrin_matalonga",
-      "type": "sibling",
-      "label": "Irmãos (Matalonga Planas)",
-      "verification": "archival_verified"
-    },
-    {
-      "id": "g_32348--sibling--p_nuria_matalonga",
-      "source": "g_32348",
-      "target": "p_nuria_matalonga",
       "type": "sibling",
       "label": "Irmãos (Matalonga Planas)",
       "verification": "archival_verified"
@@ -13649,6 +15753,950 @@
       "type": "parent_child",
       "label": "Mãe",
       "verification": "geneall_verified"
+    },
+    {
+      "id": "p_francisco_silva_araujo_lopes--marriage--p_adelina_pereira_sousa",
+      "source": "p_francisco_silva_araujo_lopes",
+      "target": "p_adelina_pereira_sousa",
+      "type": "marriage",
+      "label": "Casamento",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_francisco_silva_araujo_lopes--parent_child--p_manuel_sousa_lopes",
+      "source": "p_francisco_silva_araujo_lopes",
+      "target": "p_manuel_sousa_lopes",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_adelina_pereira_sousa--parent_child--p_manuel_sousa_lopes",
+      "source": "p_adelina_pereira_sousa",
+      "target": "p_manuel_sousa_lopes",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_manuel_nogueira--marriage--p_francisca_rocha_melo",
+      "source": "p_manuel_nogueira",
+      "target": "p_francisca_rocha_melo",
+      "type": "marriage",
+      "label": "Casamento",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_manuel_nogueira--parent_child--p_elvira_nogueira_sousa_lopes",
+      "source": "p_manuel_nogueira",
+      "target": "p_elvira_nogueira_sousa_lopes",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_francisca_rocha_melo--parent_child--p_elvira_nogueira_sousa_lopes",
+      "source": "p_francisca_rocha_melo",
+      "target": "p_elvira_nogueira_sousa_lopes",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_antonio_jose_araujo_lopes--marriage--p_maria_rosa_andiao",
+      "source": "p_antonio_jose_araujo_lopes",
+      "target": "p_maria_rosa_andiao",
+      "type": "marriage",
+      "label": "Casamento",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_antonio_jose_araujo_lopes--parent_child--p_francisco_silva_araujo_lopes",
+      "source": "p_antonio_jose_araujo_lopes",
+      "target": "p_francisco_silva_araujo_lopes",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_maria_rosa_andiao--parent_child--p_francisco_silva_araujo_lopes",
+      "source": "p_maria_rosa_andiao",
+      "target": "p_francisco_silva_araujo_lopes",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_manuel_joaquim_sousa--marriage--p_joana_pereira_louro",
+      "source": "p_manuel_joaquim_sousa",
+      "target": "p_joana_pereira_louro",
+      "type": "marriage",
+      "label": "Casamento",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_manuel_joaquim_sousa--parent_child--p_adelina_pereira_sousa",
+      "source": "p_manuel_joaquim_sousa",
+      "target": "p_adelina_pereira_sousa",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_joana_pereira_louro--parent_child--p_adelina_pereira_sousa",
+      "source": "p_joana_pereira_louro",
+      "target": "p_adelina_pereira_sousa",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_jose_nogueira_bustelo--marriage--p_maria_ribeiro_nespereira",
+      "source": "p_jose_nogueira_bustelo",
+      "target": "p_maria_ribeiro_nespereira",
+      "type": "marriage",
+      "label": "Casamento",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_jose_nogueira_bustelo--parent_child--p_manuel_nogueira",
+      "source": "p_jose_nogueira_bustelo",
+      "target": "p_manuel_nogueira",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_maria_ribeiro_nespereira--parent_child--p_manuel_nogueira",
+      "source": "p_maria_ribeiro_nespereira",
+      "target": "p_manuel_nogueira",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_jose_antonio_melo--marriage--p_maria_coelho_rocha",
+      "source": "p_jose_antonio_melo",
+      "target": "p_maria_coelho_rocha",
+      "type": "marriage",
+      "label": "Casamento",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_jose_antonio_melo--parent_child--p_francisca_rocha_melo",
+      "source": "p_jose_antonio_melo",
+      "target": "p_francisca_rocha_melo",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_maria_coelho_rocha--parent_child--p_francisca_rocha_melo",
+      "source": "p_maria_coelho_rocha",
+      "target": "p_francisca_rocha_melo",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_sebastiao_araujo_lopes--marriage--p_antonia_rodrigues_costa",
+      "source": "p_sebastiao_araujo_lopes",
+      "target": "p_antonia_rodrigues_costa",
+      "type": "marriage",
+      "label": "Casamento",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_sebastiao_araujo_lopes--parent_child--p_antonio_jose_araujo_lopes",
+      "source": "p_sebastiao_araujo_lopes",
+      "target": "p_antonio_jose_araujo_lopes",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_antonia_rodrigues_costa--parent_child--p_antonio_jose_araujo_lopes",
+      "source": "p_antonia_rodrigues_costa",
+      "target": "p_antonio_jose_araujo_lopes",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_domingos_antonio_andiao--marriage--p_margarida_rosa_brufe",
+      "source": "p_domingos_antonio_andiao",
+      "target": "p_margarida_rosa_brufe",
+      "type": "marriage",
+      "label": "Casamento",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_domingos_antonio_andiao--parent_child--p_maria_rosa_andiao",
+      "source": "p_domingos_antonio_andiao",
+      "target": "p_maria_rosa_andiao",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_margarida_rosa_brufe--parent_child--p_maria_rosa_andiao",
+      "source": "p_margarida_rosa_brufe",
+      "target": "p_maria_rosa_andiao",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_francisco_jose_sousa--marriage--p_ana_maria_lopes",
+      "source": "p_francisco_jose_sousa",
+      "target": "p_ana_maria_lopes",
+      "type": "marriage",
+      "label": "Casamento",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_francisco_jose_sousa--parent_child--p_manuel_joaquim_sousa",
+      "source": "p_francisco_jose_sousa",
+      "target": "p_manuel_joaquim_sousa",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_ana_maria_lopes--parent_child--p_manuel_joaquim_sousa",
+      "source": "p_ana_maria_lopes",
+      "target": "p_manuel_joaquim_sousa",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_jose_antonio_pereira--marriage--p_mariana_teresa_costa",
+      "source": "p_jose_antonio_pereira",
+      "target": "p_mariana_teresa_costa",
+      "type": "marriage",
+      "label": "Casamento",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_jose_antonio_pereira--parent_child--p_joana_pereira_louro",
+      "source": "p_jose_antonio_pereira",
+      "target": "p_joana_pereira_louro",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_mariana_teresa_costa--parent_child--p_joana_pereira_louro",
+      "source": "p_mariana_teresa_costa",
+      "target": "p_joana_pereira_louro",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_sebastiao_jose_nogueira--marriage--p_maria_sao_jose",
+      "source": "p_sebastiao_jose_nogueira",
+      "target": "p_maria_sao_jose",
+      "type": "marriage",
+      "label": "Casamento",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_sebastiao_jose_nogueira--parent_child--p_jose_nogueira_bustelo",
+      "source": "p_sebastiao_jose_nogueira",
+      "target": "p_jose_nogueira_bustelo",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_maria_sao_jose--parent_child--p_jose_nogueira_bustelo",
+      "source": "p_maria_sao_jose",
+      "target": "p_jose_nogueira_bustelo",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_manuel_jose_ribeiro--marriage--p_maria_pacheca",
+      "source": "p_manuel_jose_ribeiro",
+      "target": "p_maria_pacheca",
+      "type": "marriage",
+      "label": "Casamento",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_manuel_jose_ribeiro--parent_child--p_maria_ribeiro_nespereira",
+      "source": "p_manuel_jose_ribeiro",
+      "target": "p_maria_ribeiro_nespereira",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_maria_pacheca--parent_child--p_maria_ribeiro_nespereira",
+      "source": "p_maria_pacheca",
+      "target": "p_maria_ribeiro_nespereira",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_antonio_jose_melo--marriage--p_maria_joaquina_rocha",
+      "source": "p_antonio_jose_melo",
+      "target": "p_maria_joaquina_rocha",
+      "type": "marriage",
+      "label": "Casamento",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_antonio_jose_melo--parent_child--p_jose_antonio_melo",
+      "source": "p_antonio_jose_melo",
+      "target": "p_jose_antonio_melo",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_maria_joaquina_rocha--parent_child--p_jose_antonio_melo",
+      "source": "p_maria_joaquina_rocha",
+      "target": "p_jose_antonio_melo",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_antonio_freitas_novelas--marriage--p_francisca_coelho_rocha",
+      "source": "p_antonio_freitas_novelas",
+      "target": "p_francisca_coelho_rocha",
+      "type": "marriage",
+      "label": "Casamento",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_antonio_freitas_novelas--parent_child--p_maria_coelho_rocha",
+      "source": "p_antonio_freitas_novelas",
+      "target": "p_maria_coelho_rocha",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_francisca_coelho_rocha--parent_child--p_maria_coelho_rocha",
+      "source": "p_francisca_coelho_rocha",
+      "target": "p_maria_coelho_rocha",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_francisco_araujo_lopes--marriage--p_luisa_silva_nine",
+      "source": "p_francisco_araujo_lopes",
+      "target": "p_luisa_silva_nine",
+      "type": "marriage",
+      "label": "Casamento",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_francisco_araujo_lopes--parent_child--p_sebastiao_araujo_lopes",
+      "source": "p_francisco_araujo_lopes",
+      "target": "p_sebastiao_araujo_lopes",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_luisa_silva_nine--parent_child--p_sebastiao_araujo_lopes",
+      "source": "p_luisa_silva_nine",
+      "target": "p_sebastiao_araujo_lopes",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_inacio_rodrigues--marriage--p_joaquina_maria",
+      "source": "p_inacio_rodrigues",
+      "target": "p_joaquina_maria",
+      "type": "marriage",
+      "label": "Casamento",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_inacio_rodrigues--parent_child--p_antonia_rodrigues_costa",
+      "source": "p_inacio_rodrigues",
+      "target": "p_antonia_rodrigues_costa",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_joaquina_maria--parent_child--p_antonia_rodrigues_costa",
+      "source": "p_joaquina_maria",
+      "target": "p_antonia_rodrigues_costa",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_manuel_andian--marriage--p_melchora_galiza",
+      "source": "p_manuel_andian",
+      "target": "p_melchora_galiza",
+      "type": "marriage",
+      "label": "Casamento",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_manuel_andian--parent_child--p_domingos_antonio_andiao",
+      "source": "p_manuel_andian",
+      "target": "p_domingos_antonio_andiao",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_melchora_galiza--parent_child--p_domingos_antonio_andiao",
+      "source": "p_melchora_galiza",
+      "target": "p_domingos_antonio_andiao",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_manuel_jose_araujo_brufe--marriage--p_ana_maria_brufe",
+      "source": "p_manuel_jose_araujo_brufe",
+      "target": "p_ana_maria_brufe",
+      "type": "marriage",
+      "label": "Casamento",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_manuel_jose_araujo_brufe--parent_child--p_margarida_rosa_brufe",
+      "source": "p_manuel_jose_araujo_brufe",
+      "target": "p_margarida_rosa_brufe",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_ana_maria_brufe--parent_child--p_margarida_rosa_brufe",
+      "source": "p_ana_maria_brufe",
+      "target": "p_margarida_rosa_brufe",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_antonio_jose_pereira--marriage--p_maria_josefa_vila_nova",
+      "source": "p_antonio_jose_pereira",
+      "target": "p_maria_josefa_vila_nova",
+      "type": "marriage",
+      "label": "Casamento",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_antonio_jose_pereira--parent_child--p_jose_antonio_pereira",
+      "source": "p_antonio_jose_pereira",
+      "target": "p_jose_antonio_pereira",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_maria_josefa_vila_nova--parent_child--p_jose_antonio_pereira",
+      "source": "p_maria_josefa_vila_nova",
+      "target": "p_jose_antonio_pereira",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_jose_francisco_costa--marriage--p_maria_costa_louro",
+      "source": "p_jose_francisco_costa",
+      "target": "p_maria_costa_louro",
+      "type": "marriage",
+      "label": "Casamento",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_jose_francisco_costa--parent_child--p_mariana_teresa_costa",
+      "source": "p_jose_francisco_costa",
+      "target": "p_mariana_teresa_costa",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_maria_costa_louro--parent_child--p_mariana_teresa_costa",
+      "source": "p_maria_costa_louro",
+      "target": "p_mariana_teresa_costa",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_antonio_lopes_araujo--marriage--p_maria_josefa_araujo_silva",
+      "source": "p_antonio_lopes_araujo",
+      "target": "p_maria_josefa_araujo_silva",
+      "type": "marriage",
+      "label": "Casamento",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_antonio_lopes_araujo--parent_child--p_francisco_araujo_lopes",
+      "source": "p_antonio_lopes_araujo",
+      "target": "p_francisco_araujo_lopes",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_maria_josefa_araujo_silva--parent_child--p_francisco_araujo_lopes",
+      "source": "p_maria_josefa_araujo_silva",
+      "target": "p_francisco_araujo_lopes",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_domingos_silva_nine--marriage--p_joana_carvalho_nine",
+      "source": "p_domingos_silva_nine",
+      "target": "p_joana_carvalho_nine",
+      "type": "marriage",
+      "label": "Casamento",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_domingos_silva_nine--parent_child--p_luisa_silva_nine",
+      "source": "p_domingos_silva_nine",
+      "target": "p_luisa_silva_nine",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_joana_carvalho_nine--parent_child--p_luisa_silva_nine",
+      "source": "p_joana_carvalho_nine",
+      "target": "p_luisa_silva_nine",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_antonio_rodrigues_calendario--marriage--p_rosa_silva_outiz",
+      "source": "p_antonio_rodrigues_calendario",
+      "target": "p_rosa_silva_outiz",
+      "type": "marriage",
+      "label": "Casamento",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_antonio_rodrigues_calendario--parent_child--p_inacio_rodrigues",
+      "source": "p_antonio_rodrigues_calendario",
+      "target": "p_inacio_rodrigues",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_rosa_silva_outiz--parent_child--p_inacio_rodrigues",
+      "source": "p_rosa_silva_outiz",
+      "target": "p_inacio_rodrigues",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_maria_josefa_solteira--parent_child--p_joaquina_maria",
+      "source": "p_maria_josefa_solteira",
+      "target": "p_joaquina_maria",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_joao_lopes_viatodos--marriage--p_joana_araujo_viatodos",
+      "source": "p_joao_lopes_viatodos",
+      "target": "p_joana_araujo_viatodos",
+      "type": "marriage",
+      "label": "Casamento",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_joao_lopes_viatodos--parent_child--p_antonio_lopes_araujo",
+      "source": "p_joao_lopes_viatodos",
+      "target": "p_antonio_lopes_araujo",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_joana_araujo_viatodos--parent_child--p_antonio_lopes_araujo",
+      "source": "p_joana_araujo_viatodos",
+      "target": "p_antonio_lopes_araujo",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_jose_araujo_louro--marriage--p_maria_silva_louro",
+      "source": "p_jose_araujo_louro",
+      "target": "p_maria_silva_louro",
+      "type": "marriage",
+      "label": "Casamento",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_jose_araujo_louro--parent_child--p_maria_josefa_araujo_silva",
+      "source": "p_jose_araujo_louro",
+      "target": "p_maria_josefa_araujo_silva",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_maria_silva_louro--parent_child--p_maria_josefa_araujo_silva",
+      "source": "p_maria_silva_louro",
+      "target": "p_maria_josefa_araujo_silva",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_damasio_lopes--marriage--p_eugenia_francisca",
+      "source": "p_damasio_lopes",
+      "target": "p_eugenia_francisca",
+      "type": "marriage",
+      "label": "Casamento",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_damasio_lopes--parent_child--p_joao_lopes_viatodos",
+      "source": "p_damasio_lopes",
+      "target": "p_joao_lopes_viatodos",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_eugenia_francisca--parent_child--p_joao_lopes_viatodos",
+      "source": "p_eugenia_francisca",
+      "target": "p_joao_lopes_viatodos",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_tristao_araujo--marriage--p_agueda_francisca",
+      "source": "p_tristao_araujo",
+      "target": "p_agueda_francisca",
+      "type": "marriage",
+      "label": "Casamento",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_tristao_araujo--parent_child--p_joana_araujo_viatodos",
+      "source": "p_tristao_araujo",
+      "target": "p_joana_araujo_viatodos",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_agueda_francisca--parent_child--p_joana_araujo_viatodos",
+      "source": "p_agueda_francisca",
+      "target": "p_joana_araujo_viatodos",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_domingos_costa_marchante--marriage--p_ana_leitoa_filha",
+      "source": "p_domingos_costa_marchante",
+      "target": "p_ana_leitoa_filha",
+      "type": "marriage",
+      "label": "Casamento",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_domingos_costa_marchante--parent_child--p_damasio_lopes",
+      "source": "p_domingos_costa_marchante",
+      "target": "p_damasio_lopes",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_ana_leitoa_filha--parent_child--p_damasio_lopes",
+      "source": "p_ana_leitoa_filha",
+      "target": "p_damasio_lopes",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_manuel_martins_lama--marriage--p_madalena_francisca",
+      "source": "p_manuel_martins_lama",
+      "target": "p_madalena_francisca",
+      "type": "marriage",
+      "label": "Casamento",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_manuel_martins_lama--parent_child--p_eugenia_francisca",
+      "source": "p_manuel_martins_lama",
+      "target": "p_eugenia_francisca",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_madalena_francisca--parent_child--p_eugenia_francisca",
+      "source": "p_madalena_francisca",
+      "target": "p_eugenia_francisca",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_pedro_araujo_sisto--parent_child--p_tristao_araujo",
+      "source": "p_pedro_araujo_sisto",
+      "target": "p_tristao_araujo",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_custodia_sisto--parent_child--p_tristao_araujo",
+      "source": "p_custodia_sisto",
+      "target": "p_tristao_araujo",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_marcos_francisco--parent_child--p_agueda_francisca",
+      "source": "p_marcos_francisco",
+      "target": "p_agueda_francisca",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_domingas_venda--parent_child--p_agueda_francisca",
+      "source": "p_domingas_venda",
+      "target": "p_agueda_francisca",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_domingos_costa_gondifelos--marriage--p_maria_antonia_gondifelos",
+      "source": "p_domingos_costa_gondifelos",
+      "target": "p_maria_antonia_gondifelos",
+      "type": "marriage",
+      "label": "Casamento",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_domingos_costa_gondifelos--parent_child--p_domingos_costa_marchante",
+      "source": "p_domingos_costa_gondifelos",
+      "target": "p_domingos_costa_marchante",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_maria_antonia_gondifelos--parent_child--p_domingos_costa_marchante",
+      "source": "p_maria_antonia_gondifelos",
+      "target": "p_domingos_costa_marchante",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_joao_lopes_cambeses--marriage--p_ana_leitoa_mae",
+      "source": "p_joao_lopes_cambeses",
+      "target": "p_ana_leitoa_mae",
+      "type": "marriage",
+      "label": "Casamento",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_joao_lopes_cambeses--parent_child--p_ana_leitoa_filha",
+      "source": "p_joao_lopes_cambeses",
+      "target": "p_ana_leitoa_filha",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_ana_leitoa_mae--parent_child--p_ana_leitoa_filha",
+      "source": "p_ana_leitoa_mae",
+      "target": "p_ana_leitoa_filha",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_domingos_fernandes_cambeses--marriage--p_barbora_fernandes",
+      "source": "p_domingos_fernandes_cambeses",
+      "target": "p_barbora_fernandes",
+      "type": "marriage",
+      "label": "Casamento",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_domingos_fernandes_cambeses--parent_child--p_joao_lopes_cambeses",
+      "source": "p_domingos_fernandes_cambeses",
+      "target": "p_joao_lopes_cambeses",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_barbora_fernandes--parent_child--p_joao_lopes_cambeses",
+      "source": "p_barbora_fernandes",
+      "target": "p_joao_lopes_cambeses",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_adriao_luis--marriage--p_gracia_leitoa",
+      "source": "p_adriao_luis",
+      "target": "p_gracia_leitoa",
+      "type": "marriage",
+      "label": "Casamento",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_adriao_luis--parent_child--p_ana_leitoa_mae",
+      "source": "p_adriao_luis",
+      "target": "p_ana_leitoa_mae",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_gracia_leitoa--parent_child--p_ana_leitoa_mae",
+      "source": "p_gracia_leitoa",
+      "target": "p_ana_leitoa_mae",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_alfredo_pinto_coelho--marriage--p_maria_antonia_sousa_lopes",
+      "source": "p_alfredo_pinto_coelho",
+      "target": "p_maria_antonia_sousa_lopes",
+      "type": "marriage",
+      "label": "Casamento",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "p_alfredo_pinto_coelho--parent_child--p_isabel_maria_pinto_coelho",
+      "source": "p_alfredo_pinto_coelho",
+      "target": "p_isabel_maria_pinto_coelho",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "p_maria_antonia_sousa_lopes--parent_child--p_isabel_maria_pinto_coelho",
+      "source": "p_maria_antonia_sousa_lopes",
+      "target": "p_isabel_maria_pinto_coelho",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "p_alfredo_pinto_coelho--parent_child--p_alfredo_manuel_pinto_coelho",
+      "source": "p_alfredo_pinto_coelho",
+      "target": "p_alfredo_manuel_pinto_coelho",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "p_maria_antonia_sousa_lopes--parent_child--p_alfredo_manuel_pinto_coelho",
+      "source": "p_maria_antonia_sousa_lopes",
+      "target": "p_alfredo_manuel_pinto_coelho",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "p_alfredo_pinto_coelho--parent_child--p_jose_gabriel_pinto_coelho",
+      "source": "p_alfredo_pinto_coelho",
+      "target": "p_jose_gabriel_pinto_coelho",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "p_maria_antonia_sousa_lopes--parent_child--p_jose_gabriel_pinto_coelho",
+      "source": "p_maria_antonia_sousa_lopes",
+      "target": "p_jose_gabriel_pinto_coelho",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "p_alfredo_pinto_coelho--parent_child--p_luis_bernardo_pinto_coelho",
+      "source": "p_alfredo_pinto_coelho",
+      "target": "p_luis_bernardo_pinto_coelho",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "p_maria_antonia_sousa_lopes--parent_child--p_luis_bernardo_pinto_coelho",
+      "source": "p_maria_antonia_sousa_lopes",
+      "target": "p_luis_bernardo_pinto_coelho",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "p_alfredo_pinto_coelho--parent_child--p_maria_margarida_pinto_coelho",
+      "source": "p_alfredo_pinto_coelho",
+      "target": "p_maria_margarida_pinto_coelho",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "p_maria_antonia_sousa_lopes--parent_child--p_maria_margarida_pinto_coelho",
+      "source": "p_maria_antonia_sousa_lopes",
+      "target": "p_maria_margarida_pinto_coelho",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "p_pelegrin_matalonga--parent_child--p_nuria_matalonga",
+      "source": "p_pelegrin_matalonga",
+      "target": "p_nuria_matalonga",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "primary_verified"
+    },
+    {
+      "id": "p_pelegrin_matalonga--parent_child--p_jose_luis_matalonga",
+      "source": "p_pelegrin_matalonga",
+      "target": "p_jose_luis_matalonga",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "primary_verified"
+    },
+    {
+      "id": "p_nuria_matalonga--sibling--p_jose_luis_matalonga",
+      "source": "p_nuria_matalonga",
+      "target": "p_jose_luis_matalonga",
+      "type": "sibling",
+      "label": "Irmãos",
+      "verification": "primary_verified"
     }
   ]
 }

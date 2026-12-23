@@ -209,7 +209,7 @@ function spread(wanted: readonly number[], gap: number, limit: number): number[]
 }
 
 /**
- * The farming families of Viseu, Góis and Arganil: everyone above generation 6 who is on no royal line. Each
+ * The farming families of Viseu, Góis, Arganil and the Minho: everyone above generation 6 who is on no royal line. Each
  * ring keeps the order of the one inside it, so no two lines of descent cross, and fills the open sky
  * anticlockwise of the trunk.
  */
@@ -273,17 +273,23 @@ const FIXED: Record<string, [r: number, bearing: number]> = {
   p_manuel_artur_sousa_lopes: [376, 209],
   p_manuel_jose_sousa_lopes: [300, 216],
   p_jose_sousa_lopes: [376, 223],
-  p_maria_antonia_sousa_lopes: [300, 230],
+  // Maria Antónia ends the outer row, so that her husband and children fit beyond her.
+  p_maria_antonia_sousa_lopes: [376, 265],
+  p_alfredo_pinto_coelho: [450, 252],
+  p_isabel_maria_pinto_coelho: [450, 260.5],
+  p_alfredo_manuel_pinto_coelho: [450, 269],
+  p_jose_gabriel_pinto_coelho: [450, 277.5],
+  p_luis_bernardo_pinto_coelho: [512, 264.5],
+  p_maria_margarida_pinto_coelho: [512, 273],
   p_maria_manuela_sousa_lopes: [376, 237],
   p_maria_jose_sousa_lopes: [300, 244],
   p_maria_elvira_sousa_lopes: [376, 251],
   p_mara_adelina_sousa_lopes: [300, 258],
-  p_manuel_sousa_lopes: [450, 214],
-  p_elvira_nogueira_sousa_lopes: [450, 230],
   // Matalonga y Planas
   p_sofia_matalonga: [376, 279],
-  p_josefa_matalonga: [300, 274],
-  p_nuria_matalonga: [300, 290],
+  p_josefa_matalonga: [450, 287],
+  p_jose_luis_matalonga: [300, 278],
+  p_nuria_matalonga: [300, 291],
   p_pelegrin_matalonga: [376, 295],
   [ID.luisFrancisco]: [300, 312],
   ctx_terrassa_matalonga: [470, 304],
@@ -296,6 +302,8 @@ function computeAstrolabe(): Map<string, Point> {
   const placed: Placed = new Map();
   for (const [id, [r, bearing]] of Object.entries(FIXED)) placed.set(id, { r: r * FIXED_SCALE, bearing });
 
+  layoutFan({ root: 'p_manuel_sousa_lopes', depth: 3, maxDepth: 6, from: 194, to: 225 }, placed);
+  layoutFan({ root: 'p_elvira_nogueira_sousa_lopes', depth: 3, maxDepth: 6, from: 225, to: 256 }, placed);
   layoutFan({ root: ID.fernanda, depth: 2, maxDepth: 6, from: 312, to: 374 }, placed);
   layoutFan({ root: 'g_34459', depth: 1, maxDepth: 6, from: 22, to: 96 }, placed);
   layoutFan({ root: 'g_34460', depth: 1, maxDepth: 5, from: 96, to: 164 }, placed);

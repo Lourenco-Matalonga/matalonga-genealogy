@@ -61,7 +61,7 @@ describe('eraScale', () => {
 
 describe('astrolabe layout', () => {
   it('places everyone, with the family core where the design fixes it', () => {
-    expect(astrolabe.size).toBe(384);
+    expect(astrolabe.size).toBe(462);
     expect(astrolabe.size).toBe(people.length);
     const near = (id: string, x: number, y: number) => {
       expect(astrolabe.get(id)!.x).toBeCloseTo(x, 6);
@@ -200,7 +200,7 @@ describe('lines of descent on the astrolabe', () => {
       if (key.includes(',')) families.set(key, (families.get(key) ?? new Set()).add(target));
     }
     const large = [...families].filter(([, children]) => children.size > 1);
-    expect(large.length).toBe(9);
+    expect(large.length).toBe(10);
     expect(large.map(([, children]) => children.size)).toContain(9);
     for (const [key, children] of large) {
       const [a, b] = key.split(',') as [string, string];

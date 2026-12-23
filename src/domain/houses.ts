@@ -73,12 +73,12 @@ export const HOUSES: Record<HouseId, House> = {
     shape: 'circle',
     seat: 'Louro, Vila Nova de Famalicão',
     summary:
-      'Industriais e viticultores do Minho. Em 1927, Manuel de Sousa Lopes fundou no Louro a empresa que deu origem à SEPOL, referência nacional em botões e acessórios têxteis, e adquiriu a Quinta do Cruzeiro e a Quinta da Senra. Com Elvira Melo Nogueira, natural de Bustelo (Penafiel), teve nove filhos, que em 1971 constituíram com a mãe a Sociedade Agrícola da Casa do Cruzeiro. Em 1977, Manuel Artur comprou a Casa da Torre, hoje Adega Casa da Torre.',
-    trail: [{ place: 'Penafiel (Bustelo)' }, { place: 'Louro' }, { place: 'Famalicão' }, { place: 'Porto (Massarelos)' }],
+      'Lavradores, artífices e depois industriais do Minho. Os livros paroquiais seguem a linha dos Lopes por onze gerações, do Louro a Viatodos e a Cambeses (Barcelos), onde João Lopes casou em 1645. Em 1927, Manuel de Sousa Lopes fundou no Louro a empresa que deu origem à SEPOL, referência nacional em botões e acessórios têxteis, e adquiriu a Quinta do Cruzeiro e a Quinta da Senra. Com Elvira Melo Nogueira, filha de lavradores de Bustelo (Penafiel), teve nove filhos, que em 1971 constituíram com a mãe a Sociedade Agrícola da Casa do Cruzeiro. Em 1977, Manuel Artur comprou a Casa da Torre, hoje Adega Casa da Torre.',
+    trail: [{ place: 'Cambeses (Barcelos)' }, { place: 'Viatodos' }, { place: 'Penafiel (Bustelo)' }, { place: 'Louro' }, { place: 'Famalicão' }, { place: 'Porto (Massarelos)' }],
     etymology:
-      'Nogueira é a árvore da noz. Sousa vem do rio Sousa, no Norte. Lopes é patronímico: filho de Lopo, do latim lupus, lobo.',
+      'Nogueira é a árvore da noz. Sousa vem do rio Sousa, no Norte, e entrou na família com Adelina Pereira de Sousa, casada em 1897. Lopes é patronímico: filho de Lopo, do latim lupus, lobo. Damásio, batizado em 1694, era filho de um Costa e ficou com o Lopes do avô materno.',
     heraldry:
-      'A base de dados não regista brasão para esta linha. Nada a liga à Casa medieval de Sousa, e o mapa não o sugere.',
+      'A base de dados não regista brasão para esta linha. Os livros paroquiais mostram lavradores e artífices, e nada a liga à Casa medieval de Sousa.',
   },
   pollmann_georgi: {
     id: 'pollmann_georgi',

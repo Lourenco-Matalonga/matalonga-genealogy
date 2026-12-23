@@ -1,6 +1,6 @@
 # Arquivo Matalonga · Malha Genealógica
 
-An interactive genealogy of 384 people and 477 links, from 580 to 2025. The interface is in European Portuguese.
+An interactive genealogy of 462 people and 594 links, from 580 to 2025. The interface is in European Portuguese.
 
     pnpm install
     pnpm dev         # local development
@@ -26,11 +26,13 @@ What the app will not claim:
   Freire (*Brasões da Sala de Sintra*, II, pp. 219–238) calls the letter behind D. Pedro Gil de Albuquerque a forgery, the
   earliest statement found that Maria Gil was his daughter dates from 1890, and FMG *Medieval Lands* lists no Juana among the
   count of Prades' children. Read the line as unproven tradition.
+- **Sousa Lopes** (his mother's line) is followed in the parish registers of Louro, Viatodos, Cambeses and Bustelo, each cited in the
+  dossier, back to João Lopes's marriage at Cambeses in 1645. Readings that are not certain are flagged in the text.
 - **Royal crowns** appear only where a recorded chain reaches a sovereign. The dataset flags
   7 more people as royal without holding a chain; their dossier says so. Ancestors of sovereigns with no sovereign
   above them (Santo Arnulfo, the counts of Barcelona, the dukes of Normandy and Aquitaine, El Cid, Vladimir I of Kiev) belong
   to the line but are not crowned.
-- **Homepage sources** are labelled. Eleven people cite an institution with no public link to the record.
+- **Homepage sources** are labelled. Twelve people cite an institution with no public link to the record.
 - **Missing birth years** are shown as "ano não registado", or as "† 1204" when only the death year is known.
   Chronos estimates a position for them only for layout.
 - **Kinship terms** are named up to tetravô, then numbered as generations minus one (37 generations: 36.º avô),

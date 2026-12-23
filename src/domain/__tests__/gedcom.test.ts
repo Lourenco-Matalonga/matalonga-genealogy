@@ -113,8 +113,8 @@ describe('GEDCOM contents', () => {
   const get = (id: string) => all.find((r) => r.xref === xrefOf(id))!;
 
   it('holds everyone, and leaves heritage context out when only verified entries are asked for', () => {
-    expect(count(all, 'INDI')).toBe(384);
-    expect(count(verified, 'INDI')).toBe(383);
+    expect(count(all, 'INDI')).toBe(462);
+    expect(count(verified, 'INDI')).toBe(461);
     // Three couples or parents have no other child here than the doubtful one, so they lose their family.
     expect(count(verified, 'FAM')).toBe(count(all, 'FAM') - 3);
     expect(FILES[0][1]).toContain('Filiação duvidosa');
@@ -142,7 +142,7 @@ describe('GEDCOM contents', () => {
     const f = all.find((r) => r.xref === family)!;
     expect([...values(f, 'HUSB'), ...values(f, 'WIFE')]).toEqual([]);
     expect(values(f, 'CHIL')).toHaveLength(siblingsOf(ID.luisFrancisco).length + 1);
-    expect(values(f, 'CHIL').map((x) => names(all.find((r) => r.xref === x)!))).toContain('Núria /Matalonga Planas/');
+    expect(values(f, 'CHIL').map((x) => names(all.find((r) => r.xref === x)!))).toContain('Josefa /Matalonga Planas/');
   });
   it('writes names, titles and years as the archive has them', () => {
     expect(values(get(ID.lourenco), 'NAME')).toEqual(['Lourenço /Sousa Lopes Matalonga/']);

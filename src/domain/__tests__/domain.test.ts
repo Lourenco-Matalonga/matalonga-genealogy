@@ -12,6 +12,7 @@ import {
   people,
   person,
   recheckedLinks,
+  related,
   siblingsOf,
 } from '../graph';
 import { ancestorDepths, ancestralShares, depthsFromLourenco, depthsFromMariaRita, formatShare, generationsBack } from '../generation';
@@ -41,13 +42,13 @@ import { fold, searchPeople } from '../search';
 const anyPerson = fc.constantFrom(...people.map((p) => p.id));
 
 describe('dataset', () => {
-  it('validates all 384 people and 477 links', () => {
+  it('validates all 462 people and 594 links', () => {
     const d = datasetSchema.parse(raw);
-    expect(d.people).toHaveLength(384);
-    expect(d.links).toHaveLength(477);
+    expect(d.people).toHaveLength(462);
+    expect(d.links).toHaveLength(594);
     expect(d.meta).toMatchObject({
-      totalPeople: 384,
-      totalLinks: 477,
+      totalPeople: 462,
+      totalLinks: 594,
       earliestYear: 580,
       latestYear: 2025,
       timeSpanYears: 1445,
@@ -160,10 +161,25 @@ describe('dataset', () => {
           }
       return seen.size;
     };
-    expect(reach(false)).toBe(384);
+    expect(reach(false)).toBe(462);
     // Twelve people hang only on doubtful parentages: from Vila Viçosa up to Pedro Gil and Juana.
-    expect(reach(true)).toBe(371);
-    expect(verifiedPeopleCount).toBe(383);
+    expect(reach(true)).toBe(449);
+    expect(verifiedPeopleCount).toBe(461);
+  });
+});
+
+describe('Sousa Lopes line', () => {
+  it('runs from Lourenço to Cambeses, thirteen generations back, through parentages the registers support', () => {
+    const depths = ancestorDepths(ID.lourenco, true);
+    expect(depths.get('p_joao_lopes_cambeses')).toBe(12);
+    for (const id of ['p_domingos_fernandes_cambeses', 'p_barbora_fernandes', 'p_adriao_luis', 'p_gracia_leitoa']) expect(depths.get(id), id).toBe(13);
+    expect(depths.get('p_domingos_antonio_andiao')).toBe(6);
+  });
+  it('makes Núria and José Luís children of Pelegrín, not his sisters and brothers', () => {
+    const children = related('p_pelegrin_matalonga', 'child').map((p) => p.id).sort();
+    expect(children).toEqual(['p_jose_luis_matalonga', 'p_nuria_matalonga']);
+    expect(siblingsOf('p_nuria_matalonga').map((p) => p.id)).toEqual(['p_jose_luis_matalonga']);
+    expect(siblingsOf(ID.luisFrancisco).map((p) => p.id)).not.toContain('p_nuria_matalonga');
   });
 });
 
@@ -187,7 +203,7 @@ describe('provenance', () => {
     for (const p of people) expect(p.sources.length, p.id).toBeGreaterThan(0);
     expect(sourceKind('https://diariodarepublica.pt/')).toBe('portal');
     expect(sourceKind('https://geneall.net/pt/nome/1/x/')).toBe('record');
-    expect(people.filter((p) => !hasDirectRecord(p))).toHaveLength(11);
+    expect(people.filter((p) => !hasDirectRecord(p))).toHaveLength(12);
     expect(sourceLedger()[0]![0]).toBe('geneall.net');
   });
   it('cites each page once per person', () => {
@@ -574,8 +590,8 @@ describe('search', () => {
 describe('dossier quality', () => {
   const PLACEHOLDER = /Ancestral documentado no Geneall|Ancestral (?:fidalgo )?verificado(?: \(G| de Maria Rita)|Ancestral de Maria Rita \(G/;
 
-  it('leaves no generic placeholder in any of the 384 dossiers', () => {
-    expect(people).toHaveLength(384);
+  it('leaves no generic placeholder in any of the 462 dossiers', () => {
+    expect(people).toHaveLength(462);
     expect(people.filter((p) => PLACEHOLDER.test(p.role) || PLACEHOLDER.test(p.bio)).map((p) => p.id)).toEqual([]);
   });
   it('writes the computed generation in every (G#) role', () => {

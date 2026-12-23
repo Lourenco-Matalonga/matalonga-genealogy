@@ -26,7 +26,7 @@ export interface Region {
 export const REGIONS: Record<RegionId, Region> = {
   barcelona: { id: 'barcelona', name: 'Terrassa e Barcelona', short: 'Barcelona', at: [2.1, 41.5], places: /Terrassa|Collbató|Barcelona|Catalunha/ },
   aragao: { id: 'aragao', name: 'Aragão', short: 'Aragão', at: [-1.2, 41.7], places: /Aragão|Aragón|Prades|Huesca|Val[eê]ncia/ },
-  castela_leao: { id: 'castela_leao', name: 'Castela e Leão', short: 'Castela e Leão', at: [-4.6, 41.2], places: /Castela|Leão|(?:\/ |senhora? de )Albuquerque|Navarra|Burgos|Vivar|Soria|Zamora|Toledo|Valladolid|Medina del Campo|Lorca/ },
+  castela_leao: { id: 'castela_leao', name: 'Castela, Leão e Galiza', short: 'Castela e Leão', at: [-4.6, 41.2], places: /Castela|Leão|Galiza|(?:\/ |senhora? de )Albuquerque|Navarra|Burgos|Vivar|Soria|Zamora|Toledo|Valladolid|Medina del Campo|Lorca/ },
   aquitania: { id: 'aquitania', name: 'Aquitânia', short: 'Aquitânia', at: [0.2, 45.4], places: /Aquitânia|Bord[eé]us|Bordeaux|Montpellier/ },
   // The Angevins of Naples carry Anjou in their name and Naples in their title: the title places them.
   franca: { id: 'franca', name: 'Paris, Borgonha e Anjou', short: 'Paris e Borgonha', at: [3.4, 47.9], places: /Paris|Borgonha|Frância|França|Gonesse|Mantes|Montpensier|Anjou(?!, (?:rei|princesa) de Nápoles)|Loire|Orléans|Dijon|Chartres|Le Mans|Chinon/ },
@@ -41,7 +41,7 @@ export const REGIONS: Record<RegionId, Region> = {
   leste_europeu: { id: 'leste_europeu', name: 'Polónia, Hungria e Kiev', short: 'Kiev e Leste', at: [24, 50], places: /Kiev|Rus'|Polónia|Cracóvia|Hungria/ },
   minho: { id: 'minho', name: 'Minho, Basto e Douro', short: 'Minho', at: [-8.58, 41.77], portugal: true, places: /Minho|Ponte de Lima|Guimarães|Braga|Barcelos|Paredes de Coura|Mozelos|Viana do Castelo|Lanheses|Felgueiras|Celorico de Basto|Mondim de Basto|Ribeira de Pena|Peso da Régua/ },
   famalicao: { id: 'famalicao', name: 'Vila Nova de Famalicão', short: 'Famalicão', at: [-8.52, 41.41], portugal: true, places: /Famalicão|Calendário|\bLouro\b/ },
-  porto: { id: 'porto', name: 'Porto', short: 'Porto', at: [-8.63, 41.15], portugal: true, places: /Porto|Penafiel|Bustelo|Espinho|Massarelos|Nevogilde/ },
+  porto: { id: 'porto', name: 'Porto', short: 'Porto', at: [-8.63, 41.15], portugal: true, places: /Porto|Penafiel|Lousada|Bustelo|Espinho|Massarelos|Nevogilde/ },
   coimbra: { id: 'coimbra', name: 'Beira, Arganil e Coimbra', short: 'Arganil e Coimbra', at: [-8.05, 40.22], portugal: true, places: /Arganil|Coimbra|Beira|Viseu|Mortágua|Pampilhosa|Góis|Alvares|Simantorta|Colmeal|Benfeita|Vouzela|Ribafeita|Gumiei|São Pedro do Sul|Serrazes|Castro Daire|Cinfães|Gouveia|Castelo Rodrigo|Figueira da Foz|Oleiros|Leiria|Batalha,|Pombal/ },
   lisboa: { id: 'lisboa', name: 'Lisboa, Cascais e Alentejo', short: 'Lisboa e Cascais', at: [-9.14, 38.72], portugal: true, places: /Lisboa|Cascais|Mafra|Santarém|Palmela|Tancos|Évora|Vila Viçosa|Estremoz|Beja/ },
   bahia: { id: 'bahia', name: 'Bahia, Brasil', short: 'Bahia', at: [-38.97, -12.27], places: /Bahia/ },
