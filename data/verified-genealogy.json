@@ -243,7 +243,7 @@
       "house": "silva_sanches",
       "generation": -2,
       "role": "Avó paterna · Farmacêutica e herdeira da linhagem real Silva Sanches",
-      "bio": "Nascida em 1920, falecida em 1990. Farmacêutica registada no Sindicato Nacional dos Farmacêuticos. Filha do Coronel Álvaro Duarte da Silva Sanches (Presidente da Câmara de Arganil) e de Arminda das Neves Alves Caetano (irmã de Marcelo Caetano). Transmite a descendência real documentada no Geneall de D. Dinis, Jaime II de Aragão, D. Afonso III, D. Afonso Henriques, Guilherme I o Conquistador, Fernando I de Leão e Castela, Hugo Capeto e Carlos Magno, a que se juntam Frederico I Barbarossa, Aleixo I Comneno, Alfredo, o Grande, o Cid, Vladimir I de Kiev, Olavo II da Noruega, Henrique I, o Passarinheiro, Rogério II da Sicília e Haroldo II de Inglaterra. Essa descendência não está provada: falha na passagem de Vila Viçosa para Tancos, por volta de 1580, e na ligação aos senhores de Albuquerque e à casa de Prades, nos séculos XIV e XV. Documentada em «Os Sanches de Vila Viçosa» (p. 122).",
+      "bio": "Nascida em 1920, falecida em 1990. Farmacêutica registada no Sindicato Nacional dos Farmacêuticos. Filha do Coronel Álvaro Duarte da Silva Sanches (Presidente da Câmara de Arganil) e de Arminda das Neves Alves Caetano (irmã de Marcelo Caetano). Transmite a descendência real publicada no Geneall de D. Dinis, Jaime II de Aragão, D. Afonso III, D. Afonso Henriques, Guilherme I o Conquistador, Fernando I de Leão e Castela, Hugo Capeto e Carlos Magno, a que se juntam Frederico I Barbarossa, Aleixo I Comneno, Alfredo, o Grande, o Cid, Vladimir I de Kiev, Olavo II da Noruega, Henrique I, o Passarinheiro, Rogério II da Sicília e Haroldo II de Inglaterra. Essa descendência não está provada: falha na passagem de Vila Viçosa para Tancos, por volta de 1580, e na ligação aos senhores de Albuquerque e à casa de Prades, nos séculos XIV e XV. Documentada em «Os Sanches de Vila Viçosa» (p. 122).",
       "location": "Arganil / Lisboa, Portugal",
       "verification": "geneall_verified",
       "isRoyal": true,
@@ -3979,7 +3979,7 @@
       "house": "silva_sanches",
       "generation": -18,
       "role": "Casa de Prades · Coroa de Aragão (G18)",
-      "bio": "Nascida c. 1370, filha de Juan de Aragón, conde de Prades. Casou com D. Pedro Gil de Albuquerque. Mãe de D. Maria Gil de Prades. O Geneall adverte que as fontes não são seguras quanto aos pais: uma delas diz apenas que descendia de D. João de Prades, e os nobiliários espanhóis consultados não a identificam. A Medieval Lands (FMG) também não regista nenhuma Juana entre os filhos de Juan de Aragón e de Sancha Jiménez de Arenós. Referida em «Mouzinho de Albuquerque» (vol. I, p. 92).",
+      "bio": "Nascida c. 1370, filha de Juan de Aragón, conde de Prades. Casou com D. Pedro Gil de Albuquerque. Mãe de D. Maria Gil de Prades. O Geneall adverte que as fontes não são seguras quanto aos pais: uma delas diz apenas que descendia de D. João de Prades, e os nobiliários espanhóis consultados não a identificam. A Medieval Lands (FMG) também não regista nenhuma Juana entre os filhos de Juan de Aragón e de Sancha Jiménez de Arenós. Referida em «Mouzinho de Albuquerque» (vol. I, p. 92). O nobiliário atribuído a Miguel Acciaioli (séc. XVII), reproduzido em fac-símile num livro de 1967, diz que descendia de D. Ramón Berenguer, conde de Prades, e não de Juan. Dá-lhe um filho, Gil Afonso, e não menciona Maria Gil. Cópias posteriores leem «Paredes» em vez de «Prades».",
       "location": "Condado de Prades, Coroa de Aragão",
       "verification": "geneall_verified",
       "isRoyal": true,
@@ -3993,6 +3993,10 @@
         {
           "label": "Medieval Lands (FMG), Aragon & Catalonia, condes de Prades (não a regista)",
           "url": "https://fmg.ac/Projects/MedLands/ARAGON%20&%20CATALONIA.htm"
+        },
+        {
+          "label": "F. Mouzinho de Albuquerque, «Albuquerques», 1967 (fac-símile do nobiliário atribuído a Acciaioli)",
+          "url": "https://archive.org/details/dli.ernet.535824"
         }
       ],
       "tags": [

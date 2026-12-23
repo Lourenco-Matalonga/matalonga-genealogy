@@ -3,7 +3,7 @@ import type { Link } from './schema';
 type Step = { link?: Pick<Link, 'id' | 'verification'> | null };
 
 const PEDRO_GIL = 'D. Pedro Gil de Albuquerque como filho do 6.º senhor de Albuquerque: a carta que o sustenta foi dada como falsa por Braamcamp Freire';
-const JUANA = 'Juana Fernandez de Prades como filha do conde de Prades: nenhuma fonte consultada a regista';
+const JUANA = 'Juana Fernandez de Prades como filha do conde de Prades: nenhuma fonte consultada a dá como filha dele, a não ser o Geneall';
 const MARIA_GIL = 'D. Maria Gil como filha de Pedro Gil e de Juana: a menção mais antiga encontrada é de 1890, sem documento citado';
 const TANCOS = 'António Sanches, de Tancos, como filho de Francisco Sanches, de Vila Viçosa: só o nome coincide';
 

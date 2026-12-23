@@ -152,7 +152,8 @@ export function RoyalAudit() {
       <p className="hint">
         <strong>A Casa de Prades, sem apoio.</strong> A{' '}
         <a href="https://fmg.ac/Projects/MedLands/ARAGON%20&%20CATALONIA.htm" target="_blank" rel="noreferrer">Medieval Lands</a>{' '}
-        não regista {shortName(ID.juanaPrades)} entre os filhos de Juan, conde de Prades. Toda a ascendência real de Lourenço aqui
+        não regista {shortName(ID.juanaPrades)} entre os filhos de Juan, conde de Prades. Um
+        nobiliário do século XVII di-la descendente de outro conde, Ramón Berenguer, sem citar documento. Toda a ascendência real de Lourenço aqui
         registada depende destas ligações e deve ler-se como tradição. A de Maria Rita não passa por nenhuma delas.
       </p>
     </section>
