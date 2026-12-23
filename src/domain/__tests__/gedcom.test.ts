@@ -113,8 +113,8 @@ describe('GEDCOM contents', () => {
   const get = (id: string) => all.find((r) => r.xref === xrefOf(id))!;
 
   it('holds everyone, and leaves heritage context out when only verified entries are asked for', () => {
-    expect(count(all, 'INDI')).toBe(465);
-    expect(count(verified, 'INDI')).toBe(464);
+    expect(count(all, 'INDI')).toBe(474);
+    expect(count(verified, 'INDI')).toBe(473);
     // Three couples or parents have no other child here than the doubtful one, so they lose their family.
     expect(count(verified, 'FAM')).toBe(count(all, 'FAM') - 3);
     expect(FILES[0][1]).toContain('Filiação duvidosa');

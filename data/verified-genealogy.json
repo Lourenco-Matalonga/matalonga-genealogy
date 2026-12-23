@@ -4,8 +4,8 @@
     "timeSpanYears": 1445,
     "earliestYear": 580,
     "latestYear": 2025,
-    "totalPeople": 465,
-    "totalLinks": 597,
+    "totalPeople": 474,
+    "totalLinks": 611,
     "convergenceAncestorId": "g_221",
     "closestConvergenceId": "g_689",
     "anchorId": "g_4140463",
@@ -2171,7 +2171,7 @@
       "house": "sousa_lopes",
       "generation": -2,
       "role": "Tio-avô materno · Fundador da Adega Casa da Torre (1977)",
-      "bio": "Irmão de Manuel Francisco Nogueira de Sousa Lopes. Adquiriu em 1977 a Casa da Torre, no Louro (Vila Nova de Famalicão), centralizando a vinificação das uvas da Quinta do Cruzeiro e da Quinta da Senra na Adega Casa da Torre.",
+      "bio": "Irmão de Manuel Francisco Nogueira de Sousa Lopes. Adquiriu em 1977 a Casa da Torre, no Louro (Vila Nova de Famalicão), centralizando a vinificação das uvas da Quinta do Cruzeiro e da Quinta da Senra na Adega Casa da Torre. Casado com Eva Maria Machado Barbosa, de quem teve dois filhos.",
       "location": "Vila Nova de Famalicão / Porto, Portugal",
       "verification": "archival_verified",
       "isRoyal": false,
@@ -3517,7 +3517,7 @@
       "house": "matalonga",
       "generation": 0,
       "role": "Irmã de Lourenço · Linhagem Matalonga y Planas e Georgi de Sousa Lopes",
-      "bio": "Nascida em 1996. Irmã de Lourenço Sousa Lopes Matalonga e de Catarina Sousa Lopes Matalonga. Filha de José Maria Sanches Matalonga y Planas e de Joana Francisca Georgi de Sousa Lopes Matalonga.",
+      "bio": "Nascida em 1996. Irmã de Lourenço Sousa Lopes Matalonga e de Catarina Sousa Lopes Matalonga. Filha de José Maria Sanches Matalonga y Planas e de Joana Francisca Georgi de Sousa Lopes Matalonga. Casada com Fernão Couto Lopes.",
       "location": "Portugal",
       "verification": "primary_verified",
       "isRoyal": true,
@@ -3543,7 +3543,7 @@
       "house": "matalonga",
       "generation": 0,
       "role": "Irmã de Lourenço · Linhagem Matalonga y Planas e Georgi de Sousa Lopes",
-      "bio": "Nascida em 1992. Irmã de Lourenço Sousa Lopes Matalonga e de Benedita Sousa Lopes Matalonga. Filha de José Maria Sanches Matalonga y Planas e de Joana Francisca Georgi de Sousa Lopes Matalonga.",
+      "bio": "Nascida em 1992. Irmã de Lourenço Sousa Lopes Matalonga e de Benedita Sousa Lopes Matalonga. Filha de José Maria Sanches Matalonga y Planas e de Joana Francisca Georgi de Sousa Lopes Matalonga. Casada com Vasco Albuquerque Rosa.",
       "location": "Portugal",
       "verification": "primary_verified",
       "isRoyal": true,
@@ -3620,7 +3620,7 @@
       "house": "sousa_lopes",
       "generation": -2,
       "role": "Tio-avô materno · Sócio fundador da Casa do Cruzeiro (1971)",
-      "bio": "Irmão de Manuel Francisco Nogueira de Sousa Lopes. Acionista fundador da Sociedade Agrícola da Casa do Cruzeiro, S.A.R.L. (1971) e administrador em sociedades do grupo familiar.",
+      "bio": "Irmão de Manuel Francisco Nogueira de Sousa Lopes. Acionista fundador da Sociedade Agrícola da Casa do Cruzeiro, S.A.R.L. (1971) e administrador em sociedades do grupo familiar. Casado com Isabel Maria Machado Moreira, de quem teve três filhos.",
       "location": "Vila Nova de Famalicão / Porto, Portugal",
       "verification": "archival_verified",
       "isRoyal": false,
@@ -3630,6 +3630,10 @@
         {
           "label": "Diário da República (11 de maio de 1971)",
           "url": "https://files.diariodarepublica.pt/gratuitos/3s/1971/05/1971d110s000.pdf"
+        },
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/2057318/manuel-jose-nogueira-de-sousa-lopes/"
         }
       ],
       "tags": [
@@ -3738,6 +3742,10 @@
         {
           "label": "Diário da República (11 de maio de 1971)",
           "url": "https://files.diariodarepublica.pt/gratuitos/3s/1971/05/1971d110s000.pdf"
+        },
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/330375/maria-jose-nogueira-de-sousa-lopes/"
         }
       ],
       "tags": [
@@ -12018,6 +12026,227 @@
         "Primo",
         "Sousa Lopes Carmona"
       ]
+    },
+    {
+      "id": "p_vasco_albuquerque_rosa",
+      "name": "Vasco Albuquerque Rosa",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "matalonga",
+      "generation": 0,
+      "role": "Cunhado de Lourenço · Marido de Catarina",
+      "bio": "Marido de Catarina Sousa Lopes Matalonga, irmã de Lourenço. Informação da família.",
+      "location": "Portugal",
+      "verification": "primary_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Registo familiar direto (filiação primária)",
+          "url": "https://justica.gov.pt/Servicos/Pedir-certidao-de-nascimento"
+        }
+      ],
+      "tags": [
+        "Cunhado"
+      ]
+    },
+    {
+      "id": "p_fernao_couto_lopes",
+      "name": "Fernão Couto Lopes",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "matalonga",
+      "generation": 0,
+      "role": "Cunhado de Lourenço · Marido de Benedita",
+      "bio": "Marido de Benedita Sousa Lopes Matalonga, irmã de Lourenço. Informação da família.",
+      "location": "Portugal",
+      "verification": "primary_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Registo familiar direto (filiação primária)",
+          "url": "https://justica.gov.pt/Servicos/Pedir-certidao-de-nascimento"
+        }
+      ],
+      "tags": [
+        "Cunhado"
+      ]
+    },
+    {
+      "id": "p_isabel_machado_moreira",
+      "name": "Isabel Maria Machado Moreira",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -2,
+      "role": "Tia-avó por afinidade · Mulher de Manuel José",
+      "bio": "Mulher de Manuel José Nogueira de Sousa Lopes. Mãe de Frederico, Diogo e Rita.",
+      "location": "Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/2042239/isabel-maria-machado-moreira/"
+        }
+      ],
+      "tags": [
+        "Tia-avó por afinidade"
+      ]
+    },
+    {
+      "id": "p_frederico_moreira_sousa_lopes",
+      "name": "Frederico Moreira de Sousa Lopes",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -1,
+      "role": "Primo direito da mãe · Filho de Manuel José",
+      "bio": "Filho de Manuel José Nogueira de Sousa Lopes e de Isabel Maria Machado Moreira. Primo direito de Joana, a mãe de Lourenço.",
+      "location": "Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/2057319/frederico-moreira-de-sousa-lopes/"
+        }
+      ],
+      "tags": [
+        "Primo da mãe",
+        "Sousa Lopes"
+      ]
+    },
+    {
+      "id": "p_diogo_moreira_sousa_lopes",
+      "name": "Diogo Moreira de Sousa Lopes",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -1,
+      "role": "Primo direito da mãe · Filho de Manuel José",
+      "bio": "Filho de Manuel José Nogueira de Sousa Lopes e de Isabel Maria Machado Moreira. Primo direito de Joana, a mãe de Lourenço. A imprensa identifica-o como neto do fundador e um dos responsáveis atuais da SEPOL.",
+      "location": "Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/2057320/diogo-moreira-de-sousa-lopes/"
+        }
+      ],
+      "tags": [
+        "Primo da mãe",
+        "Sousa Lopes"
+      ]
+    },
+    {
+      "id": "p_rita_moreira_sousa_lopes",
+      "name": "Rita Moreira de Sousa Lopes",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -1,
+      "role": "Prima direita da mãe · Filha de Manuel José",
+      "bio": "Filha de Manuel José Nogueira de Sousa Lopes e de Isabel Maria Machado Moreira. Prima direita de Joana, a mãe de Lourenço.",
+      "location": "Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/2057321/rita-moreira-de-sousa-lopes/"
+        }
+      ],
+      "tags": [
+        "Prima da mãe",
+        "Sousa Lopes"
+      ]
+    },
+    {
+      "id": "p_eva_machado_barbosa",
+      "name": "Eva Maria Machado Barbosa",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -2,
+      "role": "Tia-avó por afinidade · Mulher de Manuel Artur",
+      "bio": "Mulher de Manuel Artur Nogueira de Sousa Lopes. Mãe de Gonçalo e Tiago.",
+      "location": "Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/1125193/eva-maria-machado-barbosa/"
+        }
+      ],
+      "tags": [
+        "Tia-avó por afinidade"
+      ]
+    },
+    {
+      "id": "p_goncalo_barbosa_sousa_lopes",
+      "name": "Gonçalo Barbosa Sousa Lopes",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -1,
+      "role": "Primo direito da mãe · Filho de Manuel Artur",
+      "bio": "Filho de Manuel Artur Nogueira de Sousa Lopes e de Eva Maria Machado Barbosa. Primo direito de Joana, a mãe de Lourenço.",
+      "location": "Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/2490066/goncalo-barbosa-sousa-lopes/"
+        }
+      ],
+      "tags": [
+        "Primo da mãe",
+        "Sousa Lopes"
+      ]
+    },
+    {
+      "id": "p_tiago_barbosa_sousa_lopes",
+      "name": "Tiago Barbosa Sousa Lopes",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -1,
+      "role": "Primo direito da mãe · Filho de Manuel Artur",
+      "bio": "Filho de Manuel Artur Nogueira de Sousa Lopes e de Eva Maria Machado Barbosa. Primo direito de Joana, a mãe de Lourenço. A imprensa identifica-o como neto do fundador e um dos responsáveis atuais da SEPOL.",
+      "location": "Portugal",
+      "verification": "geneall_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/2490067/tiago-barbosa-sousa-lopes/"
+        }
+      ],
+      "tags": [
+        "Primo da mãe",
+        "Sousa Lopes"
+      ]
     }
   ],
   "links": [
@@ -16796,6 +17025,118 @@
       "type": "parent_child",
       "label": "Mãe",
       "verification": "primary_verified"
+    },
+    {
+      "id": "p_vasco_albuquerque_rosa--marriage--p_catarina_irma_matalonga",
+      "source": "p_vasco_albuquerque_rosa",
+      "target": "p_catarina_irma_matalonga",
+      "type": "marriage",
+      "label": "Casamento",
+      "verification": "primary_verified"
+    },
+    {
+      "id": "p_fernao_couto_lopes--marriage--p_benedita_irma_matalonga",
+      "source": "p_fernao_couto_lopes",
+      "target": "p_benedita_irma_matalonga",
+      "type": "marriage",
+      "label": "Casamento",
+      "verification": "primary_verified"
+    },
+    {
+      "id": "p_manuel_jose_sousa_lopes--marriage--p_isabel_machado_moreira",
+      "source": "p_manuel_jose_sousa_lopes",
+      "target": "p_isabel_machado_moreira",
+      "type": "marriage",
+      "label": "Casamento",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "p_manuel_jose_sousa_lopes--parent_child--p_frederico_moreira_sousa_lopes",
+      "source": "p_manuel_jose_sousa_lopes",
+      "target": "p_frederico_moreira_sousa_lopes",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "p_isabel_machado_moreira--parent_child--p_frederico_moreira_sousa_lopes",
+      "source": "p_isabel_machado_moreira",
+      "target": "p_frederico_moreira_sousa_lopes",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "p_manuel_jose_sousa_lopes--parent_child--p_diogo_moreira_sousa_lopes",
+      "source": "p_manuel_jose_sousa_lopes",
+      "target": "p_diogo_moreira_sousa_lopes",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "p_isabel_machado_moreira--parent_child--p_diogo_moreira_sousa_lopes",
+      "source": "p_isabel_machado_moreira",
+      "target": "p_diogo_moreira_sousa_lopes",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "p_manuel_jose_sousa_lopes--parent_child--p_rita_moreira_sousa_lopes",
+      "source": "p_manuel_jose_sousa_lopes",
+      "target": "p_rita_moreira_sousa_lopes",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "p_isabel_machado_moreira--parent_child--p_rita_moreira_sousa_lopes",
+      "source": "p_isabel_machado_moreira",
+      "target": "p_rita_moreira_sousa_lopes",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "p_manuel_artur_sousa_lopes--marriage--p_eva_machado_barbosa",
+      "source": "p_manuel_artur_sousa_lopes",
+      "target": "p_eva_machado_barbosa",
+      "type": "marriage",
+      "label": "Casamento",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "p_manuel_artur_sousa_lopes--parent_child--p_goncalo_barbosa_sousa_lopes",
+      "source": "p_manuel_artur_sousa_lopes",
+      "target": "p_goncalo_barbosa_sousa_lopes",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "p_eva_machado_barbosa--parent_child--p_goncalo_barbosa_sousa_lopes",
+      "source": "p_eva_machado_barbosa",
+      "target": "p_goncalo_barbosa_sousa_lopes",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "p_manuel_artur_sousa_lopes--parent_child--p_tiago_barbosa_sousa_lopes",
+      "source": "p_manuel_artur_sousa_lopes",
+      "target": "p_tiago_barbosa_sousa_lopes",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "geneall_verified"
+    },
+    {
+      "id": "p_eva_machado_barbosa--parent_child--p_tiago_barbosa_sousa_lopes",
+      "source": "p_eva_machado_barbosa",
+      "target": "p_tiago_barbosa_sousa_lopes",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "geneall_verified"
     }
   ]
 }
