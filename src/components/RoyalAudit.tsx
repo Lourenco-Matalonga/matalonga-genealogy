@@ -39,7 +39,7 @@ export function RoyalAudit() {
       <p className="audit-card__verdict">
         <strong>Maria Rita</strong> tem maior amplitude e densidade de ascendência real ({mariaRita.royalGrandparents} de{' '}
         {mariaRita.grandparents.length} avós), enquanto <strong>Lourenço</strong> está {nearestGap} a {mostAhead} gerações mais
-        próximo dos monarcas na sua linha direta.
+        próximo dos monarcas na sua linha direta, mas só se for verdadeira uma de duas filiações contestadas do século XIV.
       </p>
 
       <div className="audit-card__scroll">

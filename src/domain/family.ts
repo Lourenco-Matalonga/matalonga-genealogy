@@ -14,8 +14,8 @@ const sexOrder = (s: Sex): number => (s === 'm' ? 0 : s === 'f' ? 2 : 1);
 const bySex = (sex: Sex, m: string, f: string, unknown: string): string => (sex === 'm' ? m : sex === 'f' ? f : unknown);
 
 /** Recorded parents, father first. With one parent's sex on record, the other's follows. */
-export function parentsOf(id: string): Parent[] {
-  const list = related(id, 'parent');
+export function parentsOf(id: string, verifiedOnly = false): Parent[] {
+  const list = related(id, 'parent', verifiedOnly);
   return list
     .map((p, i): Parent => {
       const other = list[1 - i];
@@ -56,9 +56,9 @@ export function quickSteps(id: string, verifiedOnly: boolean): QuickStep[] {
     name: givenName(p.id),
   });
   return [
-    ...parentsOf(id).map((p) => step(p.person, '↑', bySex(p.sex, 'Pai', 'Mãe', 'Progenitor'))),
+    ...parentsOf(id, verifiedOnly).map((p) => step(p.person, '↑', bySex(p.sex, 'Pai', 'Mãe', 'Progenitor'))),
     ...partnersOf(id).map((p) => step(p.person, p.married ? '⚭' : '+', p.married ? 'Cônjuge' : 'Descendência com')),
-    ...related(id, 'child').map((p) => step(p, '↓', bySex(sexOf(p.id), 'Filho', 'Filha', 'Filho ou filha'))),
+    ...related(id, 'child', verifiedOnly).map((p) => step(p, '↓', bySex(sexOf(p.id), 'Filho', 'Filha', 'Filho ou filha'))),
     ...siblingsOf(id).map((p) => step(p, '↔', bySex(sexOf(p.id), 'Irmão', 'Irmã', 'Irmão ou irmã'))),
   ].filter((s) => !verifiedOnly || isVerified(person(s.id).verification));
 }

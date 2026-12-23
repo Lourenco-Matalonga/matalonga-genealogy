@@ -43,9 +43,15 @@ describe('quick steps', () => {
     }
   });
   it('walk from Benedita to Santo Arnulfo by parents alone', () => {
-    const seen = new Set([ID.benedita as string]);
-    for (const id of seen) for (const s of quickSteps(id, true)) if (s.mark === '↑') seen.add(s.id);
-    for (const id of [ID.charlemagne, ID.arnulf, ID.wifredo, ID.rollo]) expect(seen).toContain(id);
+    const climb = (verifiedOnly: boolean) => {
+      const seen = new Set([ID.benedita as string]);
+      for (const id of seen) for (const s of quickSteps(id, verifiedOnly)) if (s.mark === '↑') seen.add(s.id);
+      return seen;
+    };
+    for (const id of [ID.charlemagne, ID.arnulf, ID.wifredo, ID.rollo]) expect(climb(false)).toContain(id);
+    // The counts of Barcelona come only through the contested Juana de Prades.
+    for (const id of [ID.charlemagne, ID.arnulf, ID.rollo]) expect(climb(true)).toContain(id);
+    expect(climb(true)).not.toContain(ID.wifredo);
   });
   it('leave out heritage context when only verified people are shown', () => {
     const shown = new Set(people.flatMap((p) => quickSteps(p.id, true).map((s) => s.id)));

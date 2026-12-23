@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { HOUSE_IDS, linkTier, TIERS } from './vocabulary';
+import { HOUSE_IDS, LINK_TIERS, linkTier, TIERS } from './vocabulary';
 
 /**
  * What the data files must hold. Tests parse both of them with these; the page imports only the types, so that
@@ -10,6 +10,7 @@ export type HouseId = z.infer<typeof houseIdSchema>;
 
 const tierSchema = z.enum(TIERS);
 export type Tier = z.infer<typeof tierSchema>;
+export type LinkTier = (typeof LINK_TIERS)[number];
 
 const linkTypeSchema = z.enum(['parent_child', 'marriage', 'sibling', 'heritage_branch']);
 
@@ -40,7 +41,7 @@ const linkSchema = z.object({
   target: z.string(),
   type: linkTypeSchema,
   label: z.string(),
-  verification: z.enum([...TIERS, 'verified']).transform(linkTier),
+  verification: z.enum([...LINK_TIERS, 'verified']).transform(linkTier),
 });
 export type Link = z.infer<typeof linkSchema>;
 

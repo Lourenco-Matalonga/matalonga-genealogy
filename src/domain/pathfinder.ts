@@ -2,7 +2,9 @@ import { ancestorDepths, formatShare } from './generation';
 import { neighbors, person, type Neighbor, type Relation } from './graph';
 import { inLawTerm, relativeTerm } from './kinship';
 import { sexOf } from './names';
-import type { Link, Tier } from './schema';
+import { isVerified } from './provenance';
+import type { Link, LinkTier } from './schema';
+import { LINK_TIERS } from './vocabulary';
 
 interface PathStep {
   id: string;
@@ -15,7 +17,8 @@ interface ChainAudit {
   total: number;
   verified: number;
   gaps: number;
-  byTier: Record<Tier, number>;
+  disputed: number;
+  byTier: Record<LinkTier, number>;
   summary: string;
 }
 
@@ -39,13 +42,13 @@ const bridge = (from: string, to: string): Neighbor | undefined =>
   neighbors(from).find((n) => n.id === to && (n.relation === 'parent' || n.relation === 'child'));
 
 /** Child → ancestor id chain, choosing the lowest id when two parents are equally close. */
-function climb(from: string, ancestor: string): string[] {
+function climb(from: string, ancestor: string, verifiedOnly = false): string[] {
   const line = [from];
   let current = from;
   while (current !== ancestor) {
     const next = neighbors(current)
-      .filter((n) => n.relation === 'parent')
-      .map((n) => ({ id: n.id, d: ancestorDepths(n.id).get(ancestor) }))
+      .filter((n) => n.relation === 'parent' && (!verifiedOnly || isVerified(n.link.verification)))
+      .map((n) => ({ id: n.id, d: ancestorDepths(n.id, verifiedOnly).get(ancestor) }))
       .filter((n): n is { id: string; d: number } => n.d !== undefined)
       .sort((a, b) => a.d - b.d || (a.id < b.id ? -1 : 1))[0];
     if (!next) throw new Error(`${ancestor} is not an ancestor of ${from}`);
@@ -74,7 +77,7 @@ function bfs(from: string, to: string, verifiedOnly: boolean): PathStep[] | null
   for (let i = 0; i < queue.length && !previous.has(to); i++) {
     const current = queue[i]!;
     const options = neighbors(current)
-      .filter((n) => !verifiedOnly || n.link.verification !== 'heritage_context')
+      .filter((n) => !verifiedOnly || isVerified(n.link.verification))
       .sort((a, b) => (a.id < b.id ? -1 : 1));
     for (const via of options)
       if (!previous.has(via.id)) {
@@ -111,23 +114,20 @@ function reverseSteps(steps: PathStep[]): PathStep[] {
   });
 }
 
-const TIER_SHORT: Record<Tier, string> = {
+const TIER_SHORT: Record<LinkTier, string> = {
   primary_verified: 'primária',
   geneall_verified: 'Geneall',
   archival_verified: 'arquivo',
   heritage_context: 'contexto histórico',
+  disputed: 'contestada',
 };
 
 function auditChain(chain: readonly Link[]): ChainAudit {
-  const byTier: Record<Tier, number> = {
-    primary_verified: 0,
-    geneall_verified: 0,
-    archival_verified: 0,
-    heritage_context: 0,
-  };
+  const byTier: Record<LinkTier, number> = Object.fromEntries(LINK_TIERS.map((t) => [t, 0])) as Record<LinkTier, number>;
   for (const l of chain) byTier[l.verification]++;
   const gaps = byTier.heritage_context;
-  const verified = chain.length - gaps;
+  const { disputed } = byTier;
+  const verified = chain.length - gaps - disputed;
   const breakdown = (['geneall_verified', 'primary_verified', 'archival_verified'] as const)
     .filter((t) => byTier[t] > 0)
     .map((t) => `${byTier[t]} ${TIER_SHORT[t]}`)
@@ -138,9 +138,10 @@ function auditChain(chain: readonly Link[]): ChainAudit {
       : [
           `${verified}/${chain.length} ligações verificadas`,
           ...(breakdown ? [breakdown] : []),
+          ...(disputed ? [`${disputed} ${disputed === 1 ? 'contestada' : 'contestadas'}`] : []),
           `${gaps} ${gaps === 1 ? 'lacuna' : 'lacunas'} por verificar`,
         ].join(' · ');
-  return { total: chain.length, verified, gaps, byTier, summary };
+  return { total: chain.length, verified, gaps, disputed, byTier, summary };
 }
 
 function spanOf(steps: PathStep[]): [number, number] | null {
@@ -149,15 +150,15 @@ function spanOf(steps: PathStep[]): [number, number] | null {
 }
 
 function compute(a: string, b: string, verifiedOnly: boolean): Kinship | null {
-  const upA = ancestorDepths(a);
-  const upB = ancestorDepths(b);
+  const upA = ancestorDepths(a, verifiedOnly);
+  const upB = ancestorDepths(b, verifiedOnly);
   const shared = [...upA.keys()].filter((id) => upB.has(id));
   if (shared.length > 0) {
     const total = (id: string) => upA.get(id)! + upB.get(id)!;
     const best = Math.min(...shared.map(total));
     const nearest = shared.filter((id) => total(id) === best).sort();
     const lca = nearest[0]!;
-    const steps = toSteps([...climb(a, lca), ...climb(b, lca).reverse().slice(1)]);
+    const steps = toSteps([...climb(a, lca, verifiedOnly), ...climb(b, lca, verifiedOnly).reverse().slice(1)]);
     const up = upA.get(lca)!;
     const down = upB.get(lca)!;
     // One ancestor: 2^-n. A recorded couple doubles it, which is one generation less.

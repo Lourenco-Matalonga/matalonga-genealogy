@@ -4,7 +4,7 @@ import { ID } from '../../domain/graph';
 import { highwayNodes, lourencoLine, mariaRitaLine } from '../../domain/royal';
 import { descentCurve, pointOn } from '../geometry';
 import { chapterAt, chapterStep, IGNITE_CHAPTERS, IGNITE_MS, igniteState, IMPACT_MS, isLit, SPLIT_INDEX, travellers } from '../ignite';
-import { pointOnRoute } from '../routes';
+import { drawsShared, pointOnRoute, sharedDescent } from '../routes';
 
 describe('ignite sequence', () => {
   const ms = fc.integer({ min: 0, max: IGNITE_MS });
@@ -82,6 +82,22 @@ describe('ignite chapters', () => {
     expect(chapterStep(IGNITE_CHAPTERS[4]!.ms + 100, 1)).toBe(IGNITE_CHAPTERS[5]!.ms);
     expect(chapterStep(IGNITE_CHAPTERS[4]!.ms + 100, -1)).toBe(IGNITE_CHAPTERS[3]!.ms);
   });
+});
+
+it('one line, and only one, draws each shared stem and branch: the one being pointed out', async () => {
+  const ids = [...sharedDescent.keys()];
+  await fc.assert(
+    fc.property(fc.array(fc.constantFrom(0, 0.34, 1, 2), { minLength: ids.length, maxLength: ids.length }), (ranks) => {
+      const line = (id: string) => ({ id, rank: ranks[ids.indexOf(id)]! });
+      for (const id of ids)
+        for (const part of ['stem', 'branch'] as const) {
+          const group = [id, ...sharedDescent.get(id)![part]].map(line);
+          const drawn = group.filter((l) => drawsShared(l, group.filter((o) => o !== l)));
+          expect(drawn).toHaveLength(1);
+          expect(drawn[0]!.rank).toBe(Math.max(...group.map((l) => l.rank)));
+        }
+    }),
+  );
 });
 
 it('a light keeps an even pace through a junction', () => {

@@ -37,7 +37,7 @@ export function ExportBar() {
         </button>
       </div>
       <p className="hint">
-        {verifiedOnly ? 'Só as entradas verificadas.' : 'Todas as entradas, incluindo o contexto histórico.'} De cada pessoa só saem os anos, nunca o dia ou o mês.
+        {verifiedOnly ? 'Só as entradas verificadas.' : 'Todas as entradas, incluindo o contexto histórico e as filiações contestadas.'} De cada pessoa só saem os anos, nunca o dia ou o mês.
       </p>
     </section>
   );

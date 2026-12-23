@@ -211,7 +211,7 @@ describe('provenance', () => {
   });
   it('confines heritage context to one person and one link, never parentage', () => {
     expect(people.filter((p) => !isVerified(p.verification))).toHaveLength(1);
-    const context = links.filter((l) => !isVerified(l.verification));
+    const context = links.filter((l) => l.verification === 'heritage_context');
     expect(context).toHaveLength(1);
     for (const l of context) expect(l.type).toBe('heritage_branch');
   });
@@ -233,18 +233,18 @@ describe('pathfinder', () => {
     expect(gens(ID.lourenco, ID.afonsoHenriques).term).toBe('24.º avô (25 gerações)');
     expect(gens(ID.benedita, ID.afonsoHenriques).up).toBe(26);
   });
-  it('reaches William I and Jaime II by verified links only', () => {
+  it('reaches William I and Jaime II, each through one contested link', () => {
     for (const [id, up, term] of [
       [ID.guilhermeI, 28, '27.º avô (28 gerações)'],
       [ID.jaimeII, 21, '20.º avô (21 gerações)'],
     ] as const) {
-      const k = findKinship(ID.lourenco, id, true)!;
+      const k = findKinship(ID.lourenco, id)!;
       expect(k).toMatchObject({ kind: 'blood', up, down: 0, term });
-      expect(k.audit).toMatchObject({ verified: up, total: up, gaps: 0 });
+      expect(k.audit).toMatchObject({ verified: up - 1, disputed: 1, total: up, gaps: 0 });
     }
     expect(depthsFromMariaRita.has(ID.jaimeII)).toBe(false);
   });
-  it('reaches the founders of every royal house by verified links only', () => {
+  it('reaches the founders of every royal house, and none of them by verified links alone', () => {
     for (const [id, up] of [
       [ID.arnulf, 42],
       [ID.charlesMartel, 39],
@@ -270,16 +270,17 @@ describe('pathfinder', () => {
       [ID.rogerioII, 26],
       [ID.filipeAugusto, 25],
     ] as const) {
-      const k = findKinship(ID.lourenco, id, true)!;
+      const k = findKinship(ID.lourenco, id)!;
       expect(k, id).toMatchObject({ kind: 'blood', up, down: 0 });
-      expect(k.audit, id).toMatchObject({ verified: up, total: up, gaps: 0 });
+      expect(k.audit, id).toMatchObject({ verified: up - 1, disputed: 1, total: up, gaps: 0 });
+      expect(findKinship(ID.lourenco, id, true)?.kind, id).not.toBe('blood');
     }
     expect(gens(ID.lourenco, ID.arnulf)).toMatchObject({ term: '41.º avô (42 gerações)', yearSpan: [580, 1993] });
     expect(gens(ID.afonsoX, 'g_30').up).toBe(6);
   });
   it('audits the Charlemagne chain hop by hop', () => {
     const k = gens(ID.lourenco, ID.charlemagne);
-    expect(k.audit.summary).toBe('37/37 ligações verificadas · 35 Geneall + 1 primária + 1 arquivo · 0 lacunas por verificar');
+    expect(k.audit.summary).toBe('36/37 ligações verificadas · 34 Geneall + 1 primária + 1 arquivo · 1 contestada · 0 lacunas por verificar');
     expect(k.yearSpan).toEqual([747, 1993]);
   });
   it('joins Lourenço and Maria Rita at Albuquerque, nearer than D. Afonso III', () => {
@@ -287,7 +288,7 @@ describe('pathfinder', () => {
     expect(k).toMatchObject({ kind: 'blood', term: 'prima em 18.º grau (2.ª remoção)', up: 19, down: 21 });
     expect(k.commonAncestors).toContain(ID.albuquerque);
     expect(k.steps).toHaveLength(41);
-    expect(k.audit).toMatchObject({ verified: 40, total: 40, gaps: 0 });
+    expect(k.audit).toMatchObject({ verified: 39, disputed: 1, total: 40, gaps: 0 });
     expect(gens(ID.mariaRita, ID.lourenco).term).toMatch(/em 18\.º grau \(2\.ª remoção\)$/);
   });
   it('reaches Marcelo Caetano through Arminda’s parents', () => {
@@ -610,6 +611,16 @@ describe('disputed parentages', () => {
     expect(reach(ID.lourenco)).toEqual([]);
     expect(reach(ID.mariaRita)).toContain(ID.afonsoIII);
     expect(ancestorDepths(ID.mariaRita).has(ID.pedroGil) || ancestorDepths(ID.mariaRita).has(ID.juanaPrades)).toBe(false);
-    expect(links.filter((link) => crossesDisputed([{ link }]))).toHaveLength(2);
+    expect(links.filter((l) => l.verification === 'disputed').map((l) => l.id).sort()).toEqual([
+      'g_17581--parent_child--g_19339',
+      'g_689--parent_child--g_19337',
+    ]);
+  });
+  it('leave no blood path when only verified links count', () => {
+    const verified = findKinship(ID.lourenco, ID.charlemagne, true);
+    expect(verified?.kind).toBe('relation'); // by marriage, through Maria Rita
+    expect(verified!.steps.every((s) => !s.link || isVerified(s.link.verification))).toBe(true);
+    expect(findKinship(ID.mariaRita, ID.charlemagne, true)).toMatchObject({ kind: 'blood', up: 37 });
+    expect(ancestralShares(ID.charlemagne, true).map((s) => s.descendant)).toEqual(['Maria Rita']);
   });
 });

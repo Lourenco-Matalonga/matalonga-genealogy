@@ -1,7 +1,12 @@
 import { people } from './graph';
-import type { Person, Tier } from './schema';
+import type { LinkTier, Person, Tier } from './schema';
 
-export const TIER_INFO: Record<Tier, { label: string; short: string; rim: string; detail: string }> = {
+interface TierInfo {
+  label: string;
+  short: string;
+  detail: string;
+}
+export const TIER_INFO: Record<LinkTier, TierInfo> & Record<Tier, { rim: string }> = {
   primary_verified: {
     label: 'Verificação primária',
     short: 'Primária',
@@ -26,9 +31,14 @@ export const TIER_INFO: Record<Tier, { label: string; short: string; rim: string
     rim: 'Contorno tracejado',
     detail: 'Apenas contexto de origem histórica. Não é filiação direta comprovada.',
   },
+  disputed: {
+    label: 'Filiação contestada',
+    short: 'Contestada',
+    detail: 'O Geneall publica esta filiação com reservas. A bibliografia rejeita-a ou não a apoia.',
+  },
 };
 
-export const isVerified = (tier: Tier): boolean => tier !== 'heritage_context';
+export const isVerified = (tier: LinkTier): boolean => tier !== 'heritage_context' && tier !== 'disputed';
 
 export type SourceKind = 'record' | 'portal';
 /** A bare homepage or request form names the institution but cannot itself show the record. */

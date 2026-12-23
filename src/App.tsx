@@ -37,8 +37,8 @@ function walk(key: string): boolean {
   if (!selected) return false;
   const lateral = [...siblingsOf(selected), ...related(selected, 'spouse')];
   const options = {
-    ArrowUp: related(selected, 'parent'),
-    ArrowDown: related(selected, 'child'),
+    ArrowUp: related(selected, 'parent', verifiedOnly),
+    ArrowDown: related(selected, 'child', verifiedOnly),
     ArrowRight: lateral,
     ArrowLeft: [...lateral].reverse(),
   }[key]?.filter((p) => !verifiedOnly || isVerified(p.verification));

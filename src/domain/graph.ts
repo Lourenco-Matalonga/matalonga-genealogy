@@ -1,11 +1,11 @@
 import auditJson from '../../data/geneall-parentage-audit.json';
 import raw from '../../data/verified-genealogy.json';
-import type { Link, Person, Tier } from './schema';
+import type { Link, LinkTier, Person } from './schema';
 import { linkTier } from './vocabulary';
 
 // Not parsed here: `domain.test.ts` checks both files against `schema.ts` on every run.
 export const people = raw.people as readonly Person[];
-export const links = raw.links.map((l) => ({ ...l, verification: linkTier(l.verification as Tier | 'verified') })) as readonly Link[];
+export const links = raw.links.map((l) => ({ ...l, verification: linkTier(l.verification as LinkTier | 'verified') })) as readonly Link[];
 
 export const auditDate = auditJson.checkedOn;
 /** Parent → child links whose parentage was re-read on the live Geneall record. */
@@ -92,9 +92,9 @@ for (const link of links) {
 
 /** Neighbours of a person; `relation` reads "neighbour is my …". */
 export const neighbors = (id: string): readonly Neighbor[] => adjacency.get(id) ?? [];
-export const related = (id: string, relation: Relation): Person[] =>
+export const related = (id: string, relation: Relation, verifiedOnly = false): Person[] =>
   neighbors(id)
-    .filter((n) => n.relation === relation)
+    .filter((n) => n.relation === relation && !(verifiedOnly && n.link.verification === 'disputed'))
     .map((n) => person(n.id));
 
 /** Siblings from explicit sibling links, followed from one to the next, and from shared recorded parents. */

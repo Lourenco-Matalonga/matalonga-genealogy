@@ -150,6 +150,13 @@ const routed: ReadonlyMap<string, Route> = new Map([...junctions.routes, ...arcR
 /** For a link through a junction: the links that run along the same stem, and along the same branch. */
 export const sharedDescent: ReadonlyMap<string, Shared> = junctions.shared;
 
+/**
+ * Of the lines that share a stem or a branch, does this one draw it? The most prominent does, and the lowest id
+ * between equals, so that a shared part is drawn exactly once.
+ */
+export const drawsShared = (mine: { id: string; rank: number }, others: readonly { id: string; rank: number }[]): boolean =>
+  others.every((o) => (o.id < mine.id ? o.rank < mine.rank : o.rank <= mine.rank));
+
 const blend = (a: Curve, b: Curve, t: number): Curve => ({
   p0: mix(a.p0, b.p0, t),
   c1: mix(a.c1, b.c1, t),

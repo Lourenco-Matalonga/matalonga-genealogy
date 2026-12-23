@@ -3,8 +3,9 @@ import { ID, neighbors, person } from './graph';
 const memo = new Map<string, ReadonlyMap<string, number>>();
 
 /** BFS distance from a person to each recorded ancestor (self = 0), parent links only. */
-export function ancestorDepths(id: string): ReadonlyMap<string, number> {
-  const known = memo.get(id);
+export function ancestorDepths(id: string, verifiedOnly = false): ReadonlyMap<string, number> {
+  const key = verifiedOnly ? `${id}|verified` : id;
+  const known = memo.get(key);
   if (known) return known;
   const depth = new Map([[id, 0]]);
   const queue = [id];
@@ -12,13 +13,13 @@ export function ancestorDepths(id: string): ReadonlyMap<string, number> {
     const current = queue[i]!;
     const d = depth.get(current)!;
     for (const n of neighbors(current)) {
-      if (n.relation === 'parent' && !depth.has(n.id)) {
+      if (n.relation === 'parent' && !depth.has(n.id) && !(verifiedOnly && n.link.verification === 'disputed')) {
         depth.set(n.id, d + 1);
         queue.push(n.id);
       }
     }
   }
-  memo.set(id, depth);
+  memo.set(key, depth);
   return depth;
 }
 
@@ -52,11 +53,11 @@ export interface AncestralShare {
 }
 
 /** Expected share of a descendant's genealogy attributable to each ancestor: 2^-generations. */
-export function ancestralShares(id: string): AncestralShare[] {
+export function ancestralShares(id: string, verifiedOnly = false): AncestralShare[] {
   const out: AncestralShare[] = [];
   for (const [descendant, depths] of [
-    ['Lourenço', depthsFromLourenco],
-    ['Maria Rita', depthsFromMariaRita],
+    ['Lourenço', ancestorDepths(ID.lourenco, verifiedOnly)],
+    ['Maria Rita', ancestorDepths(ID.mariaRita, verifiedOnly)],
   ] as const) {
     const g = depths.get(id);
     if (g !== undefined && g > 0)

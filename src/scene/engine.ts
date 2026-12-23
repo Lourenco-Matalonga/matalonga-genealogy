@@ -31,7 +31,7 @@ import {
 import { chapterStep, igniteState, IGNITE_MS, isLit, travellers, type IgniteState } from './ignite';
 import { placeLabels, type Box, type LabelCandidate, type Obstacle } from './labels';
 import { GOLD, GOLD_CORE, houseColor, IVORY, MONO, PEARL, rgba, ROSE, SANS, SERIF, VOID } from './palette';
-import { descentRoute, nodeRadius, pointOnRoute, sharedDescent, type Route } from './routes';
+import { descentRoute, drawsShared, nodeRadius, pointOnRoute, sharedDescent, type Route } from './routes';
 import { SkyRenderer } from './sky';
 import { BODY, BODY_SPRITE_SIZE, bodySprite, drawGlow } from './sprites';
 
@@ -857,7 +857,8 @@ export class SceneEngine {
 
   /** How brightly a link shows, and whether it is being pointed out. */
   private emphasis(e: Edge): { alpha: number; active: boolean } {
-    const { selected } = this.state;
+    const { selected, verifiedOnly } = this.state;
+    if (verifiedOnly && !isVerified(e.link.verification)) return { alpha: 0, active: false };
     const onPath = this.pathLinks.has(e.link.id);
     const touchesSelected = selected !== null && (e.link.source === selected || e.link.target === selected);
     let alpha = Math.min(e.a.alpha, e.b.alpha);
@@ -868,12 +869,11 @@ export class SceneEngine {
 
   /** Of the descents that share a stem or a branch, the one that draws it: the most prominent, or else the first. */
   private leads(e: Edge, others: readonly Edge[]): boolean {
-    const rank = (o: Edge): number => {
+    const ranked = (o: Edge) => {
       const { alpha, active } = this.emphasis(o);
-      return alpha * (active ? 2 : 1) + (o.royal ? 0.01 : 0);
+      return { id: o.link.id, rank: alpha * (active ? 2 : 1) + (o.royal ? 0.01 : 0) };
     };
-    const mine = rank(e);
-    return others.every((o) => (o.link.id < e.link.id ? rank(o) < mine : rank(o) <= mine));
+    return drawsShared(ranked(e), others.map(ranked));
   }
 
   private drawEdge(e: Edge): void {
@@ -951,6 +951,9 @@ export class SceneEngine {
       stroke = g;
     }
     const boost = active || (royalNow && reached) ? 1 : e.royal ? 0.72 : 0.6;
+    // Broken, and with nothing flowing along it: this descent is contested.
+    const disputed = e.link.verification === 'disputed';
+    if (disputed) ctx.setLineDash([7 * size, 7 * size]);
     ctx.strokeStyle = stroke;
     this.trace(...line);
     ctx.lineWidth = (royalNow && reached ? 13 : 8) * size;
@@ -963,6 +966,7 @@ export class SceneEngine {
     ctx.globalAlpha = alpha * boost;
     if (e.royal && reached) ctx.strokeStyle = royalNow ? GOLD_CORE : GOLD;
     ctx.stroke();
+    if (disputed) return ctx.setLineDash([]);
 
     // Base-pair pulses stream from parent to child.
     const length = line.reduce((sum, c) => sum + Math.hypot(c.p1.x - c.p0.x, c.p1.y - c.p0.y), 0);

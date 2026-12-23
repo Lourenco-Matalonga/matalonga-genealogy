@@ -140,7 +140,7 @@ export function Pathfinder() {
         {a && b && a === b && <p className="hint">Escolha duas pessoas diferentes.</p>}
         {ready && !k && (
           <p className="notice">
-            Nenhum caminho verificado une estas duas pessoas.{verifiedOnly && ' Desligue «Apenas verificados» para incluir o contexto histórico.'}
+            Nenhum caminho verificado une estas duas pessoas.{verifiedOnly && ' Desligue «Apenas verificados» para incluir o contexto histórico e as filiações contestadas.'}
           </p>
         )}
         {k && k.kind !== 'self' && a && b && (
@@ -175,7 +175,7 @@ export function Pathfinder() {
                 {k.commonAncestors.length > 1 ? 'Antepassados comuns mais próximos' : 'Antepassado comum mais próximo'}: {k.commonAncestors.map(shortName).join(' e ')}.
               </p>
             )}
-            <p className="audit" data-ok={k.audit.gaps === 0 || undefined}>{k.audit.summary}</p>
+            <p className="audit" data-ok={(k.audit.gaps === 0 && k.audit.disputed === 0) || undefined}>{k.audit.summary}</p>
             {crossesDisputed(k.steps) && (
               <p className="hint">
                 {DISPUTED_NOTE}

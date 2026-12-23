@@ -11,6 +11,7 @@ import { HouseMark } from './ui';
 const LINKS = [
   ['descent', 'Progenitor → filho'],
   ['marriage', 'Casamento (dupla hélice)'],
+  ['disputed', 'Filiação contestada'],
   ['sibling', 'Irmãos'],
   ['heritage', 'Contexto histórico'],
   ['royal', 'Via real'],
@@ -20,6 +21,7 @@ function LinkSample({ kind }: { kind: (typeof LINKS)[number][0] }) {
   return (
     <svg width="34" height="12" viewBox="0 0 34 12" fill="none" aria-hidden="true">
       {kind === 'descent' && <path d="M1 10C12 10 20 2 33 2" stroke="#F0A03C" strokeWidth="1.6" />}
+      {kind === 'disputed' && <path d="M1 10C12 10 20 2 33 2" stroke="#FFDF8C" strokeWidth="1.6" strokeDasharray="5 4" />}
       {kind === 'royal' && (
         <>
           <path d="M1 6H33" stroke="#FFDF8C" strokeOpacity=".3" strokeWidth="6" strokeLinecap="round" />

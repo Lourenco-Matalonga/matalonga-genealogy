@@ -7,6 +7,7 @@ import { quickSteps } from '../domain/family';
 import { ancestralShares, generationCode } from '../domain/generation';
 import { HOUSES } from '../domain/houses';
 import { baseName, knownAs, lifespan, shortName, specimenId } from '../domain/names';
+import { TIER_INFO } from '../domain/provenance';
 import { closestBond, findKinship } from '../domain/pathfinder';
 import { royalStatus } from '../domain/royal';
 import type { Person } from '../domain/schema';
@@ -14,9 +15,9 @@ import { useEngine } from '../scene/context';
 import { actions, useStore } from '../state/store';
 import { HouseMark, Share, SourceLinks, TierPill } from './ui';
 
-function Relations({ title, list }: { title: string; list: Person[] }) {
+function Relations({ title, list, contested }: { title: string; list: Person[]; contested?: ReadonlySet<string> }) {
   const verifiedOnly = useStore((s) => s.verifiedOnly);
-  const shown = list.filter((p) => !verifiedOnly || p.verification !== 'heritage_context');
+  const shown = list.filter((p) => !verifiedOnly || (p.verification !== 'heritage_context' && !contested?.has(p.id)));
   if (!shown.length) return null;
   return (
     <div className="relations">
@@ -26,7 +27,10 @@ function Relations({ title, list }: { title: string; list: Person[] }) {
           <li key={p.id}>
             <button type="button" onClick={() => actions.select(p.id)}>
               <HouseMark house={p.house} size={16} />
-              <span>{shortName(p.id)}</span>
+              <span>
+                {shortName(p.id)}
+                {contested?.has(p.id) && <small className="relations__contested">filiação contestada</small>}
+              </span>
               <span className="num">{p.birthYear ?? '–'}</span>
             </button>
           </li>
@@ -72,6 +76,7 @@ function QuickSteps({ id }: { id: string }) {
 export function Dossier() {
   const id = useStore((s) => s.selected);
   const expanded = useStore((s) => s.dossierExpanded);
+  const verifiedOnly = useStore((s) => s.verifiedOnly);
   const engine = useEngine();
   const drag = useRef<number | null>(null);
   const body = useRef<HTMLDivElement>(null);
@@ -83,11 +88,13 @@ export function Dossier() {
 
   const p = person(id);
   const house = HOUSES[p.house];
-  const shares = ancestralShares(id);
-  const chain = id === ID.lourenco ? null : findKinship(ID.lourenco, id);
-  const bond = id === ID.lourenco ? null : closestBond(ID.lourenco, id);
+  const shares = ancestralShares(id, verifiedOnly);
+  const chain = id === ID.lourenco ? null : findKinship(ID.lourenco, id, verifiedOnly);
+  const bond = id === ID.lourenco ? null : closestBond(ID.lourenco, id, verifiedOnly);
   const royal = royalStatus(id);
-  const rechecked = neighbors(id).some((n) => n.relation === 'parent' && recheckedLinks.has(n.link.id));
+  const contestedParent = neighbors(id).some((n) => n.relation === 'parent' && n.link.verification === 'disputed');
+  const rechecked = !contestedParent && neighbors(id).some((n) => n.relation === 'parent' && recheckedLinks.has(n.link.id));
+  const contested = new Set(neighbors(id).flatMap((n) => (n.link.verification === 'disputed' ? [n.id] : [])));
   const alias = knownAs(id);
   const title = baseName(p.name);
   const epithet = p.name.includes(',') ? p.name.slice(p.name.indexOf(',') + 1).trim() : null;
@@ -140,6 +147,7 @@ export function Dossier() {
       <div className="dossier__body" ref={body} tabIndex={0}>
         <div className="dossier__pills">
           <TierPill tier={p.verification} />
+          {contestedParent && <span className="chip chip--contested" title={TIER_INFO.disputed.detail}>{TIER_INFO.disputed.label}</span>}
           {rechecked && (
             <span className="chip" title={`Filiação confrontada com a ficha pública do Geneall em ${longDate(auditDate)}`}>
               Filiação auditada em {longDate(auditDate)}
@@ -184,9 +192,9 @@ export function Dossier() {
           <p className="notice">Apenas contexto. A ligação tracejada não prova filiação direta.</p>
         )}
 
-        <Relations title="Pais" list={related(id, 'parent')} />
+        <Relations title="Pais" list={related(id, 'parent')} contested={contested} />
         <Relations title="Cônjuge" list={related(id, 'spouse')} />
-        <Relations title="Filhos" list={related(id, 'child')} />
+        <Relations title="Filhos" list={related(id, 'child')} contested={contested} />
         <Relations title="Irmãos" list={siblingsOf(id)} />
         <Relations title="Contexto histórico" list={related(id, 'heritage')} />
 
@@ -198,7 +206,7 @@ export function Dossier() {
         {chain && (
           <section className="dossier__section">
             <h3>Integridade da cadeia desde Lourenço</h3>
-            <p className="audit" data-ok={chain.audit.gaps === 0 || undefined}>{chain.audit.summary}</p>
+            <p className="audit" data-ok={(chain.audit.gaps === 0 && chain.audit.disputed === 0) || undefined}>{chain.audit.summary}</p>
             {crossesDisputed(chain.steps) && (
               <p className="hint">
                 {DISPUTED_NOTE}

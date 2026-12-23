@@ -14,6 +14,9 @@ export const TIERS = [
   'heritage_context',
 ] as const;
 
+/** A link can also be a parentage that Geneall publishes and that the evidence contradicts or does not support. */
+export const LINK_TIERS = [...TIERS, 'disputed'] as const;
+
 /** The dataset writes a bare "verified" for links taken from paired Geneall records. */
-export const linkTier = (v: (typeof TIERS)[number] | 'verified'): (typeof TIERS)[number] =>
+export const linkTier = (v: (typeof LINK_TIERS)[number] | 'verified'): (typeof LINK_TIERS)[number] =>
   v === 'verified' ? 'geneall_verified' : v;

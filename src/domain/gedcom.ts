@@ -3,7 +3,7 @@ import { isPresumedLiving, links, people, person, related } from './graph';
 import type { Sex } from './kinship';
 import { baseName, knownAs, sexOf } from './names';
 import { isVerified, TIER_INFO } from './provenance';
-import type { Link, Person, Tier } from './schema';
+import type { Link, LinkTier, Person } from './schema';
 import { fold } from './search';
 
 export const GEDCOM_FILENAME = 'arquivo-matalonga-2025.ged';
@@ -112,11 +112,11 @@ interface Family {
   wife: string | null;
   children: string[];
   marriage: Link | null;
-  tiers: Set<Tier>;
+  tiers: Set<LinkTier>;
 }
 
 /** Couples and parents with their children, rebuilt from the links. One family per distinct set of parents. */
-function buildFamilies(among: readonly Person[], kept: readonly Link[]): Family[] {
+function buildFamilies(among: readonly Person[], kept: readonly Link[], verifiedOnly: boolean): Family[] {
   const included = new Set(among.map((p) => p.id));
   const families = new Map<string, Family>();
   const familyOf = (key: string, spouses: readonly { person: Person; sex?: Sex }[]): Family => {
@@ -140,7 +140,7 @@ function buildFamilies(among: readonly Person[], kept: readonly Link[]): Family[
   const keyOf = (ids: readonly string[]) => [...ids].sort().join('+');
 
   for (const child of among) {
-    const parents = parentsOf(child.id).filter((p) => included.has(p.person.id));
+    const parents = parentsOf(child.id, verifiedOnly).filter((p) => included.has(p.person.id));
     if (!parents.length) continue;
     const family = familyOf(keyOf(parents.map((p) => p.person.id)), parents);
     family.children.push(child.id);
@@ -175,7 +175,7 @@ function buildFamilies(among: readonly Person[], kept: readonly Link[]): Family[
 }
 
 export interface GedcomOptions {
-  /** Leave out heritage-context entries and their links. */
+  /** Leave out heritage-context entries, their links and contested parentages. */
   verifiedOnly?: boolean;
 }
 
@@ -186,7 +186,7 @@ export function exportGedcom({ verifiedOnly = false }: GedcomOptions = {}): stri
   const kept = links.filter(
     (l) => included.has(l.source) && included.has(l.target) && (!verifiedOnly || isVerified(l.verification)),
   );
-  const families = buildFamilies(among, kept);
+  const families = buildFamilies(among, kept, verifiedOnly);
 
   // Geneall numbers make stable pointers; the rest are numbered in the order of the whole archive.
   const others = people.filter((p) => !p.id.startsWith('g_'));

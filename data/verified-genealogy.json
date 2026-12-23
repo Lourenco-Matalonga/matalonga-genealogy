@@ -10292,7 +10292,7 @@
       "target": "g_19337",
       "type": "parent_child",
       "label": "Linha real direta",
-      "verification": "verified"
+      "verification": "disputed"
     },
     {
       "id": "g_482--parent_child--g_689",
@@ -11556,7 +11556,7 @@
       "target": "g_19339",
       "type": "parent_child",
       "label": "Linha real (Aragão)",
-      "verification": "verified"
+      "verification": "disputed"
     },
     {
       "id": "g_8667--parent_child--g_17581",
