@@ -272,7 +272,7 @@ const FIXED: Record<string, [r: number, bearing: number]> = {
   p_klaus_pollmann_georgi: [376, 181],
   [ID.karin]: [300, 188],
   p_johannes_konrad_georgi: [450, 178],
-  p_hilde_pollmann_georgi: [450, 194],
+  p_hilde_pollmann_georgi: [450, 193.2],
   // Nogueira de Sousa Lopes: nine brothers and sisters in two staggered rows
   [ID.manuelFrancisco]: [300, 202],
   p_manuel_artur_sousa_lopes: [376, 252],
@@ -296,6 +296,10 @@ const FIXED: Record<string, [r: number, bearing: number]> = {
   p_maria_manuela_sousa_lopes: [376, 237],
   p_maria_jose_sousa_lopes: [300, 244],
   p_maria_elvira_sousa_lopes: [376, 209],
+  p_jorge_oliveira_terroso: [376, 197.5],
+  p_manuel_terroso: [455, 201.3],
+  p_pedro_terroso: [512, 197],
+  p_jorge_terroso: [512, 189.8],
   p_mara_adelina_sousa_lopes: [300, 258],
   // Matalonga y Planas
   p_sofia_matalonga: [376, 285],

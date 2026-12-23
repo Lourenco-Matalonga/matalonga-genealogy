@@ -4,8 +4,8 @@
     "timeSpanYears": 1445,
     "earliestYear": 580,
     "latestYear": 2025,
-    "totalPeople": 474,
-    "totalLinks": 611,
+    "totalPeople": 478,
+    "totalLinks": 618,
     "convergenceAncestorId": "g_221",
     "closestConvergenceId": "g_689",
     "anchorId": "g_4140463",
@@ -123,7 +123,7 @@
       "house": "matalonga",
       "generation": -1,
       "role": "Pai · Engenheiro mecânico · Elo entre Matalonga y Planas e Silva Sanches",
-      "bio": "Nascido em 1953. Pai de Lourenço (autor desta árvore), Benedita e Catarina Sousa Lopes Matalonga. Une a família industrial catalã-portuguesa Matalonga y Planas à linhagem Silva Sanches e Alves Caetano, de Arganil. Frequentou Engenharia na Universidade de Coimbra (1973–1975) e licenciou-se em Engenharia Mecânica na Universidade Gama Filho, no Rio de Janeiro, onde viveu até 1982. Começou a carreira no Brasil, na metalomecânica Estrutec, onde participou na cobertura em alumínio da fábrica da Tupperware em Guaratiba (1976). Trabalhou depois por conta própria na montagem de tetos falsos da Cepal e numa metalomecânica da Avenida Brasil que recuperava motores de locomotivas e motores MAN por eletrodeposição de crómio. Passou a seguir para o setor químico e petroquímico, na Refilub (Rio de Janeiro) e na B. Herzog Químicos e Derivados (São Paulo), ambas adquiridas pela CEPSA Internacional. Regressou a Portugal em 1985, onde criou a Mantalpor, empresa de construção civil. Está reformado. Percurso profissional segundo notas biográficas da família. Registo institucional na Associação Comercial do Porto e em atos societários portugueses. Autor de artigos de opinião no jornal Observador.",
+      "bio": "Nascido em 1953. Pai de Lourenço (autor desta árvore), Benedita e Catarina Sousa Lopes Matalonga. Une a família industrial catalã-portuguesa Matalonga y Planas à linhagem Silva Sanches e Alves Caetano, de Arganil. Frequentou Engenharia na Universidade de Coimbra (1973–1975) e licenciou-se em Engenharia Mecânica na Universidade Gama Filho, no Rio de Janeiro, onde viveu até 1982. Começou a carreira no Brasil, na metalomecânica Estrutec, onde participou na cobertura em alumínio da fábrica da Tupperware em Guaratiba (1976). Trabalhou depois por conta própria na montagem de tetos falsos da Cepal e numa metalomecânica da Avenida Brasil que recuperava motores de locomotivas e motores MAN por eletrodeposição de crómio. Passou a seguir para o setor químico e petroquímico, na Refilub (Rio de Janeiro) e na B. Herzog Químicos e Derivados (São Paulo), que a CEPSA Internacional já tinha adquirido quando ele entrou. Regressou a Portugal em 1985, onde criou a Mantalpor, empresa de construção civil. Está reformado. Percurso segundo notas do próprio e da família. Registo institucional na Associação Comercial do Porto e em atos societários portugueses. Autor de artigos de opinião no jornal Observador.",
       "location": "Portugal (Porto / Lisboa)",
       "verification": "primary_verified",
       "isRoyal": true,
@@ -3761,7 +3761,7 @@
       "house": "sousa_lopes",
       "generation": -2,
       "role": "Tia-avó materna · Sócia fundadora da Casa do Cruzeiro (1971)",
-      "bio": "Filha de Manuel de Sousa Lopes e de Elvira Melo Nogueira. Acionista fundadora da Sociedade Agrícola da Casa do Cruzeiro (1971), casada com Jorge Eduardo de Oliveira Terroso.",
+      "bio": "Filha de Manuel de Sousa Lopes e de Elvira Melo Nogueira. Acionista fundadora da Sociedade Agrícola da Casa do Cruzeiro (1971), casada com Jorge Eduardo de Oliveira Terroso. Mãe de Manuel, Pedro e Jorge.",
       "location": "Vila Nova de Famalicão / Porto, Portugal",
       "verification": "archival_verified",
       "isRoyal": false,
@@ -12247,6 +12247,110 @@
         "Primo da mãe",
         "Sousa Lopes"
       ]
+    },
+    {
+      "id": "p_jorge_oliveira_terroso",
+      "name": "Jorge Eduardo de Oliveira Terroso",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -2,
+      "role": "Tio-avô por afinidade · Marido de Maria Elvira",
+      "bio": "Marido de Maria Elvira Nogueira de Sousa Lopes, como consta da escritura da Sociedade Agrícola da Casa do Cruzeiro, em 1971. Pai de Manuel, Pedro e Jorge.",
+      "location": "Portugal",
+      "verification": "archival_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Diário da República (11 de maio de 1971)",
+          "url": "https://files.diariodarepublica.pt/gratuitos/3s/1971/05/1971d110s000.pdf"
+        }
+      ],
+      "tags": [
+        "Tio-avô por afinidade",
+        "Terroso"
+      ]
+    },
+    {
+      "id": "p_manuel_terroso",
+      "name": "Manuel Sousa Lopes Terroso",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -1,
+      "role": "Primo direito da mãe · Filho de Maria Elvira",
+      "bio": "Filho de Jorge Eduardo de Oliveira Terroso e de Maria Elvira Nogueira de Sousa Lopes. Irmão de Pedro e Jorge. Primo direito de Joana, a mãe de Lourenço. Filiação confirmada pela família.",
+      "location": "Portugal",
+      "verification": "primary_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Perfil Geneall.net",
+          "url": "https://geneall.net/pt/nome/2045488/manuel-sousa-lopes-terroso/"
+        },
+        {
+          "label": "Registo familiar direto (filiação primária)",
+          "url": "https://justica.gov.pt/Servicos/Pedir-certidao-de-nascimento"
+        }
+      ],
+      "tags": [
+        "Primo da mãe",
+        "Terroso"
+      ]
+    },
+    {
+      "id": "p_pedro_terroso",
+      "name": "Pedro Sousa Lopes Terroso",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -1,
+      "role": "Primo direito da mãe · Filho de Maria Elvira",
+      "bio": "Filho de Jorge Eduardo de Oliveira Terroso e de Maria Elvira Nogueira de Sousa Lopes. Irmão de Manuel e Jorge. Primo direito de Joana, a mãe de Lourenço. Filiação confirmada pela família.",
+      "location": "Portugal",
+      "verification": "primary_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Registo familiar direto (filiação primária)",
+          "url": "https://justica.gov.pt/Servicos/Pedir-certidao-de-nascimento"
+        }
+      ],
+      "tags": [
+        "Primo da mãe",
+        "Terroso"
+      ]
+    },
+    {
+      "id": "p_jorge_terroso",
+      "name": "Jorge Sousa Lopes Terroso",
+      "birthYear": null,
+      "deathYear": null,
+      "house": "sousa_lopes",
+      "generation": -1,
+      "role": "Primo direito da mãe · Filho de Maria Elvira",
+      "bio": "Conhecido na família por Joca. Filho de Jorge Eduardo de Oliveira Terroso e de Maria Elvira Nogueira de Sousa Lopes. Irmão de Manuel e Pedro. Primo direito de Joana, a mãe de Lourenço. Filiação confirmada pela família.",
+      "location": "Portugal",
+      "verification": "primary_verified",
+      "isRoyal": false,
+      "isConvergence": false,
+      "isAnchor": false,
+      "sources": [
+        {
+          "label": "Registo familiar direto (filiação primária)",
+          "url": "https://justica.gov.pt/Servicos/Pedir-certidao-de-nascimento"
+        }
+      ],
+      "tags": [
+        "Primo da mãe",
+        "Terroso"
+      ]
     }
   ],
   "links": [
@@ -17137,6 +17241,62 @@
       "type": "parent_child",
       "label": "Mãe",
       "verification": "geneall_verified"
+    },
+    {
+      "id": "p_jorge_oliveira_terroso--marriage--p_maria_elvira_sousa_lopes",
+      "source": "p_jorge_oliveira_terroso",
+      "target": "p_maria_elvira_sousa_lopes",
+      "type": "marriage",
+      "label": "Casamento",
+      "verification": "archival_verified"
+    },
+    {
+      "id": "p_jorge_oliveira_terroso--parent_child--p_manuel_terroso",
+      "source": "p_jorge_oliveira_terroso",
+      "target": "p_manuel_terroso",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "primary_verified"
+    },
+    {
+      "id": "p_maria_elvira_sousa_lopes--parent_child--p_manuel_terroso",
+      "source": "p_maria_elvira_sousa_lopes",
+      "target": "p_manuel_terroso",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "primary_verified"
+    },
+    {
+      "id": "p_jorge_oliveira_terroso--parent_child--p_pedro_terroso",
+      "source": "p_jorge_oliveira_terroso",
+      "target": "p_pedro_terroso",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "primary_verified"
+    },
+    {
+      "id": "p_maria_elvira_sousa_lopes--parent_child--p_pedro_terroso",
+      "source": "p_maria_elvira_sousa_lopes",
+      "target": "p_pedro_terroso",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "primary_verified"
+    },
+    {
+      "id": "p_jorge_oliveira_terroso--parent_child--p_jorge_terroso",
+      "source": "p_jorge_oliveira_terroso",
+      "target": "p_jorge_terroso",
+      "type": "parent_child",
+      "label": "Pai",
+      "verification": "primary_verified"
+    },
+    {
+      "id": "p_maria_elvira_sousa_lopes--parent_child--p_jorge_terroso",
+      "source": "p_maria_elvira_sousa_lopes",
+      "target": "p_jorge_terroso",
+      "type": "parent_child",
+      "label": "Mãe",
+      "verification": "primary_verified"
     }
   ]
 }
